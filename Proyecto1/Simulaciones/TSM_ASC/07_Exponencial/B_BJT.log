@@ -1,0 +1,62 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\07_Exponencial\B_BJT.net
+Start Time: Sat Dec 19 10:19:29 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 25
+method = trap
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+Gmin = 5.5165
+vernier = 0.0625
+vernier = 0.03125
+vernier = 0.015625
+vernier = 0.0078125
+Gmin = 5.48432
+vernier = 0.00390625
+vernier = 0.00195312
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 0
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 33.3333%
+Source Step = 63.6364%
+Source Step = 93.9394%
+Source stepping succeeded in finding the operating point.
+
+.step 
+Total elapsed time: 0.267 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\07_Exponencial\B_BJT.net
+C:\Users\Jose\AppData\Local\LTspice\lib\cmp\standard.bjt
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\07_Exponencial\tsm_models.lib
+
+exp_m1: V(OUT)=0.367558896542 at -1
+exp_m075: V(OUT)=0.471940428019 at -0.75
+exp_m05: V(OUT)=0.605949401855 at -0.5
+exp_m025: V(OUT)=0.777984678745 at -0.25
+exp_0: V(OUT)=0.998819231987 at 0
+exp_025: V(OUT)=1.28226673603 at 0.25
+exp_05: V(OUT)=1.64603245258 at 0.5
+exp_075: V(OUT)=2.11279797554 at 0.75
+exp_1: V(OUT)=2.71160006523 at 1
+ref_rms: RMS(V(REF))=1.34658097385 FROM -1 TO 1
+out_rms: RMS(V(OUT))=1.34423245358 FROM -1 TO 1
+rmse: RMS(V(OUT,REF))=0.00242238911956 FROM -1 TO 1
+nrmse: 100*rmse/ref_rms=0.179891827272
+offset: AVG(V(OUT,REF))=-0.00180447071791 FROM -1 TO 1
+error_max: MAX(abs(V(OUT,REF)))=0.00654673576355 FROM -1 TO 1
+error_pct: MAX(100*abs(V(OUT,REF))/V(REF))=0.240852913505 FROM -1 TO 1
+vmax: MAX(V(OUT))=2.71160006523 FROM -1 TO 1
+vmin: MIN(V(OUT))=0.367558896542 FROM -1 TO 1

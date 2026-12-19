@@ -1,0 +1,167 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\09_Amplitud\A_Atenuador_no_inversor.net
+Start Time: Sat Dec 19 10:47:08 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+Gmin = 5.5165
+vernier = 0.0625
+vernier = 0.03125
+vernier = 0.015625
+vernier = 0.0078125
+Gmin = 5.49501
+vernier = 0.00390625
+vernier = 0.00195312
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 5.50104
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 33.3333%
+Source Step = 63.6364%
+Source Step = 93.9394%
+Source stepping succeeded in finding the operating point.
+
+.step pos=0
+.step pos=0.0625
+.step pos=0.166666667
+.step pos=0.375
+.step pos=1
+Total elapsed time: 5.617 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\09_Amplitud\A_Atenuador_no_inversor.net
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\09_Amplitud\tsm_models.lib
+
+
+Measurement: vinpp
+  step	PP(V(SEL))	FROM	TO
+     1	0.990074008703	0.2	0.6
+     2	0.990078240633	0.2	0.6
+     3	0.990078449249	0.2	0.6
+     4	0.990059703588	0.2	0.6
+     5	0.989297002554	0.2	0.6
+
+Measurement: voutpp
+  step	PP(V(OUT))	FROM	TO
+     1	0.197998777032	0.2	0.6
+     2	0.494998931885	0.2	0.6
+     3	0.989998072386	0.2	0.6
+     4	1.97995829582	0.2	0.6
+     5	4.94607973099	0.2	0.6
+
+Measurement: gain
+  step	voutpp/vinpp
+     1	0.199983814635
+     2	0.499959408832
+     3	0.999918817682
+     4	1.99983727107
+     5	4.99959033356
+
+Measurement: gain_ref
+  step	0.2+4.8*pos
+     1	0.2
+     2	0.5
+     3	1.0000000016
+     4	2
+     5	5
+
+Measurement: error_pct
+  step	100*abs(gain-gain_ref)/gain_ref
+     1	0.00809268226769
+     2	0.0081182335073
+     3	0.00811839178374
+     4	0.00813644643064
+     5	0.00819332882045
+
+Measurement: refpp
+  step	PP(V(REF))	FROM	TO
+     1	0.19801479578	0.2	0.6
+     2	0.495039120317	0.2	0.6
+     3	0.990078449249	0.2	0.6
+     4	1.98011940718	0.2	0.6
+     5	4.94648504257	0.2	0.6
+
+Measurement: ref_rms
+  step	RMS(V(REF))	FROM	TO
+     1	0.0699028790422	0.2	0.6
+     2	0.174757198488	0.2	0.6
+     3	0.34951439894	0.2	0.6
+     4	0.699036990455	0.2	0.6
+     5	1.7475518252	0.2	0.6
+
+Measurement: out_rms
+  step	RMS(V(OUT))	FROM	TO
+     1	0.0698972386537	0.2	0.6
+     2	0.174743006536	0.2	0.6
+     3	0.349485995626	0.2	0.6
+     4	0.698980171245	0.2	0.6
+     5	1.74740980036	0.2	0.6
+
+Measurement: rmse
+  step	RMS(V(OUT,REF))	FROM	TO
+     1	5.81150453773e-05	0.2	0.6
+     2	6.17950582296e-05	0.2	0.6
+     3	7.03938044948e-05	0.2	0.6
+     4	9.36583490345e-05	0.2	0.6
+     5	0.000182912249694	0.2	0.6
+
+Measurement: nrmse
+  step	100*rmse/ref_rms
+     1	0.0831368409622
+     2	0.0353605223499
+     3	0.0201404590793
+     4	0.0133981964207
+     5	0.010466771117
+
+Measurement: offset
+  step	AVG(V(OUT,REF))	FROM	TO
+     1	5.78254418967e-05	0.2	0.6
+     2	6.00632486765e-05	0.2	0.6
+     3	6.41161644799e-05	0.2	0.6
+     4	7.34422286472e-05	0.2	0.6
+     5	0.000111139236184	0.2	0.6
+
+Measurement: error_max
+  step	MAX(abs(V(OUT,REF)))	FROM	TO
+     1	6.60270452499e-05	0.2	0.6
+     2	8.06301832199e-05	0.2	0.6
+     3	0.000105232000351	0.2	0.6
+     4	0.000155746936798	0.2	0.6
+     5	0.000316858291626	0.2	0.6
+
+Measurement: vmax
+  step	MAX(V(OUT))	FROM	TO
+     1	0.0990572050214	0.2	0.6
+     2	0.247559502721	0.2	0.6
+     3	0.495063096285	0.2	0.6
+     4	0.990088045597	0.2	0.6
+     5	2.47208285332	0.2	0.6
+
+Measurement: vmin
+  step	MIN(V(OUT))	FROM	TO
+     1	-0.0989415720105	0.2	0.6
+     2	-0.247439429164	0.2	0.6
+     3	-0.494934976101	0.2	0.6
+     4	-0.989870250225	0.2	0.6
+     5	-2.47399687767	0.2	0.6
+
+Measurement: gain_total
+  step	PP(V(OUT))	FROM	TO
+     1	0.197998777032	0.2	0.6
+     2	0.494998931885	0.2	0.6
+     3	0.989998072386	0.2	0.6
+     4	1.97995829582	0.2	0.6
+     5	4.94607973099	0.2	0.6
