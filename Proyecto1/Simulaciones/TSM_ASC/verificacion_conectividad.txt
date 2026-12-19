@@ -1,0 +1,492 @@
+* Revision final: conectividad reconstruida previamente; nombres de modelos y barrido Ron actualizados.
+* No es un netlist exportado ni ejecutado en LTspice.
+* Connectivity check: 01_Buffer/A_Conexion_directa
+Vin SRC 0 SINE(0 1 {F}) AC 1
+Rs SRC OUT 50
+RL1 OUT 0 {RL}
+CL OUT 0 100p
+.param F=10 RL=2k
+.step param RL list 2k 10k 100k
+.step param F list 5 10 100
+.tran 0 {5/F} 0 10u
+.meas tran voutpp PP V(OUT) FROM={2/F} TO={5/F}
+.end
+
+* Connectivity check: 01_Buffer/B_Buffer_TL084
+Vin SRC 0 SINE(0 1 {F}) AC 1
+Rs SRC ENTRADA 50
+XU1 ENTRADA OUT VCC VEE OUT TL084
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+RL1 OUT 0 {RL}
+CL OUT 0 100p
+.include tsm_models.lib
+.param F=10 RL=2k
+.step param RL list 2k 10k 100k
+.step param F list 5 10 100
+.tran 0 {5/F} 0 10u
+.meas tran voutpp PP V(OUT) FROM={2/F} TO={5/F}
+.end
+
+* Connectivity check: 02_Selector/A_Selector_rotativo
+V1 SUMA 0 1
+R1 SUMA N001 1k
+S1 N001 OUT C1 0 SWM
+VC1 C1 0 PULSE(-7.5 7.5 5m 1u 1u 48m 360m)
+V2 RESTA 0 -1
+R2 RESTA N002 1k
+S2 N002 OUT C2 0 SWM
+VC2 C2 0 PULSE(-7.5 7.5 55m 1u 1u 48m 360m)
+V3 INTEGRAL 0 0.25
+R3 INTEGRAL N003 1k
+S3 N003 OUT C3 0 SWM
+VC3 C3 0 PULSE(-7.5 7.5 105m 1u 1u 48m 360m)
+V4 DERIVADA 0 -0.4
+R4 DERIVADA N004 1k
+S4 N004 OUT C4 0 SWM
+VC4 C4 0 PULSE(-7.5 7.5 155m 1u 1u 48m 360m)
+V5 EXP 0 2.718
+R5 EXP N005 1k
+S5 N005 OUT C5 0 SWM
+VC5 C5 0 PULSE(-7.5 7.5 205m 1u 1u 48m 360m)
+V6 LOG 0 -0.693
+R6 LOG N006 1k
+S6 N006 OUT C6 0 SWM
+VC6 C6 0 PULSE(-7.5 7.5 255m 1u 1u 48m 360m)
+RL1 OUT 0 100k
+CL OUT 0 100p
+.model SWM SW(Ron=0.1 Roff=1e12 Vt=0 Vh=0.1)
+.tran 0 310m 0 10u
+.end
+
+* Connectivity check: 02_Selector/B_CD4066B
+V1 SUMA 0 1
+R1 SUMA N001 1k
+XU5_1 N001 OUT C1 VDD VSS CD4066_EQ
+VC1 C1 0 PULSE(-7.5 7.5 5m 1u 1u 48m 360m)
+V2 RESTA 0 -1
+R2 RESTA N002 1k
+XU5_2 N002 OUT C2 VDD VSS CD4066_EQ
+VC2 C2 0 PULSE(-7.5 7.5 55m 1u 1u 48m 360m)
+V3 INTEGRAL 0 0.25
+R3 INTEGRAL N003 1k
+XU5_3 N003 OUT C3 VDD VSS CD4066_EQ
+VC3 C3 0 PULSE(-7.5 7.5 105m 1u 1u 48m 360m)
+V4 DERIVADA 0 -0.4
+R4 DERIVADA N004 1k
+XU5_4 N004 OUT C4 VDD VSS CD4066_EQ
+VC4 C4 0 PULSE(-7.5 7.5 155m 1u 1u 48m 360m)
+V5 EXP 0 2.718
+R5 EXP N005 1k
+XU6_5 N005 OUT C5 VDD VSS CD4066_EQ
+VC5 C5 0 PULSE(-7.5 7.5 205m 1u 1u 48m 360m)
+V6 LOG 0 -0.693
+R6 LOG N006 1k
+XU6_6 N006 OUT C6 VDD VSS CD4066_EQ
+VC6 C6 0 PULSE(-7.5 7.5 255m 1u 1u 48m 360m)
+RL1 OUT 0 100k
+CL OUT 0 100p
+VDD1 VDD 0 7.5
+VSS1 VSS 0 -7.5
+.include tsm_models.lib
+.step param RON list 125 250 500
+.param RON=125
+.tran 0 310m 0 10u
+.end
+
+* Connectivity check: 03_Sumador/A_Doble_inversor
+XU1 0 N001 VCC VEE VX TL084
+Ri1 A N001 10k
+Rf1 N001 VX 10k
+Radd B N001 10k
+XU2 0 N002 VCC VEE OUT TL084
+Ri2 VX N002 10k
+Rf2 N002 OUT 10k
+Va A 0 SINE({if(CASE==2,0.5,0)} {if(CASE==2,0,0.5)} {F}) AC 1
+Vb B 0 SINE({if(CASE==0,0,0.25)} {if(CASE==0,0.5,0)} {F} 0 0 90)
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param F=10 CASE=0
+.step param CASE list 0 1 2
+.tran 0 {5/F} 0 10u
+.step param F list 5 10 100
+.end
+
+* Connectivity check: 03_Sumador/B_No_inversor
+XU1 N001 N002 VCC VEE OUT TL084
+R1 A N001 10k
+R2 B N001 10k
+Rg 0 N002 10k
+Rf N002 OUT 10k
+Va A 0 SINE({if(CASE==2,0.5,0)} {if(CASE==2,0,0.5)} {F}) AC 1
+Vb B 0 SINE({if(CASE==0,0,0.25)} {if(CASE==0,0.5,0)} {F} 0 0 90)
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param F=10 CASE=0
+.step param CASE list 0 1 2
+.tran 0 {5/F} 0 10u
+.step param F list 5 10 100
+.end
+
+* Connectivity check: 04_Restador/A_Diferencial
+XU1 N001 N002 VCC VEE OUT TL084
+R11 B N002 10k
+R21 A N001 10k
+Rg1 N001 0 10k
+Rf1 N002 OUT 10k
+Va A 0 SINE({if(CASE==2,0.5,0)} {if(CASE==2,0,0.5)} {F}) AC 1
+Vb B 0 SINE({if(CASE==0,0,0.25)} {if(CASE==0,0.5,0)} {F} 0 0 90)
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param F=10 CASE=0
+.step param CASE list 0 1 2
+.tran 0 {5/F} 0 10u
+.step param F list 5 10 100
+.end
+
+* Connectivity check: 04_Restador/B_Doble_inversor
+XU1 0 N001 VCC VEE VX TL084
+Ri1 A N001 10k
+Rf1 N001 VX 10k
+XU2 0 N002 VCC VEE OUT TL084
+Ri2 VX N002 10k
+Rf2 N002 OUT 10k
+Radd B N002 10k
+Va A 0 SINE({if(CASE==2,0.5,0)} {if(CASE==2,0,0.5)} {F}) AC 1
+Vb B 0 SINE({if(CASE==0,0,0.25)} {if(CASE==0,0.5,0)} {F} 0 0 90)
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param F=10 CASE=0
+.step param CASE list 0 1 2
+.tran 0 {5/F} 0 10u
+.step param F list 5 10 100
+.end
+
+* Connectivity check: 05_Integrador/A_Integrador_reset
+XU1 0 N001 VCC VEE VX TL084
+Ri1 IN N001 100k
+Cf1 N001 VX 1u
+Rreset N001 N002 1k
+Sreset N002 VX RESET 0 SRESET
+XU2 0 N003 VCC VEE OUT TL084
+Ri2 VX N003 10k
+Rf2 N003 OUT 10k
+RL1 OUT 0 100k
+Vsig SIG 0 PULSE(-1 1 10m 1u 1u {0.5/F-1u} {1/F})
+Binput IN 0 V=if(time<10m,0,V(SIG))
+Vreset RESET 0 PULSE(1 0 10m 1u 1u 10 20)
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.model SRESET SW(Ron=0.1 Roff=1e12 Vt=0.5 Vh=0.05)
+.param F=5
+.step param F list 5 10 25 50 100
+.tran 0 6 0 20u
+.meas tran outpp PP V(OUT) FROM=5 TO=6
+.include tsm_models.lib
+.end
+
+* Connectivity check: 05_Integrador/B_Integrador_practico
+XU1 0 N001 VCC VEE VX TL084
+Ri1 IN N001 100k
+Cf1 N001 VX 1u
+Rf21 N001 VX 1Meg
+XU2 0 N002 VCC VEE OUT TL084
+Ri2 VX N002 10k
+Rf2 N002 OUT 10k
+RL1 OUT 0 100k
+Vsig SIG 0 PULSE(-1 1 10m 1u 1u {0.5/F-1u} {1/F})
+Binput IN 0 V=if(time<10m,0,V(SIG))
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.param F=5
+.step param F list 5 10 25 50 100
+.tran 0 6 0 20u
+.meas tran outpp PP V(OUT) FROM=5 TO=6
+.include tsm_models.lib
+.end
+
+* Connectivity check: 06_Derivador/A_Resistencia_serie
+XU1 0 N001 VCC VEE VX TL084
+Ci1 IN N002 100n
+Ri1 N002 N001 1k
+Rf1 N001 VX 10k
+XU2 0 N003 VCC VEE OUT TL084
+Ri2 VX N003 10k
+Rf2 N003 OUT 10k
+RL1 OUT 0 100k
+Vin IN 0 PULSE(-1 1 0 {0.5/F} {0.5/F} 0 {1/F}) AC 1
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.param F=10
+.step param F list 5 10 25 50 100
+.tran 0 {6/F} 0 2u
+.meas tran outpp PP V(OUT) FROM={2/F} TO={6/F}
+.include tsm_models.lib
+.end
+
+* Connectivity check: 06_Derivador/B_Doble_compensacion
+XU1 0 N001 VCC VEE VX TL084
+Ci1 IN N002 100n
+Ri1 N002 N001 1k
+Rf1 N001 VX 10k
+Cf21 N001 VX 10n
+XU2 0 N003 VCC VEE OUT TL084
+Ri2 VX N003 10k
+Rf2 N003 OUT 10k
+RL1 OUT 0 100k
+Vin IN 0 PULSE(-1 1 0 {0.5/F} {0.5/F} 0 {1/F}) AC 1
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.param F=10
+.step param F list 5 10 25 50 100
+.tran 0 {6/F} 0 2u
+.meas tran outpp PP V(OUT) FROM={2/F} TO={6/F}
+.include tsm_models.lib
+.end
+
+* Connectivity check: 07_Exponencial/A_Diodos
+XUREF 0 N001 VCC VEE VR TL084
+RiREF VCC N001 90k
+DREF N001 VR 1N4148
+XUSC N002 N003 VCC VEE VD TL084
+R1SC IN N003 100k
+R2SC VR N002 4.7k
+RgSC N002 0 100k
+RfSC N003 VD 4.7k
+XUEXP 0 N004 VCC VEE OUT TL084
+DEXP N004 VD 1N4148
+RtEXP N004 OUT 10k
+Vin IN 0 0
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.temp 25
+.dc Vin -1 1 0.01
+.end
+
+* Connectivity check: 07_Exponencial/B_BJT
+XUREF 0 N001 VCC VEE VR TL084
+RiREF VCC N001 90k
+QREF N001 0 VR 2N3904
+XUSC N002 N003 VCC VEE VD TL084
+R1SC IN N003 100k
+R2SC VR N002 2.57k
+RgSC N002 0 100k
+RfSC N003 VD 2.57k
+XUEXP 0 N004 VCC VEE OUT TL084
+QEXP N004 0 VD 2N3904
+RtEXP N004 OUT 10k
+Vin IN 0 0
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.temp 25
+.dc Vin -1 1 0.01
+.end
+
+* Connectivity check: 08_Logaritmo/A_Diodos
+XUREF 0 N001 VCC VEE VR TL084
+RiREF VCC N001 90k
+DREF N001 VR 1N4148
+XULOG 0 N002 VCC VEE VX TL084
+RiLOG IN N002 10k
+DLOG N002 VX 1N4148
+XUDIFF N003 N004 VCC VEE OUT TL084
+R1DIFF VX N004 4.7k
+R2DIFF VR N003 4.7k
+RgDIFF N003 0 100k
+RfDIFF N004 OUT 100k
+Vin IN 0 0
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.temp 25
+.dc Vin 0.25 2 0.01
+.end
+
+* Connectivity check: 08_Logaritmo/B_BJT
+XUREF 0 N001 VCC VEE VR TL084
+RiREF VCC N001 90k
+QREF N001 0 VR 2N3904
+XULOG 0 N002 VCC VEE VX TL084
+RiLOG IN N002 10k
+QLOG N002 0 VX 2N3904
+XUDIFF N003 N004 VCC VEE OUT TL084
+R1DIFF VX N004 2.57k
+R2DIFF VR N003 2.57k
+RgDIFF N003 0 100k
+RfDIFF N004 OUT 100k
+Vin IN 0 0
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.temp 25
+.dc Vin 0.25 2 0.01
+.end
+
+* Connectivity check: 09_Amplitud/A_Atenuador_no_inversor
+Vin VM 0 SINE(0 0.5 10) AC 1
+Rs VM SEL 1k
+Rsel SEL 0 100k
+XU1 SEL BUF VCC VEE BUF TL084
+Rupper BUF W {max(1m,Ptot*(1-pos))}
+Rlower W N001 {max(1m,Ptot*pos)}
+Rb N001 0 {Ptot/24}
+XU2 W N002 VCC VEE OUT TL084
+Rg 0 N002 10k
+Rf N002 OUT 40k
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param Ptot=100k pos=0
+.step param pos list 0 0.0625 0.166666667 0.375 1
+.tran 0 0.6 0 10u
+.meas tran vinpp PP V(SEL) FROM=0.2 TO=0.6
+.meas tran voutpp PP V(OUT) FROM=0.2 TO=0.6
+.meas tran gain PARAM voutpp/vinpp
+.end
+
+* Connectivity check: 09_Amplitud/B_Doble_inversor
+Vin VM 0 SINE(0 0.5 10) AC 1
+Rs VM SEL 1k
+Rsel SEL 0 100k
+XU1 0 N001 VCC VEE VX TL084
+Ri1 SEL N001 100k
+Rf1 N001 VX 100k
+XU2 0 N002 VCC VEE OUT TL084
+Ri2 VX N002 {Ptot/4.8}
+Rf2 N002 OUT {Ptot/24+pos*Ptot}
+RL1 OUT 0 100k
+VCC1 VCC 0 9
+VEE1 VEE 0 -9
+CdecP VCC 0 100n
+CdecN VEE 0 100n
+.include tsm_models.lib
+.param Ptot=100k pos=0
+.step param pos list 0 0.0625 0.166666667 0.375 1
+.tran 0 0.6 0 10u
+.meas tran vinpp PP V(SEL) FROM=0.2 TO=0.6
+.meas tran voutpp PP V(OUT) FROM=0.2 TO=0.6
+.meas tran gain PARAM voutpp/vinpp
+.end
+
+* Connectivity check: 10_ADC/A_Pasivo
+VinA IN_A 0 SINE(0 {if(FAULT,9,2)} {F})
+RiA IN_A N001 2k
+RbA V33 N001 2538.461538
+RgA N001 0 9428.571429
+RpA N001 ADC_A 1k
+DHA ADC_A V33 BAT85
+DLA 0 ADC_A BAT85
+CA ADC_A 0 100n
+RtestA ADC_A 0 10Meg
+VinB IN_B 0 SINE(0 {if(FAULT,9,2)} {F})
+RiB IN_B N002 2k
+RbB V33 N002 2538.461538
+RgB N002 0 9428.571429
+RpB N002 ADC_B 1k
+DHB ADC_B V33 BAT85
+DLB 0 ADC_B BAT85
+CB ADC_B 0 100n
+RtestB ADC_B 0 10Meg
+VinO IN_O 0 SINE(0 {if(FAULT,9,5)} {F})
+RiO IN_O N003 4.7k
+RbO V33 N003 2386.153846
+RgO N003 0 2314.925373
+RpO N003 ADC_O 1k
+DHO ADC_O V33 BAT85
+DLO 0 ADC_O BAT85
+CO ADC_O 0 100n
+RtestO ADC_O 0 10Meg
+Vref V33 0 3.3
+Cdec V33 0 100n
+.include tsm_models.lib
+.param F=10 FAULT=0
+.step param F list 5 10 50 100
+.step param FAULT list 0 1
+.tran 0 {5/F} 0 10u
+.end
+
+* Connectivity check: 10_ADC/B_Buffer_3V3
+VinA IN_A 0 SINE(0 {if(FAULT,9,2)} {F})
+RiA IN_A N001 2k
+RbA V33 N001 2538.461538
+RgA N001 0 9428.571429
+RpA N001 CL_A 10k
+DHA CL_A V33 BAT85
+DLA 0 CL_A BAT85
+XUA CL_A DR_A V33 0 DR_A MCP6001
+RoutA DR_A ADC_A 1k
+CA ADC_A 0 100n
+RtestA ADC_A 0 10Meg
+VinB IN_B 0 SINE(0 {if(FAULT,9,2)} {F})
+RiB IN_B N002 2k
+RbB V33 N002 2538.461538
+RgB N002 0 9428.571429
+RpB N002 CL_B 10k
+DHB CL_B V33 BAT85
+DLB 0 CL_B BAT85
+XUB CL_B DR_B V33 0 DR_B MCP6001
+RoutB DR_B ADC_B 1k
+CB ADC_B 0 100n
+RtestB ADC_B 0 10Meg
+VinO IN_O 0 SINE(0 {if(FAULT,9,5)} {F})
+RiO IN_O N003 4.7k
+RbO V33 N003 2386.153846
+RgO N003 0 2314.925373
+RpO N003 CL_O 10k
+DHO CL_O V33 BAT85
+DLO 0 CL_O BAT85
+XUO CL_O DR_O V33 0 DR_O MCP6001
+RoutO DR_O ADC_O 1k
+CO ADC_O 0 100n
+RtestO ADC_O 0 10Meg
+Vref V33 0 3.3
+Cdec V33 0 100n
+.include tsm_models.lib
+.param F=10 FAULT=0
+.step param F list 5 10 50 100
+.step param FAULT list 0 1
+.tran 0 {5/F} 0 10u
+.end

@@ -1,0 +1,18 @@
+Version 4
+SymbolType CELL
+LINE Normal 96 0 64 0
+LINE Normal 64 -16 64 16
+LINE Normal 64 16 32 0
+LINE Normal 32 0 64 -16
+LINE Normal 32 -18 32 18
+LINE Normal 32 0 0 0
+WINDOW 0 48 -28 Center 2
+WINDOW 3 48 28 Center 2
+SYMATTR Prefix D
+SYMATTR Value 1N4148
+PIN 96 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 0 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 2

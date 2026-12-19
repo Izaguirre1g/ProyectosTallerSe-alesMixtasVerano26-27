@@ -1,0 +1,175 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\A_Integrador_reset.net
+Start Time: Fri Dec 18 19:09:10 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+Gmin = 5.5165
+vernier = 0.0625
+vernier = 0.03125
+vernier = 0.015625
+vernier = 0.0078125
+Gmin = 5.49501
+vernier = 0.00390625
+vernier = 0.00195312
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 5.50104
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 33.3333%
+Source Step = 63.6364%
+Source Step = 93.9394%
+Source stepping succeeded in finding the operating point.
+
+.step f=5
+.step f=10
+.step f=25
+.step f=50
+.step f=100
+Total elapsed time: 36.472 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\A_Integrador_reset.net
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\tsm_models.lib
+
+
+Measurement: outpp
+  step	PP(V(OUT))	FROM	TO
+     1	1.00040101097	5	6
+     2	0.500429800013	5	6
+     3	0.200458434294	5	6
+     4	0.100453194929	5	6
+     5	0.0504575488158	5	6
+
+Measurement: vinpp
+  step	PP(V(IN))	FROM	TO
+     1	2	5	6
+     2	2	5	6
+     3	2	5	6
+     4	2	5	6
+     5	2	5	6
+
+Measurement: refpp
+  step	PP(V(REF))	FROM	TO
+     1	0.999994753882	5	6
+     2	0.499994839807	5	6
+     3	0.199994834682	5	6
+     4	0.0999946694274	5	6
+     5	0.0499946768996	5	6
+
+Measurement: error_pct
+  step	100*abs(1-outpp/refpp)
+     1	0.0406259219172
+     2	0.086992939116
+     3	0.231805792741
+     4	0.458549945264
+     5	0.925842399381
+
+Measurement: ref_rms
+  step	RMS(V(REF))	FROM	TO
+     1	0.577326394835	5	6
+     2	0.288625433579	5	6
+     3	0.1153970276	5	6
+     4	0.0576832447709	5	6
+     5	0.0288392155532	5	6
+
+Measurement: out_rms
+  step	RMS(V(OUT))	FROM	TO
+     1	0.576507353916	5	6
+     2	0.287862361601	5	6
+     3	0.114663491137	5	6
+     4	0.0569517321685	5	6
+     5	0.0280922645235	5	6
+
+Measurement: rmse
+  step	RMS(V(OUT,REF))	FROM	TO
+     1	0.000943298594643	5	6
+     2	0.000879968922435	5	6
+     3	0.000847353052025	5	6
+     4	0.000846625392415	5	6
+     5	0.000866979388117	5	6
+
+Measurement: nrmse
+  step	100*rmse/ref_rms
+     1	0.163390865736
+     2	0.304882668004
+     3	0.73429365526
+     4	1.46771457774
+     5	3.00625163163
+
+Measurement: offset
+  step	AVG(V(OUT,REF))	FROM	TO
+     1	-0.000941976145171	5	6
+     2	-0.000878729855623	5	6
+     3	-0.000846145744839	5	6
+     4	-0.000845419399032	5	6
+     5	-0.000865733553983	5	6
+
+Measurement: rmse_shape
+  step	sqrt(max(0,rmse*rmse-offset*offset))
+     1	4.99317592663e-05
+     2	4.66813162783e-05
+     3	4.52169577252e-05
+     4	4.51729434793e-05
+     5	4.64615209513e-05
+
+Measurement: vmax
+  step	MAX(V(OUT))	FROM	TO
+     1	0.999238312244	5	6
+     2	0.499331623316	5	6
+     3	0.199346140027	5	6
+     4	0.0993736237288	5	6
+     5	0.0493548810482	5	6
+
+Measurement: vmin
+  step	MIN(V(OUT))	FROM	TO
+     1	-0.00116269872524	5	6
+     2	-0.00109817669727	5	6
+     3	-0.00111229426693	5	6
+     4	-0.00107957120053	5	6
+     5	-0.00110266776755	5	6
+
+Measurement: vavg
+  step	AVG(V(OUT))	FROM	TO
+     1	0.499030768511	5	6
+     2	0.249116554065	5	6
+     3	0.0991266085685	5	6
+     4	0.0491480530771	5	6
+     5	0.0241273474376	5	6
+
+Measurement: vavg_prev
+  step	AVG(V(OUT))	FROM	TO
+     1	0.499203069409	4	5
+     2	0.249277984643	4	5
+     3	0.0992826479669	4	5
+     4	0.049303634233	4	5
+     5	0.0242877961036	4	5
+
+Measurement: drift
+  step	abs(vavg-vavg_prev)
+     1	0.000172300898034
+     2	0.000161430578782
+     3	0.000156039398448
+     4	0.000155581155904
+     5	0.00016044866604
+
+Measurement: error_max
+  step	MAX(abs(V(OUT,REF)))	FROM	TO
+     1	0.00113809732647	5	6
+     2	0.00109612245319	5	6
+     3	0.0010900561756	5	6
+     4	0.00107571669741	5	6
+     5	0.00109841761696	5	6

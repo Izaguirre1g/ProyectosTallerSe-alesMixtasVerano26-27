@@ -1,0 +1,156 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\02_Selector\B_CD4066B.net
+Start Time: Fri Dec 18 15:48:29 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+.step ron=125
+.step ron=250
+.step ron=500
+Total elapsed time: 4.008 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\02_Selector\B_CD4066B.net
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\02_Selector\tsm_models.lib
+
+
+Measurement: out_suma
+  step	AVG(V(OUT))	FROM	TO
+     1	0.988875150681	0.01	0.05
+     2	0.987654328346	0.01	0.05
+     3	0.985221683979	0.01	0.05
+
+Measurement: out_resta
+  step	AVG(V(OUT))	FROM	TO
+     1	-0.988875151201	0.06	0.1
+     2	-0.987654328411	0.06	0.1
+     3	-0.985221624374	0.06	0.1
+
+Measurement: out_int
+  step	AVG(V(OUT))	FROM	TO
+     1	0.247218788396	0.11	0.15
+     2	0.246913579742	0.11	0.15
+     3	0.246305420995	0.11	0.15
+
+Measurement: out_der
+  step	AVG(V(OUT))	FROM	TO
+     1	-0.395550047284	0.16	0.2
+     2	-0.395061736694	0.16	0.2
+     3	-0.39408864915	0.16	0.2
+
+Measurement: out_exp
+  step	AVG(V(OUT))	FROM	TO
+     1	2.68776272642	0.21	0.25
+     2	2.68444441687	0.21	0.25
+     3	2.67783237216	0.21	0.25
+
+Measurement: out_log
+  step	AVG(V(OUT))	FROM	TO
+     1	-0.685290454498	0.26	0.3
+     2	-0.68444442749	0.26	0.3
+     3	-0.682758624283	0.26	0.3
+
+Measurement: err_suma
+  step	100*abs(1-out_suma/1)
+     1	1.11248493195
+     2	1.23456716537
+     3	1.4778316021
+
+Measurement: err_resta
+  step	100*abs(1-out_resta/(-1))
+     1	1.11248487988
+     2	1.23456715893
+     3	1.47783756256
+
+Measurement: err_int
+  step	100*abs(1-out_int/0.25)
+     1	1.11248464157
+     2	1.23456810318
+     3	1.4778316021
+
+Measurement: err_der
+  step	100*abs(1-out_der/(-0.4))
+     1	1.11248817906
+     2	1.23456582662
+     3	1.4778377126
+
+Measurement: err_exp
+  step	100*abs(1-out_exp/2.718)
+     1	1.11248247158
+     2	1.23456891575
+     3	1.47783766901
+
+Measurement: err_log
+  step	100*abs(1-out_log/(-0.693))
+     1	1.11248852845
+     2	1.23457034773
+     3	1.47783199373
+
+Measurement: rmse_suma
+  step	RMS(V(OUT,SUMA))	FROM	TO
+     1	0.0111248493195	0.01	0.05
+     2	0.0123456716537	0.01	0.05
+     3	0.014778316021	0.01	0.05
+
+Measurement: rmse_resta
+  step	RMS(V(OUT,RESTA))	FROM	TO
+     1	0.0111248487988	0.06	0.1
+     2	0.0123456715893	0.06	0.1
+     3	0.0147783756256	0.06	0.1
+
+Measurement: rmse_int
+  step	RMS(V(OUT,INTEGRAL))	FROM	TO
+     1	0.00278121160394	0.11	0.15
+     2	0.00308642025799	0.11	0.15
+     3	0.00369457900524	0.11	0.15
+
+Measurement: rmse_der
+  step	RMS(V(OUT,DERIVADA))	FROM	TO
+     1	0.00444995867678	0.16	0.2
+     2	0.00493826926701	0.16	0.2
+     3	0.00591135681097	0.16	0.2
+
+Measurement: rmse_exp
+  step	RMS(V(OUT,EXP))	FROM	TO
+     1	0.0302372087278	0.21	0.25
+     2	0.0335555182803	0.21	0.25
+     3	0.0401675629939	0.21	0.25
+
+Measurement: rmse_log
+  step	RMS(V(OUT,LOG))	FROM	TO
+     1	0.00770956409883	0.26	0.3
+     2	0.00855559110641	0.26	0.3
+     3	0.0102413943132	0.26	0.3
+
+Measurement: off_12
+  step	RMS(V(OUT))	FROM	TO
+     1	3.80447756895e-06	0.0535	0.0545
+     2	3.79624984912e-06	0.0535	0.0545
+     3	3.7798743729e-06	0.0535	0.0545
+
+Measurement: off_23
+  step	RMS(V(OUT))	FROM	TO
+     1	3.09754355184e-06	0.1035	0.1045
+     2	3.08930321534e-06	0.1035	0.1045
+     3	3.07290252405e-06	0.1035	0.1045
+
+Measurement: off_34
+  step	RMS(V(OUT))	FROM	TO
+     1	4.12685048921e-06	0.1535	0.1545
+     2	4.11797079978e-06	0.1535	0.1545
+     3	4.10029699568e-06	0.1535	0.1545
+
+Measurement: off_45
+  step	RMS(V(OUT))	FROM	TO
+     1	3.37276786192e-06	0.2035	0.2045
+     2	3.36398423063e-06	0.2035	0.2045
+     3	3.34650152539e-06	0.2035	0.2045
+
+Measurement: off_56
+  step	RMS(V(OUT))	FROM	TO
+     1	8.88026810411e-07	0.2535	0.2545
+     2	8.52061859336e-07	0.2535	0.2545
+     3	6.49232164824e-07	0.2535	0.2545

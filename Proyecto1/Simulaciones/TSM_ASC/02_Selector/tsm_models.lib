@@ -1,0 +1,7 @@
+* Los discretos 1N4148, 2N3904 y BAT85 se resuelven desde las bibliotecas estandar de LTspice.
+* CD4066B equivalente: interruptor referido al punto medio de alimentacion.
+.subckt CD4066_EQ a b ctl vp vn params: RCHAN={RON}
+Bmid mid 0 V=(V(vp)+V(vn))/2
+Schan a b ctl mid SW4066
+.model SW4066 SW(Ron={RCHAN} Roff=1e12 Vt=0 Vh=0)
+.ends CD4066_EQ

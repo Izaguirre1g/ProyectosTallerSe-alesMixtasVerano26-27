@@ -1,0 +1,140 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\06_Derivador\B_Doble_compensacion.net
+Start Time: Fri Dec 18 20:16:23 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+.step f=5
+.step f=10
+.step f=25
+.step f=50
+.step f=100
+Total elapsed time: 37.166 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\06_Derivador\B_Doble_compensacion.net
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\06_Derivador\tsm_models.lib
+
+
+Measurement: outpp
+  step	PP(V(OUT))	FROM	TO
+     1	0.0399994552135	0.4	1.2
+     2	0.0799989104271	0.2	0.6
+     3	0.199997268617	0.08	0.24
+     4	0.399994552135	0.04	0.12
+     5	0.799989104271	0.02	0.06
+
+Measurement: vinpp
+  step	PP(V(IN))	FROM	TO
+     1	1.99998754263	0.4	1.2
+     2	1.99997514486	0.2	0.6
+     3	1.99995911121	0.08	0.24
+     4	1.99993091822	0.04	0.12
+     5	1.99967777729	0.02	0.06
+
+Measurement: refpp
+  step	0.008*F
+     1	0.04
+     2	0.08
+     3	0.2
+     4	0.4
+     5	0.8
+
+Measurement: ref_rms
+  step	0.004*F
+     1	0.02
+     2	0.04
+     3	0.1
+     4	0.2
+     5	0.4
+
+Measurement: out_rms
+  step	RMS(V(OUT))	FROM	TO
+     1	0.0199766831553	0.4	1.2
+     2	0.0399073832942	0.2	0.6
+     3	0.0994226566257	0.08	0.24
+     4	0.197687548649	0.04	0.12
+     5	0.390702643144	0.02	0.06
+
+Measurement: error_pct
+  step	100*abs(1-outpp/refpp)
+     1	0.00136196613312
+     2	0.00136196613312
+     3	0.00136569142342
+     4	0.00136196613312
+     5	0.00136196613312
+
+Measurement: rmse
+  step	RMS(V(OUT,REF))	FROM	TO
+     1	0.00119072063539	0.4	1.2
+     2	0.00336759063937	0.2	0.6
+     3	0.0133305247266	0.08	0.24
+     4	0.0377128754765	0.04	0.12
+     5	0.106437408475	0.02	0.06
+
+Measurement: nrmse
+  step	100*rmse/ref_rms
+     1	5.95360317696
+     2	8.41897659843
+     3	13.3305247266
+     4	18.8564377383
+     5	26.6093521188
+
+Measurement: offset
+  step	AVG(V(OUT,REF))	FROM	TO
+     1	1.10180300885e-05	0.4	1.2
+     2	1.11708546245e-05	0.2	0.6
+     3	1.11047834366e-05	0.08	0.24
+     4	1.16217078177e-05	0.04	0.12
+     5	1.26675255065e-05	0.02	0.06
+
+Measurement: error_max
+  step	MAX(abs(V(OUT,REF)))	FROM	TO
+     1	0.0399990826845	0.4	1.2
+     2	0.0799871943891	0.2	0.6
+     3	0.199967674911	0.08	0.24
+     4	0.399934023619	0.04	0.12
+     5	0.799599140882	0.02	0.06
+
+Measurement: vmax
+  step	MAX(V(OUT))	FROM	TO
+     1	0.0200106985867	0.4	1.2
+     2	0.0400104261935	0.2	0.6
+     3	0.100009605289	0.08	0.24
+     4	0.200008243322	0.04	0.12
+     5	0.40000551939	0.02	0.06
+
+Measurement: vmin
+  step	MIN(V(OUT))	FROM	TO
+     1	-0.0199887566268	0.4	1.2
+     2	-0.0399884842336	0.2	0.6
+     3	-0.0999876633286	0.08	0.24
+     4	-0.199986308813	0.04	0.12
+     5	-0.399983584881	0.02	0.06
+
+Measurement: pos_avg
+  step	AVG(V(OUT))	FROM	TO
+     1	0.0200106985867	0.42	0.48
+     2	0.0400104261935	0.21	0.24
+     3	0.100009605289	0.084	0.096
+     4	0.200008241501	0.042	0.048
+     5	0.400001794188	0.021	0.024
+
+Measurement: neg_avg
+  step	AVG(V(OUT))	FROM	TO
+     1	-0.0199887566268	0.52	0.58
+     2	-0.0399884842336	0.26	0.29
+     3	-0.0999876633286	0.104	0.116
+     4	-0.199985909991	0.052	0.058
+     5	-0.399980739403	0.026	0.029
+
+Measurement: plateau_err_pct
+  step	100*max(abs(pos_avg-0.004*F),abs(neg_avg+0.004*F))/(0.004*F)
+     1	0.0562168657865
+     2	0.0287894159584
+     3	0.0123366713535
+     4	0.00704500433246
+     5	0.00481514919645

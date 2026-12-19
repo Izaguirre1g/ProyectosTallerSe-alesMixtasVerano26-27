@@ -1,0 +1,25 @@
+Comprobacion estatica; no es una ejecucion SPICE.
+20 esquematicos; cables, nodos, simbolos y valores anteriores preservados.
+
+01_Buffer/A_Conexion_directa.asc: sin modelos de la lista
+01_Buffer/B_Buffer_TL084.asc: TL084=1
+02_Selector/A_Selector_rotativo.asc: sin modelos de la lista
+02_Selector/B_CD4066B.asc: CD4066_EQ=6
+03_Sumador/A_Doble_inversor.asc: TL084=2
+03_Sumador/B_No_inversor.asc: TL084=1
+04_Restador/A_Diferencial.asc: TL084=1
+04_Restador/B_Doble_inversor.asc: TL084=2
+05_Integrador/A_Integrador_reset.asc: TL084=2
+05_Integrador/B_Integrador_practico.asc: TL084=2
+06_Derivador/A_Resistencia_serie.asc: TL084=2
+06_Derivador/B_Doble_compensacion.asc: TL084=2
+07_Exponencial/A_Diodos.asc: 1N4148=2, TL084=3
+07_Exponencial/B_BJT.asc: 2N3904=2, TL084=3
+08_Logaritmo/A_Diodos.asc: 1N4148=2, TL084=3
+08_Logaritmo/B_BJT.asc: 2N3904=2, TL084=3
+09_Amplitud/A_Atenuador_no_inversor.asc: TL084=2
+09_Amplitud/B_Doble_inversor.asc: TL084=2
+10_ADC/A_Pasivo.asc: BAT85=6
+10_ADC/B_Buffer_3V3.asc: BAT85=6, MCP6001=3
+
+Totales: {'TL084': 31, 'CD4066_EQ': 6, '1N4148': 4, '2N3904': 4, 'BAT85': 12, 'MCP6001': 3}

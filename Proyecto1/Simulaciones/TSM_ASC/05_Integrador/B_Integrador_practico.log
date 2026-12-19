@@ -1,0 +1,148 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\B_Integrador_practico.net
+Start Time: Fri Dec 18 19:10:12 2026
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+.step f=5
+.step f=10
+.step f=25
+.step f=50
+.step f=100
+Total elapsed time: 26.037 seconds.
+
+Files loaded:
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\B_Integrador_practico.net
+C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\tsm_models.lib
+
+
+Measurement: outpp
+  step	PP(V(OUT))	FROM	TO
+     1	1.00098103285	5	6
+     2	0.50110052526	5	6
+     3	0.200687341392	5	6
+     4	0.100506141782	5	6
+     5	0.0503994394094	5	6
+
+Measurement: vinpp
+  step	PP(V(IN))	FROM	TO
+     1	2	5	6
+     2	2	5	6
+     3	2	5	6
+     4	2	5	6
+     5	2	5	6
+
+Measurement: refpp
+  step	PP(V(REF))	FROM	TO
+     1	0.999994714639	5	6
+     2	0.499994691342	5	6
+     3	0.199994687819	5	6
+     4	0.0999946892266	5	6
+     5	0.0499946864816	5	6
+
+Measurement: error_pct
+  step	100*abs(1-outpp/refpp)
+     1	0.0986323422546
+     2	0.221169131781
+     3	0.34633598571
+     4	0.511479718731
+     5	0.809591891242
+
+Measurement: ref_rms
+  step	RMS(V(REF))	FROM	TO
+     1	0.577332090491	5	6
+     2	0.288662279066	5	6
+     3	0.115435026373	5	6
+     4	0.0577190334968	5	6
+     5	0.0288572531777	5	6
+
+Measurement: out_rms
+  step	RMS(V(OUT))	FROM	TO
+     1	0.288477387731	5	6
+     2	0.144256317402	5	6
+     3	0.057699518154	5	6
+     4	0.0288428119234	5	6
+     5	0.014423838332	5	6
+
+Measurement: rmse
+  step	RMS(V(OUT,REF))	FROM	TO
+     1	0.498051869453	5	6
+     2	0.249083906751	5	6
+     3	0.0996866339157	5	6
+     4	0.0499168895196	5	6
+     5	0.0250232717633	5	6
+
+Measurement: nrmse
+  step	100*rmse/ref_rms
+     1	86.2678305358
+     2	86.2890390659
+     3	86.3573536108
+     4	86.4825456968
+     5	86.7139765841
+
+Measurement: offset
+  step	AVG(V(OUT,REF))	FROM	TO
+     1	-0.497969062448	5	6
+     2	-0.249073670095	5	6
+     3	-0.0996860264806	5	6
+     4	-0.0499167911183	5	6
+     5	-0.0250232451759	5	6
+
+Measurement: rmse_shape
+  step	sqrt(max(0,rmse*rmse-offset*offset))
+     1	0.00908171295076
+     2	0.002258200118
+     3	0.000348002786428
+     4	9.91148703039e-05
+     5	3.64774912261e-05
+
+Measurement: vmax
+  step	MAX(V(OUT))	FROM	TO
+     1	0.502631485462	5	6
+     2	0.251555889845	5	6
+     3	0.100665070117	5	6
+     4	0.0503488704562	5	6
+     5	0.0251784753054	5	6
+
+Measurement: vmin
+  step	MIN(V(OUT))	FROM	TO
+     1	-0.498349547386	5	6
+     2	-0.249544635415	5	6
+     3	-0.100022271276	5	6
+     4	-0.0501572713256	5	6
+     5	-0.0252209641039	5	6
+
+Measurement: vavg
+  step	AVG(V(OUT))	FROM	TO
+     1	0.0020101372557	5	6
+     2	0.00092632985993	5	6
+     3	0.000293176058075	5	6
+     4	7.67077215906e-05	5	6
+     5	-3.01202767793e-05	5	6
+
+Measurement: vavg_prev
+  step	AVG(V(OUT))	FROM	TO
+     1	0.00570180752321	4	5
+     2	0.00277863983596	4	5
+     3	0.00103196303293	4	5
+     4	0.000446101465296	4	5
+     5	0.000154496678906	4	5
+
+Measurement: drift
+  step	abs(vavg-vavg_prev)
+     1	0.0036916702675
+     2	0.00185230997603
+     3	0.000738786974852
+     4	0.000369393743705
+     5	0.000184616955685
+
+Measurement: error_max
+  step	MAX(abs(V(OUT,REF)))	FROM	TO
+     1	0.511307432083	5	6
+     2	0.252617985941	5	6
+     3	0.100364593236	5	6
+     4	0.050153426826	5	6
+     5	0.0252167453496	5	6

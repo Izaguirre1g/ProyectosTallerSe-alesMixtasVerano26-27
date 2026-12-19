@@ -1,0 +1,114 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Fase 1: Requerimientos}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Listado de requerimientos de ingeniería}{1}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Partes involucradas}{1}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Requerimientos funcionales}{1}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Requerimientos eléctricos}{2}{subsubsection.1.1.3}%
+\contentsline {subsubsection}{\numberline {1.1.4}Consideraciones eléctricas de los componentes}{4}{subsubsection.1.1.4}%
+\contentsline {subsubsection}{\numberline {1.1.5}Requerimientos de desempeño}{4}{subsubsection.1.1.5}%
+\contentsline {paragraph}{Frecuencia de muestreo}{5}{section*.2}%
+\contentsline {paragraph}{Resolución del ADC}{6}{section*.3}%
+\contentsline {paragraph}{Métricas de error}{6}{section*.4}%
+\contentsline {subsubsection}{\numberline {1.1.6}Requerimientos de validación}{7}{subsubsection.1.1.6}%
+\contentsline {subsubsection}{\numberline {1.1.7}Restricciones de diseño}{7}{subsubsection.1.1.7}%
+\contentsline {subsubsection}{\numberline {1.1.8}Resumen de especificaciones preliminares}{8}{subsubsection.1.1.8}%
+\contentsline {subsection}{\numberline {1.2}Estado del arte de topologías con amplificadores operacionales y circuitos integrados lineales}{9}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Operaciones aritméticas: suma y resta}{10}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Integración analógica}{10}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Derivación analógica}{11}{subsubsection.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}Operaciones exponencial y logarítmica}{11}{subsubsection.1.2.4}%
+\contentsline {paragraph}{Exponencial.}{11}{section*.5}%
+\contentsline {paragraph}{Logaritmo.}{12}{section*.6}%
+\contentsline {subsubsection}{\numberline {1.2.5}Topologías candidatas para etapas auxiliares}{12}{subsubsection.1.2.5}%
+\contentsline {subsubsection}{\numberline {1.2.6}Resumen de topologías por operación}{12}{subsubsection.1.2.6}%
+\contentsline {subsection}{\numberline {1.3}Revisión de normas, estándares y hojas de datos}{13}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Normas y estándares de referencia}{13}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Amplificador operacional TL084}{14}{subsubsection.1.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.3}Interruptor analógico CD4066B}{15}{subsubsection.1.3.3}%
+\contentsline {subsubsection}{\numberline {1.3.4}Diodo 1N4148}{16}{subsubsection.1.3.4}%
+\contentsline {subsubsection}{\numberline {1.3.5}Microcontrolador candidato y ADC}{16}{subsubsection.1.3.5}%
+\contentsline {subsubsection}{\numberline {1.3.6}Convertidor digital a analógico MCP4725}{17}{subsubsection.1.3.6}%
+\contentsline {subsubsection}{\numberline {1.3.7}Componentes pasivos y prácticas de montaje}{17}{subsubsection.1.3.7}%
+\contentsline {subsubsection}{\numberline {1.3.8}Trazabilidad con los requerimientos}{17}{subsubsection.1.3.8}%
+\contentsline {subsection}{\numberline {1.4}Definición de especificaciones de trabajo}{18}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Alimentación y excursión de las señales}{18}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Amplitudes, frecuencias y ancho de banda}{18}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Convención de escalas y ganancia de salida}{19}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Especificaciones particulares de las operaciones}{19}{subsubsection.1.4.4}%
+\contentsline {paragraph}{Suma y resta.}{19}{section*.7}%
+\contentsline {paragraph}{Integral.}{19}{section*.8}%
+\contentsline {paragraph}{Derivada.}{20}{section*.9}%
+\contentsline {paragraph}{Exponencial.}{20}{section*.10}%
+\contentsline {paragraph}{Logaritmo.}{20}{section*.11}%
+\contentsline {subsubsection}{\numberline {1.4.5}Acondicionamiento y adquisición digital}{21}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Criterios de adquisición, calibración y aceptación}{22}{subsubsection.1.4.6}%
+\contentsline {subsubsection}{\numberline {1.4.7}Resumen de las especificaciones de trabajo}{22}{subsubsection.1.4.7}%
+\contentsline {section}{\numberline {2}Fase 2: Diseño}{23}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Diagrama de bloques del sistema}{23}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Descripción de las etapas}{23}{subsubsection.2.1.1}%
+\contentsline {paragraph}{Entrada y distribución.}{23}{section*.12}%
+\contentsline {paragraph}{Procesamiento analógico.}{24}{section*.13}%
+\contentsline {paragraph}{Selección de operación.}{24}{section*.14}%
+\contentsline {paragraph}{Control de amplitud.}{24}{section*.15}%
+\contentsline {paragraph}{Acondicionamiento y adquisición.}{24}{section*.16}%
+\contentsline {paragraph}{Verificador y visualización.}{24}{section*.17}%
+\contentsline {subsubsection}{\numberline {2.1.2}Interfaces entre etapas}{24}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}Presupuesto preliminar de amplificadores operacionales}{25}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}Flujo de verificación y estrategia de integración}{26}{subsubsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.2}Opciones de la etapa de entrada y buffer}{27}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Opciones de selección de operación}{30}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Opciones de selección de operación}{30}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Alternativa A: selector rotativo mecánico}{30}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Alternativa B: interruptores bilaterales CD4066B}{31}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Cálculo de pérdidas y comparación}{33}{subsubsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.4}Plan de simulación}{34}{subsubsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.5}Opciones para la suma y resta}{34}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Opciones para la suma y resta}{34}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}Sumador A: inversor con corrección de signo}{34}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}Sumador B: no inversor}{35}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}Restador A: amplificador diferencial}{36}{subsubsection.2.6.3}%
+\contentsline {subsubsection}{\numberline {2.6.4}Restador B: inversión de $a$ y suma inversora}{36}{subsubsection.2.6.4}%
+\contentsline {subsubsection}{\numberline {2.6.5}Alimentación común y conexiones}{37}{subsubsection.2.6.5}%
+\contentsline {subsubsection}{\numberline {2.6.6}Comparación y selección preliminar}{37}{subsubsection.2.6.6}%
+\contentsline {subsubsection}{\numberline {2.6.7}Plan de simulación}{38}{subsubsection.2.6.7}%
+\contentsline {subsection}{\numberline {2.7}Opciones para el integrador}{38}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Opciones para el integrador}{38}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Alternativa A: integrador con reinicio}{38}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}Alternativa B: integrador práctico}{39}{subsubsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.3}Resultados esperados y comparación}{39}{subsubsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.9}Opciones para el derivador}{41}{subsection.2.9}%
+\contentsline {subsubsection}{\numberline {2.9.1}Alternativa A: derivador con resistencia serie}{41}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.2}Alternativa B: derivador con doble compensación}{42}{subsubsection.2.9.2}%
+\contentsline {subsubsection}{\numberline {2.9.3}Comparación teórica y pruebas}{42}{subsubsection.2.9.3}%
+\contentsline {subsubsection}{\numberline {2.9.4}Asignación preliminar del TL084 y validación}{44}{subsubsection.2.9.4}%
+\contentsline {subsection}{\numberline {2.10}Opciones para la exponencial y el logaritmo}{44}{subsection.2.10}%
+\contentsline {subsection}{\numberline {2.11}Opciones para la exponencial y el logaritmo}{44}{subsection.2.11}%
+\contentsline {subsubsection}{\numberline {2.11.1}Referencia común y escalamiento}{44}{subsubsection.2.11.1}%
+\contentsline {subsubsection}{\numberline {2.11.2}Exponencial A: diodos 1N4148}{45}{subsubsection.2.11.2}%
+\contentsline {subsubsection}{\numberline {2.11.3}Exponencial B: BJT NPN}{46}{subsubsection.2.11.3}%
+\contentsline {subsubsection}{\numberline {2.11.4}Logaritmo A: diodos 1N4148}{47}{subsubsection.2.11.4}%
+\contentsline {subsubsection}{\numberline {2.11.5}Logaritmo B: BJT NPN}{48}{subsubsection.2.11.5}%
+\contentsline {subsubsection}{\numberline {2.11.6}Calibración, comparación y pruebas}{49}{subsubsection.2.11.6}%
+\contentsline {subsection}{\numberline {2.12}Opciones para el control de amplitud}{50}{subsection.2.12}%
+\contentsline {subsection}{\numberline {2.13}Opciones para el control de amplitud}{50}{subsection.2.13}%
+\contentsline {subsubsection}{\numberline {2.13.1}Alternativa A: buffer, divisor ajustable y amplificador no inversor}{51}{subsubsection.2.13.1}%
+\contentsline {subsubsection}{\numberline {2.13.2}Alternativa B: inversor unitario e inversor de ganancia ajustable}{51}{subsubsection.2.13.2}%
+\contentsline {subsubsection}{\numberline {2.13.3}Calibración, límites de operación y verificación}{52}{subsubsection.2.13.3}%
+\contentsline {subsubsection}{\numberline {2.13.4}Comparación preliminar y asignación de recursos}{53}{subsubsection.2.13.4}%
+\contentsline {subsection}{\numberline {2.14}Opciones de acondicionamiento hacia el ADC}{53}{subsection.2.14}%
+\contentsline {subsection}{\numberline {2.15}Opciones de acondicionamiento hacia el ADC}{53}{subsection.2.15}%
+\contentsline {subsubsection}{\numberline {2.15.1}Alternativa A: acondicionamiento resistivo pasivo}{54}{subsubsection.2.15.1}%
+\contentsline {subsubsection}{\numberline {2.15.2}Alternativa B: acondicionamiento con buffer unipolar}{55}{subsubsection.2.15.2}%
+\contentsline {subsubsection}{\numberline {2.15.3}Protección y límites de las alternativas}{55}{subsubsection.2.15.3}%
+\contentsline {subsubsection}{\numberline {2.15.4}Calibración y comparación de alternativas}{56}{subsubsection.2.15.4}%
+\contentsline {paragraph}{Plan de simulación.}{56}{section*.22}%
+\contentsline {subsection}{\numberline {2.16}Selección del microcontrolador y estrategia de muestreo}{57}{subsection.2.16}%
+\contentsline {section}{\numberline {3}Fase 3: Simulación}{57}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Preparación del entorno y modelos SPICE}{57}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Simulación de opciones por bloque}{57}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Simulación de casos límite}{57}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Simulación del sistema integrado}{57}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Modelo de referencia del procesamiento digital}{57}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Comparación de opciones de solución}{57}{section.4}%
+\contentsline {section}{\numberline {5}Selección de la propuesta final}{57}{section.5}%
+\contentsline {section}{Referencias}{58}{section*.23}%

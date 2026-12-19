@@ -1,0 +1,63 @@
+PROYECTO TSM - ESQUEMATICOS LTSPICE - MODELOS SELECCIONADOS
+==========================================================
+20 archivos .asc editables (dos alternativas por cada uno de los diez casos).
+
+INICIO
+1. Extraiga todo el ZIP. Conserve cada .asy y .lib junto a sus .asc.
+2. LTspice > File > Open > 01_Buffer/B_Buffer_TL084.asc > Run.
+3. Haga clic en nodos o use Add Trace. Zoom to Fit para visualizar el circuito.
+4. Las etiquetas iguales representan el mismo nodo aunque no haya un cable largo.
+5. Las directivas iniciales estan incorporadas; para otro analisis desactive el anterior.
+6. Si LTspice no localiza un simbolo personalizado, agregue la carpeta del circuito
+   a la ruta de busqueda de simbolos en Settings > Search Paths.
+
+MODELOS
+TL084: oficial TI SLOJ071, 31 instancias. Modelo individual de cinco terminales.
+MCP6004: oficial Microchip rev G, nombre SPICE MCP6001, tres instancias.
+1N4148: biblioteca standard.dio de LTspice, cuatro instancias.
+2N3904: biblioteca standard.bjt de LTspice, cuatro instancias.
+BAT85: biblioteca standard.dio de LTspice, doce instancias.
+CD4066_EQ: seis canales, equivalente parametrizado (NO modelo oficial).
+   Ron=125 ohm nominal; barrido 125, 250 y 500 ohm para sensibilidad.
+   Roff=1e12 ohm, Vt=0 V respecto al punto medio de la alimentacion, Vh=0.
+   Roff y umbral son simplificaciones; no incluye capacitancias, inyeccion de carga,
+   limites de riel ni dependencia de Ron con la senal o temperatura.
+Los modelos de los discretos se resuelven por nombre y prefijo D/Q desde la
+instalacion de LTspice; no se distribuyen copias de standard.dio ni standard.bjt.
+Si aparece un error de modelo, compruebe los nombres en Pick New Diode/Transistor.
+
+CASOS Y TRAZAS
+01 Buffer: V(SRC), V(OUT); cargas y frecuencias barridas.
+02 Selector: V(OUT); seis canales de prueba con ventanas sin solapamiento.
+03 Sumador y 04 Restador: V(A), V(B), V(OUT); CASE=0 AC+AC, 1 AC+DC, 2 DC+DC.
+05 Integrador y 06 Derivador: V(IN), V(VX), V(OUT); barrido de frecuencia.
+07 Exponencial y 08 Logaritmo: V(IN), V(OUT); barrido DC a 25 grados C.
+09 Amplitud: V(SEL), V(OUT); pos=0..1, barrido del potenciometro.
+10 ADC: V(IN_A), V(IN_B), V(IN_O), V(ADC_A), V(ADC_B), V(ADC_O).
+   FAULT=0 condiciones nominales; FAULT=1 entradas +/-9 V.
+
+ALCANCE
+- Se conservaron todos los cables, nodos, simbolos, fuentes y valores de componentes
+  anteriores, salvo los nombres de los modelos discretos. Se actualizo el barrido
+  de sensibilidad Ron y se elimino la histeresis artificial en el equivalente CD4066.
+- TL084: macromodelo con encabezado de referencia +/-15 V; se conservan +/-9 V
+  en los ensayos correspondientes. Validar el comportamiento a esta alimentacion.
+- MCP6001: familia MCP6001/2/4; comprobar compatibilidad PSpice/LTspice.
+- Diodos y BJT: modelos nominales, no garantizan emparejamiento fisico. La escala
+  de 4.7 k y 2.57 k en funciones no lineales requiere calibracion con los nuevos
+  modelos y la temperatura; no se ha ajustado para forzar coincidencia con la teoria.
+- MCP6004, 2N3904 y BAT85 son candidatos no confirmados en el inventario fisico.
+- Selector mecanico e interruptor de reset se representan con interruptores SPICE.
+- No se simula el ADC SAR de ESP32 ni se garantiza proteccion fisica; comprobar
+  limites, corriente de falla y capacidad de absorcion del riel de 3.3 V antes
+  de conectar una ESP32. El filtro RC no satisface por si solo 30 dB a Nyquist.
+- Los esquematicos son bancos de prueba independientes, no el sistema integrado.
+- Se verificaron programaticamente las referencias de modelos, dependencias locales
+  y la conservacion del cableado. No se ha abierto ni ejecutado LTspice en este entorno.
+  No se incluyen resultados de simulacion ni se certifica su precision.
+
+FUENTES
+https://www.ti.com/product/TL084
+https://www.ti.com/product/CD4066B
+https://www.microchip.com/en-us/product/MCP6004
+Bibliotecas locales LTspice: standard.dio y standard.bjt.

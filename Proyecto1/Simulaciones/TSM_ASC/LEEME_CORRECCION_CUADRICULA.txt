@@ -1,0 +1,27 @@
+CORRECCION DE CUADRICULA
+Los 20 esquematicos fueron alineados a la cuadricula de 16 unidades de LTspice.
+En ambos buffers, Vin y Rs se conectaron por cable visible; se conserva SRC.
+Se compararon los grupos de terminales y etiquetas de cada red antes y despues.
+No se modificaron valores, modelos, directivas ni simbolos.
+No se ha ejecutado LTspice en este entorno. Comprobar el netlist y ejecutar las simulaciones.
+
+TSM_ASC/01_Buffer/A_Conexion_directa.asc: 8 terminales, 3 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/01_Buffer/B_Buffer_TL084.asc: 21 terminales, 6 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/02_Selector/A_Selector_rotativo.asc: 64 terminales, 20 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/02_Selector/B_CD4066B.asc: 74 terminales, 22 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/03_Sumador/A_Doble_inversor.asc: 34 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/03_Sumador/B_No_inversor.asc: 27 terminales, 8 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/04_Restador/A_Diferencial.asc: 27 terminales, 8 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/04_Restador/B_Doble_inversor.asc: 34 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/05_Integrador/A_Integrador_reset.asc: 40 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/05_Integrador/B_Integrador_practico.asc: 34 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/06_Derivador/A_Resistencia_serie.asc: 32 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/06_Derivador/B_Doble_compensacion.asc: 34 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/07_Exponencial/A_Diodos.asc: 43 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/07_Exponencial/B_BJT.asc: 45 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/08_Logaritmo/A_Diodos.asc: 43 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/08_Logaritmo/B_BJT.asc: 45 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/09_Amplitud/A_Atenuador_no_inversor.asc: 36 terminales, 10 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/09_Amplitud/B_Doble_inversor.asc: 34 terminales, 9 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/10_ADC/A_Pasivo.asc: 58 terminales, 11 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.
+TSM_ASC/10_ADC/B_Buffer_3V3.asc: 79 terminales, 17 redes con terminales/etiquetas. Topologia conservada, cuadricula verificada.

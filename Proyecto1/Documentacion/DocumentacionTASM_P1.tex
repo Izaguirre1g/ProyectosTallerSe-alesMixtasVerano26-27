@@ -1,0 +1,2137 @@
+% !TeX program = pdflatex
+% Proyecto CE-1112. Archivo único: no requiere .bib ni imágenes externas.
+\documentclass[11pt,letterpaper,oneside]{article}
+
+% ==================== PREÁMBULO ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,babel,positioning}
+\usepackage{booktabs,longtable,array}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.5em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ==================== DATOS EDITABLES ====================
+\newcommand{\integrantes}{Nombre del integrante 1 \\ Nombre del integrante 2 \\ Nombre del integrante 3 \\ Nombre del integrante 4}
+\newcommand{\profesor}{Luis Chavarría Zamora}
+\newcommand{\fechaentrega}{7 de enero de 2027}
+
+\begin{document}
+
+% ==================== PORTADA ====================
+\begin{titlepage}
+    \centering
+    {\Large\bfseries Instituto Tecnológico de Costa Rica\par}
+    \vspace{0.4cm}
+    {\large Escuela de Ingeniería en Computadores\par}
+    {\large CE-1112 --- Taller de Señales Mixtas\par}
+    \vfill
+    {\Large\bfseries Proyecto 1\par}
+    \vspace{0.5cm}
+    {\Huge\bfseries Calculadora Analógica y Verificador\par}
+    \vspace{0.5cm}
+    {\Large Documento de diseño\par}
+    \vfill
+    {\large\bfseries Integrantes\par}
+    \vspace{0.3cm}
+    {\large \integrantes\par}
+    \vspace{1cm}
+    {\large\bfseries Profesor\par}
+    {\large \profesor\par}
+    \vfill
+    {\large Cartago, Costa Rica\par}
+    {\large \fechaentrega\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ==================== FASE 1 ====================
+\section{Fase 1: Requerimientos}
+\subsection{Listado de requerimientos de ingeniería}
+\label{sec:requerimientos}
+
+El sistema consiste en una calculadora analógica capaz de realizar operaciones matemáticas sobre señales constantes y variables en el tiempo, mediante amplificadores operacionales y otros circuitos integrados lineales. Adicionalmente, se requiere una etapa de verificación digital mediante un microcontrolador que permita comparar los resultados obtenidos experimentalmente \cite{enunciado_proyecto}.
+
+Los requerimientos se clasifican en funcionales, eléctricos, de desempeño y de validación. Se distinguen las especificaciones establecidas en el enunciado de los criterios de ingeniería propuestos por el equipo desarrollador.
+
+\subsubsection{Partes involucradas}
+En la Tabla~\ref{tab:partes_involucradas} se identifican las principales partes involucradas en el desarrollo y utilización del sistema.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}@{}}
+\caption{Partes involucradas en el proyecto.}\label{tab:partes_involucradas}\\
+\toprule
+\textbf{Parte involucrada} & \textbf{Necesidad} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{Parte involucrada} & \textbf{Necesidad} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Profesor & Evaluar el funcionamiento de las operaciones matemáticas y el cumplimiento de las especificaciones del proyecto. \\
+Usuario del sistema & Seleccionar las operaciones matemáticas, controlar la amplificación y visualizar los resultados. \\
+Equipo desarrollador & Diseñar, simular, implementar y validar el sistema considerando los recursos y componentes disponibles. \\
+Laboratorio & Garantizar la compatibilidad del sistema con los instrumentos de generación, alimentación y medición de señales. \\
+\end{longtable}
+
+
+\subsubsection{Requerimientos funcionales}
+Los requerimientos funcionales describen las operaciones y funcionalidades que debe proporcionar el sistema. Estos se establecen principalmente a partir de las especificaciones del proyecto \cite{enunciado_proyecto}.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Requerimientos funcionales del sistema.}\label{tab:requerimientos_funcionales}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} & \textbf{Tipo} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} & \textbf{Tipo} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RF-01 & Recepción de dos señales analógicas independientes. & Conectar las señales $a(t)$ y $b(t)$ provenientes del generador de funciones. & Obligatorio \\
+RF-02 & Compatibilidad con señales constantes y variables. & Procesar señales DC, sinusoidales, cuadradas, triangulares y dientes de sierra dentro del rango de trabajo. & Obligatorio \\
+RF-03 & Suma analógica. & Obtener el resultado $a+b$. & Obligatorio \\
+RF-04 & Resta analógica. & Obtener el resultado $a-b$. & Obligatorio \\
+RF-05 & Integración analógica. & Obtener una señal proporcional a $\int a(t)\,dt$, con escala conocida. Transformar una señal cuadrada en triangular. & Obligatorio \\
+RF-06 & Derivación analógica. & Obtener una señal proporcional a $da(t)/dt$, con escala conocida. Transformar una señal triangular en cuadrada. & Obligatorio \\
+RF-07 & Función exponencial analógica. & Obtener el resultado $e^a$ considerando la escala definida. & Obligatorio \\
+RF-08 & Función logarítmica analógica. & Obtener el resultado $\log(a)$ dentro de su dominio matemático. & Obligatorio \\
+RF-09 & Selección de operación. & Permitir seleccionar individualmente cualquiera de las seis operaciones matemáticas. & Obligatorio \\
+RF-10 & Control de amplificación analógica. & Permitir variar la ganancia de salida entre $1/5$ y $5$. & Obligatorio \\
+RF-11 & Verificación mediante microcontrolador. & Implementar digitalmente las seis operaciones matemáticas utilizando las mismas señales de entrada. & Obligatorio \\
+RF-12 & Visualización de señales. & Mostrar las señales de entrada y el resultado digital mediante un graficador. & Obligatorio \\
+RF-13 & Comparación analógica y digital. & Determinar y documentar el error entre ambos resultados. & Obligatorio \\
+RF-14 & Detección de entradas fuera del dominio. & Identificar entradas no válidas para la operación logarítmica. & Propuesto \\
+RF-15 & Reconstrucción analógica del resultado digital. & Utilizar el DAC MCP4725 para visualizar el resultado digital mediante un osciloscopio. & Propuesto \\
+\end{longtable}
+
+
+El requerimiento RF-15 corresponde a una funcionalidad adicional propuesta debido a la disponibilidad del convertidor digital a analógico MCP4725 \cite{mcp4725}.
+
+\subsubsection{Requerimientos eléctricos}
+Los requerimientos eléctricos establecen las condiciones necesarias para garantizar el funcionamiento de los circuitos analógicos y su compatibilidad con la etapa digital. Para su definición se consideran las características de los componentes disponibles y las configuraciones de amplificadores operacionales descritas en \cite{razavi,franco}. Los criterios numéricos de esta tabla son propuestas iniciales del equipo.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Requerimientos eléctricos del sistema.}\label{tab:requerimientos_electricos}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RE-01 & Alimentación simétrica. & Utilizar inicialmente una alimentación nominal de $\pm9$ V. \\
+RE-02 & Referencia eléctrica común. & Compartir una referencia de tierra entre el generador de funciones, la calculadora, el microcontrolador y los instrumentos de medición. \\
+RE-03 & Alta impedancia de entrada. & Presentar una impedancia de entrada objetivo igual o superior a $100\,\mathrm{k\Omega}$. \\
+RE-04 & Baja impedancia de salida. & Presentar una impedancia de salida objetivo inferior a $100\,\Omega$ dentro de la banda de trabajo. \\
+RE-05 & Compatibilidad con señales bipolares. & Procesar señales positivas y negativas, respetando el dominio de cada operación matemática. \\
+RE-06 & Prevención de saturación. & Mantener los amplificadores operacionales dentro de su región lineal durante las pruebas válidas. \\
+RE-07 & Acondicionamiento para el ADC. & Escalar y desplazar las señales al rango efectivo de medición del convertidor analógico a digital. \\
+RE-08 & Protección del microcontrolador. & Evitar tensiones negativas y superiores a los límites eléctricos permitidos por el ADC. \\
+RE-09 & Compatibilidad del selector. & Permitir la conmutación de señales bipolares dentro del rango de trabajo sin introducir distorsión significativa. \\
+RE-10 & Estabilidad de la alimentación. & Incorporar capacitores de desacoplamiento próximos a los terminales de alimentación de los circuitos integrados. \\
+RE-11 & Compatibilidad con instrumentos. & Permitir la conexión al generador de funciones y al osciloscopio del laboratorio. \\
+RE-12 & Calibración de señales. & Permitir compensar errores de ganancia y desplazamiento DC cuando sea necesario. \\
+RE-13 & Estabilidad térmica. & Considerar y limitar los errores asociados a las variaciones de temperatura en las operaciones exponencial y logarítmica. \\
+RE-14 & Aislamiento entre operaciones. & Evitar que las operaciones no seleccionadas interfieran significativamente con la salida del sistema. \\
+\end{longtable}
+
+
+Los valores de alimentación e impedancia deberán verificarse mediante cálculos, simulaciones y pruebas experimentales.
+
+\subsubsection{Consideraciones eléctricas de los componentes}
+La selección de componentes debe considerar sus características eléctricas y limitaciones físicas, debido a que estas afectan la precisión y el funcionamiento del sistema.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Consideraciones eléctricas de los componentes disponibles o candidatos.}\label{tab:consideraciones_componentes}\\
+\toprule
+\textbf{Componente} & \textbf{Consideraciones eléctricas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{Componente} & \textbf{Consideraciones eléctricas} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+TL084 & Tensión de offset, ancho de banda, slew rate, corriente de polarización y límites de tensión de entrada y salida \cite{tl084}. \\
+CD4066 & Tensión de alimentación, resistencia de conducción, niveles lógicos de control y rango de señales analógicas \cite{cd4066}. \\
+1N4148 & Comportamiento exponencial de la corriente respecto a la tensión y dependencia de la temperatura \cite{razavi,franco}. \\
+MCP4725 & Resolución de 12 bits, salida unipolar y comunicación mediante el protocolo I$^2$C \cite{mcp4725}. \\
+ESP32 (candidato) & Resolución, rango efectivo de medición, atenuación, cuantización y calibración del ADC \cite{esp32_adc,esp32_calibration}. \\
+Resistencias & Tolerancias que pueden introducir errores en las ganancias y factores de escala. \\
+Capacitores & Tolerancias que pueden modificar las constantes de tiempo de integración y derivación. \\
+\end{longtable}
+
+
+\subsubsection{Requerimientos de desempeño}
+Los requerimientos de desempeño permiten establecer criterios cuantitativos para evaluar la precisión, estabilidad y capacidad de procesamiento del sistema.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Requerimientos de desempeño del sistema.}\label{tab:requerimientos_desempeno}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación propuesto} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación propuesto} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RD-01 & Rango de frecuencias. & Procesar inicialmente señales periódicas entre 5 Hz y 100 Hz. \\
+RD-02 & Rango de amplitudes. & Procesar inicialmente señales entre $-1$ V y $+1$ V, sujeto a las restricciones de cada operación. \\
+RD-03 & Frecuencia de muestreo. & Adquirir las señales a una frecuencia efectiva de 5 kHz por canal. \\
+RD-04 & Resolución de adquisición. & Utilizar una resolución nominal de 12 bits. \\
+RD-05 & Precisión del sistema. & Obtener un error cuadrático medio normalizado igual o inferior al 5\%. \\
+RD-06 & Repetibilidad. & Obtener resultados consistentes bajo las mismas condiciones de entrada. \\
+RD-07 & Sincronización. & Comparar las señales analógicas y digitales utilizando una referencia temporal común. \\
+RD-08 & Calibración del ADC. & Convertir las muestras digitales en tensiones considerando los errores de ganancia y offset. \\
+RD-09 & Control del ruido. & Limitar la presencia y amplificación de componentes de frecuencia no deseadas. \\
+RD-10 & Conservación de la forma de onda. & Evitar distorsiones significativas dentro del rango válido de operación. \\
+RD-11 & Escalamiento matemático. & Documentar y compensar los factores de escala introducidos por los circuitos analógicos. \\
+RD-12 & Condiciones iniciales. & Establecer condiciones iniciales conocidas para la integración analógica y digital. \\
+RD-13 & Prevención de aliasing. & Limitar el contenido espectral de las señales de acuerdo con la frecuencia de muestreo seleccionada. \\
+\end{longtable}
+
+
+Los valores establecidos en esta sección son preliminares y deberán justificarse durante la definición de las especificaciones de trabajo.
+
+\paragraph{Frecuencia de muestreo}
+De acuerdo con el teorema de muestreo de Nyquist-Shannon, la frecuencia de muestreo de una señal limitada en banda debe satisfacer:
+\begin{equation}
+    f_s > 2f_{\max}.
+    \label{eq:nyquist}
+\end{equation}
+Considerando inicialmente una señal sinusoidal cuya frecuencia máxima es de 100 Hz, se obtiene:
+\begin{equation}
+    f_s > 2(100) = 200\,\text{Hz}.
+\end{equation}
+No obstante, se propone una frecuencia de muestreo superior para mejorar la representación temporal y facilitar el procesamiento numérico:
+\begin{equation}
+    f_s = 5000\,\text{Hz}.
+\end{equation}
+El periodo de muestreo correspondiente es:
+\begin{equation}
+    T_s = \frac{1}{f_s}=\frac{1}{5000}=200\,\mu\text{s}.
+\end{equation}
+Por lo tanto, el número de muestras por periodo para una señal sinusoidal de 100 Hz es:
+\begin{equation}
+    N_m=\frac{f_s}{f}=\frac{5000}{100}=50.
+\end{equation}
+En el caso de señales cuadradas, triangulares y dientes de sierra, debe considerarse adicionalmente su contenido armónico, debido a que su frecuencia fundamental no representa la totalidad de su contenido espectral.
+
+\paragraph{Resolución del ADC}
+El ADC de la ESP32 convencional presenta una resolución nominal de 12 bits \cite{esp32_adc}. Por lo tanto, el número de niveles de cuantización es:
+\begin{equation}
+    N_q=2^{12}=4096.
+\end{equation}
+La resolución ideal de tensión se determina mediante:
+\begin{equation}
+    \Delta V=\frac{V_{\max}-V_{\min}}{2^n}.
+    \label{eq:resolucion_adc}
+\end{equation}
+Donde $n$ corresponde al número de bits del ADC, mientras que $V_{\max}$ y $V_{\min}$ representan los límites del intervalo de medición. La resolución efectiva dependerá de la atenuación configurada, la calibración, el ruido y las características propias del ADC \cite{esp32_calibration}.
+
+\paragraph{Métricas de error}
+Para cuantificar las diferencias entre los resultados analógicos y digitales, se propone utilizar las siguientes métricas. El error absoluto se define como:
+\begin{equation}
+    E_a[i]=\left|V_{a,i}-V_{d,i}\right|.
+    \label{eq:error_absoluto}
+\end{equation}
+El error cuadrático medio (RMSE) se determina mediante:
+\begin{equation}
+    RMSE=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(V_{a,i}-V_{d,i})^2}.
+    \label{eq:rmse}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $V_{a,i}$: valor de la muestra analógica.
+    \item $V_{d,i}$: valor de la muestra digital de referencia.
+    \item $N$: cantidad total de muestras.
+\end{itemize}
+Ambos resultados deben expresarse en una escala común, considerando la ganancia analógica y los factores de conversión establecidos, sin ajustar los datos para ocultar el error.
+
+Para comparar operaciones con diferentes escalas de tensión, se propone utilizar el error cuadrático medio normalizado:
+\begin{equation}
+    NRMSE=\frac{RMSE}{V_{\mathrm{escala}}}\times100\%.
+    \label{eq:nrmse}
+\end{equation}
+Donde $V_{\mathrm{escala}}$ corresponde a un intervalo de tensión positivo, conocido y definido previamente para cada operación. Como criterio preliminar de aceptación se establece:
+\begin{equation}
+    \boxed{NRMSE\leq5\%}.
+    \label{eq:criterio_error}
+\end{equation}
+Este criterio corresponde a una meta de diseño propuesta por el equipo y no a una exigencia explícita del enunciado.
+
+\subsubsection{Requerimientos de validación}
+Los requerimientos de validación establecen las pruebas necesarias para verificar el cumplimiento de las especificaciones funcionales y eléctricas del sistema, de acuerdo con el enunciado del proyecto \cite{enunciado_proyecto}.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Requerimientos de validación del sistema.}\label{tab:requerimientos_validacion}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de aceptación} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RV-01 & Validación de señales constantes. & Comprobar las operaciones aplicables a señales DC. \\
+RV-02 & Validación de señales variables. & Comprobar las operaciones aplicables a señales AC. \\
+RV-03 & Validación de señales mixtas. & Comprobar las operaciones que combinan señales AC y DC. \\
+RV-04 & Cantidad de pruebas. & Realizar como mínimo diez pruebas por cada caso definido. \\
+RV-05 & Validación del integrador. & Transformar una señal cuadrada en triangular y comprobar su funcionamiento con otras formas de onda. \\
+RV-06 & Validación del derivador. & Transformar una señal triangular en cuadrada y comprobar su funcionamiento con otras formas de onda. \\
+RV-07 & Validación de la exponencial. & Comprobar valores conocidos para entradas negativas, positivas y cero. \\
+RV-08 & Validación del logaritmo. & Comprobar entradas válidas y caracterizar el comportamiento del circuito fuera del dominio matemático. \\
+RV-09 & Validación de la amplificación. & Comprobar ganancias de 0,2; 0,5; 1; 2 y 5 sin producir saturación. \\
+RV-10 & Validación del selector. & Comprobar la selección independiente de las seis operaciones. \\
+RV-11 & Registro de resultados. & Generar gráficas y tablas de errores experimentales. \\
+RV-12 & Simulación de alternativas. & Documentar al menos dos propuestas de solución acompañadas de diagramas y simulaciones. \\
+RV-13 & Comparación de alternativas. & Comparar las propuestas considerando los requerimientos y resultados de las simulaciones. \\
+RV-14 & Selección de la solución final. & Justificar objetivamente la selección de la propuesta final. \\
+\end{longtable}
+
+
+\subsubsection{Restricciones de diseño}
+Las restricciones de diseño corresponden a las limitaciones físicas, matemáticas y materiales que deben considerarse durante el desarrollo del sistema.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Restricciones de diseño del sistema.}\label{tab:restricciones_diseno}\\
+\toprule
+\textbf{ID} & \textbf{Restricción} & \textbf{Justificación} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{ID} & \textbf{Restricción} & \textbf{Justificación} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RT-01 & Disponibilidad de amplificadores operacionales. & Se dispone de cuatro circuitos integrados TL084, equivalentes a 16 amplificadores operacionales. \\
+RT-02 & Disponibilidad de interruptores electrónicos. & Se dispone de dos circuitos integrados CD4066, equivalentes a ocho interruptores bilaterales. \\
+RT-03 & Alimentación inicial. & Se dispone de dos baterías de 9 V para obtener una alimentación simétrica nominal de $\pm9$ V. \\
+RT-04 & Alimentación del CD4066. & No superar la tensión diferencial de alimentación recomendada de 18 V para el CD4066B \cite{cd4066}; verificar la variante y prever margen frente a tolerancias. \\
+RT-05 & Salida unipolar del DAC. & El MCP4725 requiere una etapa adicional de acondicionamiento para representar tensiones negativas \cite{mcp4725}. \\
+RT-06 & Dominio del logaritmo real. & La operación $\log(a)$ requiere que $a>0$. \\
+RT-07 & Saturación del integrador. & La integración ideal de señales con componente DC no puede mantenerse indefinidamente debido a los límites de alimentación del amplificador operacional. \\
+RT-08 & Capacidad de montaje. & Se dispone inicialmente de dos protoboards de 830 puntos. \\
+RT-09 & Tolerancias de componentes. & Las resistencias y capacitores presentan desviaciones respecto a sus valores nominales. \\
+RT-10 & Tiempo disponible. & La fecha de entrega del proyecto corresponde al 7 de enero de 2027 \cite{enunciado_proyecto}. \\
+\end{longtable}
+
+
+\subsubsection{Resumen de especificaciones preliminares}
+A partir de los requerimientos establecidos, se definen las especificaciones preliminares presentadas en la Tabla~\ref{tab:especificaciones_preliminares}.
+
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth} >{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\caption{Especificaciones preliminares del sistema.}\label{tab:especificaciones_preliminares}\\
+\toprule
+\textbf{Parámetro} & \textbf{Especificación preliminar} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\small\itshape Continuación de la tabla anterior}\\
+\toprule
+\textbf{Parámetro} & \textbf{Especificación preliminar} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\small Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Entradas analógicas & 2 \\
+Operaciones matemáticas & 6 \\
+Amplificadores operacionales disponibles & TL084 \\
+Alimentación analógica propuesta & $\pm9$ V nominales \\
+Frecuencia mínima AC & 5 Hz \\
+Frecuencia máxima AC & 100 Hz \\
+Amplitud AC inicial máxima & 2 Vpp \\
+Tensión DC & Dependiente del rango válido de cada operación \\
+Impedancia de entrada objetivo & $\geq100\,\mathrm{k\Omega}$ \\
+Impedancia de salida objetivo & $<100\,\Omega$ \\
+Ganancia de salida & 0,2 a 5 \\
+Microcontrolador candidato & ESP32 \\
+Resolución nominal del ADC & 12 bits \\
+Frecuencia de muestreo & 5 kHz por canal \\
+Periodo de muestreo & 200 $\mu$s \\
+Canales de adquisición propuestos & 3 \\
+Error normalizado objetivo & $\leq5\%$ \\
+Convertidor digital a analógico & MCP4725 (opcional) \\
+Selección de operación & Mecánica o electrónica \\
+Cantidad mínima de alternativas de diseño & 2 \\
+\end{longtable}
+
+
+Las especificaciones presentadas corresponden a una propuesta inicial y no implican que todas las combinaciones de amplitud, frecuencia y ganancia puedan utilizarse simultáneamente.
+
+Por ejemplo, considerando una entrada normalizada $a=1$, una escala de salida exponencial de 1 V y una ganancia de amplificación de 5, la tensión de salida teórica sería:
+\begin{equation}
+    V_o=5(1\,\text{V})e^1\approx13.59\,\text{V}.
+\end{equation}
+Este valor supera los límites de la alimentación propuesta de $\pm9$ V, por lo que el circuito presentaría saturación. Por consiguiente, será necesario establecer rangos específicos de trabajo para cada operación matemática, considerando las limitaciones de los componentes y los resultados obtenidos mediante simulación.
+
+Queda pendiente confirmar con el profesor la base del logaritmo y el tratamiento de entradas nulas o negativas, así como validar las especificaciones numéricas propuestas en el apartado 1.4.
+
+% ==================== APARTADOS PENDIENTES ====================
+% Sustituir los comentarios TODO por el contenido de cada tarea.
+\subsection{Estado del arte de topologías con amplificadores operacionales y circuitos integrados lineales}
+% TODO 1.2: Resumen de topologías candidatas por operación.
+
+\label{sec:estado_arte}
+
+Los amplificadores operacionales permiten implementar operaciones matemáticas mediante redes de realimentación constituidas por resistencias, capacitores y elementos semiconductores no lineales. En las configuraciones lineales con realimentación negativa, el modelo ideal considera corrientes de entrada nulas y una diferencia de tensión aproximadamente nula entre las entradas, siempre que el circuito opere en su región lineal. En un dispositivo real, el ancho de banda, la tensión de offset, la corriente de polarización y los límites de excursión de salida restringen la precisión \cite{razavi,franco,tl084}.
+
+En esta sección se identifican topologías candidatas para las seis operaciones del proyecto y sus etapas auxiliares. Las expresiones presentadas describen modelos teóricos; la selección, el dimensionamiento y la validación se desarrollarán en las fases posteriores.
+
+\subsubsection{Operaciones aritméticas: suma y resta}
+
+La suma puede implementarse mediante un sumador inversor, en el cual las corrientes de entrada confluyen en el nodo de realimentación. Su salida ideal es \cite{franco,ti_circuitos}:
+\begin{equation}
+    v_o=-R_f\left(\frac{a}{R_1}+\frac{b}{R_2}\right).
+\end{equation}
+Para $R_f=R_1=R_2$, una segunda etapa inversora unitaria permite obtener $a+b$. Como alternativa, un sumador no inversor utiliza dos resistencias iguales para obtener $(a+b)/2$ en la entrada no inversora y una ganancia de dos para recuperar la suma, suponiendo fuentes de baja impedancia.
+
+Para la resta se considera un amplificador diferencial. Si las relaciones resistivas de ambas ramas son iguales, su salida es:
+\begin{equation}
+    v_o=\frac{R_2}{R_1}(a-b).
+\end{equation}
+Con una relación unitaria se obtiene la resta requerida. Otra alternativa consiste en invertir primero $a$ y aplicar $-a$ y $b$ a un sumador inversor unitario, obteniendo $-(-a+b)=a-b$. El ajuste de las relaciones resistivas determina la exactitud de la operación \cite{franco,ti_circuitos}.
+
+\subsubsection{Integración analógica}
+
+El integrador inversor ideal utiliza una resistencia de entrada $R$ y un capacitor $C$ en la realimentación. Su función de transferencia es \cite{razavi,franco}:
+\begin{equation}
+    H_I(s)=-\frac{1}{sRC}.
+\end{equation}
+En el dominio temporal, considerando la condición inicial $v_o(t_0)$:
+\begin{equation}
+    v_o(t)=v_o(t_0)-\frac{1}{RC}\int_{t_0}^{t}a(\tau)\,d\tau.
+\end{equation}
+Una primera alternativa es esta configuración con un interruptor de reinicio en paralelo con el capacitor, que establece una condición inicial y permite realizar integraciones durante intervalos finitos. Sin embargo, una componente continua o el offset pueden llevar la salida a saturación.
+
+Una segunda alternativa es el integrador práctico, que incorpora una resistencia $R_f$ en paralelo con $C$. Su función de transferencia es:
+\begin{equation}
+    H_{IP}(s)=-\frac{R_f/R}{1+sR_fC}.
+\end{equation}
+Esta configuración limita la ganancia en continua y se aproxima al integrador ideal cuando $\omega R_fC\gg 1$. Por tanto, no representa una integración indefinida de señales constantes. Ambas alternativas requieren considerar el signo, el factor $1/(RC)$ y la excursión máxima de salida \cite{franco,ti_circuitos}.
+
+\subsubsection{Derivación analógica}
+
+El derivador inversor ideal utiliza un capacitor $C$ en la entrada y una resistencia $R_f$ en la realimentación:
+\begin{equation}
+    H_D(s)=-sR_fC, \qquad
+    v_o(t)=-R_fC\frac{da(t)}{dt}.
+\end{equation}
+La ganancia aumenta con la frecuencia, por lo que el modelo ideal resulta susceptible al ruido de alta frecuencia. Una primera alternativa práctica agrega una resistencia $R_s$ en serie con el capacitor de entrada:
+\begin{equation}
+    H_{D1}(s)=-\frac{sR_fC}{1+sR_sC}.
+\end{equation}
+Una segunda alternativa incorpora además un capacitor $C_f$ en paralelo con $R_f$:
+\begin{equation}
+    H_{D2}(s)=-\frac{sR_fC}{(1+sR_sC)(1+sR_fC_f)}.
+\end{equation}
+La segunda configuración limita adicionalmente la respuesta a altas frecuencias. Ambas deben dimensionarse para aproximar la derivación en la banda útil y comprobar su estabilidad con el modelo real del amplificador. La transformación de una señal triangular en cuadrada permite verificar la operación, considerando que las transiciones reales no son instantáneas \cite{franco,ti_circuitos}.
+
+\subsubsection{Operaciones exponencial y logarítmica}
+
+Las funciones no lineales pueden obtenerse mediante la característica corriente--tensión de una unión semiconductora. Para un diodo, la ecuación de Shockley establece \cite{razavi,franco}:
+\begin{equation}
+    I_D=I_S\left(e^{V_D/(nV_T)}-1\right),
+    \qquad V_T=\frac{kT}{q},
+\end{equation}
+donde $I_S$ es la corriente de saturación, $n$ el factor de idealidad, $k$ la constante de Boltzmann, $T$ la temperatura absoluta y $q$ la carga elemental. A temperatura ambiente, $V_T$ es aproximadamente 26 mV.
+
+\paragraph{Exponencial.}
+Una primera alternativa utiliza un diodo 1N4148 como elemento de entrada de un convertidor corriente--tensión con amplificador operacional. Para una polarización adecuada, su salida idealizada es:
+\begin{equation}
+    v_o=-R_f I_S\left(e^{v_D/(nV_T)}-1\right).
+\end{equation}
+Se necesitan etapas de polarización, escalamiento y calibración para representar $e^x$, incluyendo exponentes negativos y el resultado unitario en $x=0$. Una segunda alternativa emplea un transistor BJT en región activa, cuya corriente de colector se aproxima a:
+\begin{equation}
+    I_C\approx I_S e^{V_{BE}/V_T}.
+\end{equation}
+Una configuración con transistores de características similares y corriente de referencia permite plantear una relación exponencial normalizada. No se ha confirmado la disponibilidad de los BJT en el inventario.
+
+\paragraph{Logaritmo.}
+Una primera alternativa utiliza un diodo en la realimentación de un amplificador operacional. Para la orientación correspondiente a una entrada positiva $a$ y una resistencia de entrada $R$, se obtiene idealmente:
+\begin{equation}
+    v_o=-nV_T\ln\left(1+\frac{a}{RI_S}\right).
+\end{equation}
+Cuando la corriente de entrada es mucho mayor que $I_S$, esta expresión se aproxima a una respuesta logarítmica. Una segunda alternativa utiliza transistores BJT y una corriente de referencia $I_{ref}$ para obtener una respuesta proporcional a $\ln(I_{in}/I_{ref})$. El uso de una referencia y elementos térmicamente acoplados permite reducir la dependencia de la corriente de saturación; aún se requiere compensar la variación de $V_T$ con la temperatura \cite{franco,adi_log}.
+
+Para ambas operaciones se define una variable adimensional $x=a/V_{ref}$, donde $V_{ref}>0$ es una escala de entrada. Las salidas objetivo pueden expresarse como $K_E e^x$ y $K_L\ln(x)$, donde $K_E$ y $K_L$ son factores de escala en voltios. Se propone inicialmente el logaritmo natural; otras bases pueden implementarse mediante una ganancia constante. El logaritmo real no está definido para $x\leq0$, por lo que el tratamiento de estas entradas deberá acordarse con el profesor \cite{enunciado_proyecto}.
+
+\subsubsection{Topologías candidatas para etapas auxiliares}
+
+Además de las operaciones matemáticas, se consideran circuitos de adaptación de impedancia, conmutación, control de ganancia y acondicionamiento para la adquisición digital. La Tabla~\ref{tab:topologias_auxiliares} resume las alternativas preliminares.
+
+\begin{longtable}{p{0.20\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\caption{Topologías candidatas para las etapas auxiliares.}\label{tab:topologias_auxiliares}\\
+\toprule
+\textbf{Etapa} & \textbf{Alternativa A} & \textbf{Alternativa B}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Etapa} & \textbf{Alternativa A} & \textbf{Alternativa B}\\
+\midrule
+\endhead
+Entrada & Seguidor de tensión con TL084 por canal. & Amplificador no inversor con ganancia definida y alta impedancia de entrada.\\
+Selección & Selector rotativo mecánico de ocho posiciones. & Interruptores bilaterales CD4066 con adaptación de niveles de control y selección exclusiva.\\
+Control de amplitud & Amplificador inversor con realimentación variable seguido de un inversor unitario. & Atenuador resistivo variable seguido de un amplificador no inversor de ganancia fija.\\
+Acondicionamiento ADC & Red resistiva de atenuación y desplazamiento con referencia estable, seguida de buffer compatible con el ADC. & Amplificador sumador o diferencial para implementar una transformación afín, con filtrado y protección.\\
+\bottomrule
+\end{longtable}
+
+Las configuraciones lineales se fundamentan en \cite{franco,ti_circuitos}. El selector CD4066 debe operar dentro de sus límites de alimentación, señal y control \cite{cd4066}. El acondicionamiento debe respetar el rango efectivo y los límites eléctricos del ADC, independientemente de la configuración seleccionada \cite{esp32_adc,esp32_calibration}.
+
+\subsubsection{Resumen de topologías por operación}
+
+\begin{longtable}{p{0.17\textwidth}p{0.33\textwidth}p{0.40\textwidth}}
+\caption{Resumen de las alternativas y criterios técnicos de comparación.}\label{tab:topologias_operaciones}\\
+\toprule
+\textbf{Operación} & \textbf{Alternativas} & \textbf{Criterio principal}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Operación} & \textbf{Alternativas} & \textbf{Criterio principal}\\
+\midrule
+\endhead
+Suma & Sumador inversor con corrección de signo; sumador no inversor. & Exactitud, impedancia de entrada y cantidad de amplificadores.\\
+Resta & Amplificador diferencial; inversor y sumador inversor. & Ajuste de resistencias y rechazo de modo común.\\
+Integral & Integrador con reinicio; integrador con resistencia de realimentación. & Deriva, saturación, condición inicial y banda útil.\\
+Derivada & Derivador con resistencia serie; derivador con resistencia serie y capacitor de realimentación. & Ruido, estabilidad y error de amplitud y fase.\\
+Exponencial & Diodo 1N4148; transistor BJT con referencia. & Exactitud de la escala, polarización y sensibilidad térmica.\\
+Logaritmo & Diodo en realimentación; BJT con corriente de referencia. & Dominio, rango dinámico, offset y estabilidad térmica.\\
+\bottomrule
+\end{longtable}
+
+Las alternativas con TL084, resistencias, capacitores, diodos 1N4148, potenciómetros y selectores disponibles constituyen el punto de partida del diseño. Las alternativas que requieren componentes adicionales se conservan como candidatas y deberán evaluarse según su costo, disponibilidad y desempeño. La elección definitiva se realizará después de comparar las simulaciones y los requerimientos establecidos en la Sección~\ref{sec:requerimientos}.
+
+
+
+
+
+
+\subsection{Revisión de normas, estándares y hojas de datos}
+% TODO 1.3: Referencias y parámetros críticos de componentes.
+
+\label{sec:normas_datos}
+
+Se revisan las referencias normativas y las especificaciones de los componentes disponibles para identificar las restricciones que condicionan el diseño. Los límites absolutos de las hojas de datos no constituyen condiciones de funcionamiento normal. Los valores típicos se utilizan para estimaciones iniciales, no como garantías de desempeño. Antes del montaje se deberá confirmar el fabricante, sufijo y encapsulado de cada componente adquirido.
+
+\subsubsection{Normas y estándares de referencia}
+
+El enunciado solicita considerar normas y estándares en la definición de requerimientos, pero no exige una certificación específica \cite{enunciado_proyecto}. Se consideran las siguientes referencias por su relación con las etapas de medición y adquisición del sistema.
+
+\begin{longtable}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.35\textwidth}@{}}
+\caption{Referencias normativas y aplicación propuesta.}\label{tab:normas_aplicables}\\
+\toprule
+\textbf{Referencia} & \textbf{Alcance} & \textbf{Aplicación en el proyecto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Referencia} & \textbf{Alcance} & \textbf{Aplicación en el proyecto} \\
+\midrule
+\endhead
+IEC 61010-1:2010 \cite{iec61010} & Seguridad de equipos de medición, control y laboratorio. & Uso de fuentes reguladas, conexiones seguras y respeto de los límites de los instrumentos. \\
+IEEE 1241-2023 \cite{ieee1241} & Terminología y métodos de ensayo de ADC. & Caracterización del offset, ganancia, resolución y errores de adquisición. \\
+IEEE 1057-2017 \cite{ieee1057} & Caracterización de instrumentos de registro digital de formas de onda. & Referencia para documentar la adquisición y comparación de señales. \\
+NXP UM10204, rev. 7.0 \cite{nxp_i2c} & Especificación del bus I2C. & Compatibilidad eléctrica y temporal de la interfaz ESP32--MCP4725, si se incorpora el DAC. \\
+\bottomrule
+\end{longtable}
+
+Estas referencias se utilizan como orientación técnica. Se consultaron las descripciones públicas de las normas IEC e IEEE, no sus textos completos; por tanto, no se declara conformidad normativa ni se atribuyen requisitos particulares a cláusulas no consultadas.
+
+\subsubsection{Amplificador operacional TL084}
+
+Se dispone de cuatro circuitos integrados TL084, equivalentes a 16 amplificadores operacionales. Los parámetros típicos de referencia del TL084 convencional se presentan en la Tabla~\ref{tab:tl084_criticos}; no se deben trasladar automáticamente los parámetros del TL084H a las demás variantes \cite{tl084,tl084_producto}.
+
+\begin{longtable}{@{}p{0.39\textwidth}p{0.20\textwidth}p{0.35\textwidth}@{}}
+\caption{Parámetros críticos del TL084 de referencia.}\label{tab:tl084_criticos}\\
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Implicación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Implicación} \\
+\midrule
+\endhead
+Amplificadores por integrado & 4 & Presupuesto de etapas analógicas. \\
+Producto ganancia--ancho de banda (típico) & 3 MHz & Limita la respuesta en lazo cerrado. \\
+Slew rate (típico) & 13 V/$\mu$s & Limita la pendiente de salida. \\
+Corriente de reposo por canal (típica) & 1.4 mA & Dimensionamiento de la fuente. \\
+Tensión de offset (máxima a 25 $^{\circ}$C, referencia TI TL084) & 6 mV & Error DC que puede acumularse en el integrador. \\
+Alimentación inicial propuesta & $\pm9$ V & Valor de diseño, no una especificación del fabricante. \\
+Salida rail-to-rail & No & Debe reservarse margen respecto a ambos rieles. \\
+\bottomrule
+\end{longtable}
+
+La banda en lazo cerrado depende de la ganancia de ruido de cada topología. También se deberá comprobar el intervalo de modo común de las entradas y la excursión de salida para la carga real. No se garantiza una excursión de $\pm9$ V con una alimentación del mismo valor.
+
+Para una señal sinusoidal $v_o(t)=V_p\sin(2\pi ft)$, la pendiente máxima es:
+\begin{equation}
+SR_{\mathrm{req}}=2\pi f V_p.
+\end{equation}
+Para $f=100$ Hz y $V_p=5$ V, como caso ilustrativo de salida:
+\begin{equation}
+SR_{\mathrm{req}}=3141.6\ \mathrm{V/s}=0.00314\ \mathrm{V/\mu s}.
+\end{equation}
+Este valor es inferior al slew rate típico de referencia; no demuestra que se cumplan las condiciones de excursión, estabilidad o respuesta a transitorios.
+
+Si se alimentan los 16 amplificadores, la corriente de reposo típica estimada es:
+\begin{equation}
+I_Q\approx16(1.4\ \mathrm{mA})=22.4\ \mathrm{mA}.
+\end{equation}
+Con una tensión diferencial nominal de 18 V, la potencia de reposo estimada es $P_Q\approx18(0.0224)=0.4032$ W. No se incluyen las cargas, los demás circuitos ni la variación de corriente con alimentación y temperatura. Para las pruebas se prefiere una fuente regulada; las baterías quedan como alternativa preliminar.
+
+\subsubsection{Interruptor analógico CD4066B}
+
+Cada integrado contiene cuatro interruptores bilaterales. Los dos integrados disponibles permiten evaluar la selección electrónica de las seis operaciones, como alternativa al selector rotativo mecánico. La hoja de datos de referencia SCHS051J, secciones 5.1, 5.3 y 5.5, establece los siguientes parámetros \cite{cd4066}:
+
+\begin{longtable}{@{}p{0.43\textwidth}p{0.23\textwidth}p{0.28\textwidth}@{}}
+\caption{Parámetros críticos del CD4066B.}\label{tab:cd4066_criticos}\\
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Condición} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Condición} \\
+\midrule
+\endhead
+Tensión diferencial recomendada & 3 a 18 V & Tabla 5.3. \\
+Tensión diferencial máxima absoluta & 20 V & No es un valor de diseño. \\
+Intervalo analógico & $V_{SS}$ a $V_{DD}$ & Operación recomendada. \\
+Corriente continua por interruptor & $\pm10$ mA & Intervalo recomendado. \\
+Resistencia de conducción típica & 125 $\Omega$ & Alimentación de 15 V. \\
+Nivel alto de control mínimo & 7 V & Alimentación unipolar de 10 V, según tabla 5.5. \\
+\bottomrule
+\end{longtable}
+
+La alimentación nominal de $\pm9$ V equivale a 18 V y deja el interruptor en el límite superior recomendado. Dos baterías nuevas pueden superar ese valor nominal. Se propone evaluar rieles regulados inferiores, por ejemplo $\pm5$ V para el selector, siempre que todas las señales conmutadas permanezcan dentro de dichos rieles. La alternativa de $\pm12$ V no debe aplicarse directamente al CD4066B. Los niveles de control se deberán verificar con la referencia de alimentación seleccionada; no se presupone compatibilidad directa con GPIO de 3.3 V.
+
+Como ejemplo del efecto de la resistencia de conducción, para una fuente ideal y una carga resistiva $R_L$:
+\begin{equation}
+\frac{V_L}{V_i}=\frac{R_L}{R_L+R_{\mathrm{on}}}.
+\end{equation}
+Con $R_L=10$ k$\Omega$ y $R_{\mathrm{on}}=125\ \Omega$, la pérdida estimada es $100(1-10000/10125)\approx1.23\%$. Este resultado es ilustrativo: la resistencia varía con la alimentación, señal y temperatura. Se deberá impedir la conexión simultánea de salidas de distintos amplificadores y dejar los controles no utilizados en estados definidos.
+
+\subsubsection{Diodo 1N4148}
+
+El 1N4148 es un diodo de conmutación de silicio que se evaluará como elemento no lineal. La hoja de datos de referencia NXP alojada por Nexperia proporciona una tensión inversa máxima de 100 V, corriente directa continua máxima de 200 mA bajo las condiciones de montaje especificadas, tensión directa máxima de 1 V a 10 mA y tiempo de recuperación inversa máximo de 4 ns bajo las condiciones de ensayo indicadas \cite{diode4148}. Estos valores no constituyen los puntos de polarización propuestos.
+
+A partir del modelo de Shockley \cite{razavi,franco}, se obtiene:
+\begin{equation}
+V_D=nV_T\ln\left(1+\frac{I_D}{I_S}\right),\qquad V_T=\frac{kT}{q}.
+\end{equation}
+A $25\ ^\circ$C, $V_T\approx25.7$ mV. El factor de idealidad $n$ y la corriente de saturación $I_S$ dependen del dispositivo; no se deducen a partir de un único valor de tensión directa de catálogo. Para implementar una función matemática con escala conocida se requieren polarización, referencias y calibración. Se evaluará la sensibilidad térmica y el error de offset; para una segunda topología con BJT se deberá confirmar la disponibilidad de transistores adecuados.
+
+El Zener nominal de 5.1 V identificado en el inventario no se utilizará como protección directa de un ADC de 3.3 V, ya que su tensión nominal supera la alimentación lógica. Su referencia exacta y tolerancia deberán confirmarse antes de asignarle una función.
+
+\subsubsection{Microcontrolador candidato y ADC}
+
+Para la ESP32 clásica, la resolución nominal es de 12 bits. Espressif indica una referencia interna nominal de 1100 mV, con variaciones entre 1000 y 1200 mV entre dispositivos \cite{esp32_adc,esp32_calibration}. Por ello, no es correcto asumir una conversión ideal entre 0 y 3.3 V a partir únicamente del número de bits.
+
+La documentación de ESP-IDF v4.4.6 señala un intervalo de medición de 150 a 2450 mV con atenuación de 11 dB \cite{esp32_adc_v44}, mientras la documentación Arduino indica 150 a 3100 mV para la ESP32 clásica \cite{esp32_adc}. Se utilizará como objetivo preliminar conservador un intervalo acondicionado de 0.2 a 2.4 V, pendiente de confirmar con la placa, el controlador y la calibración utilizados. No se trata de límites absolutos de los pines.
+
+Para una entrada acondicionada $v_{ADC}=\alpha v_i+\beta$, se recuperará la tensión original mediante:
+\begin{equation}
+\widehat{v_i}=\frac{v_{ADC}-\beta}{\alpha},\qquad \alpha\ne0.
+\end{equation}
+Se calibrarán la escala y el desplazamiento de cada canal y se diseñará protección frente a tensiones fuera del intervalo admisible, incluidos los casos de encendido y apagado. No se conectarán directamente señales bipolares al ADC. La adquisición propuesta de tres canales a 5 kHz por canal requiere al menos 15 mil conversiones por segundo, sin incluir sobrecarga ni tiempos de comunicación. Se comprobará la tasa efectiva y el desfase entre canales en la implementación.
+
+\subsubsection{Convertidor digital a analógico MCP4725}
+
+El MCP4725 es un DAC opcional para reconstruir el resultado digital y visualizarlo en un osciloscopio. La hoja de datos DS20002039E indica una resolución de 12 bits, alimentación de 2.7 a 5.5 V y tiempo de establecimiento típico de 6 $\mu$s \cite{mcp4725_ds}. Utiliza su alimentación como referencia, por lo que su salida ideal es:
+\begin{equation}
+V_{DAC}=V_{DD}\frac{D}{4096},\qquad 0\leq D\leq4095.
+\end{equation}
+Con $V_{DD}=3.3$ V, el paso ideal es $3.3/4096\approx0.806$ mV. La salida es unipolar y requiere una etapa adicional si se desean reproducir señales negativas. Se propone alimentar el módulo a 3.3 V, previa verificación de sus resistencias de pull-up y de los niveles SDA/SCL.
+
+El bus I2C admite el modo estándar de 100 kbit/s y el modo rápido de 400 kbit/s \cite{nxp_i2c,mcp4725_ds}. En modo de escritura rápida del registro DAC, una transacción individual requiere al menos 27 pulsos de reloj (dirección y dos bytes con sus confirmaciones). A 400 kbit/s esto representa $67.5\ \mu$s, sin contar las demás demoras. Por tanto, el tiempo de establecimiento del DAC no determina por sí solo la frecuencia de actualización. Para señales variables se escribirá el registro volátil y no la EEPROM en cada muestra. El DAC no reemplaza al ADC ni es indispensable para cumplir el enunciado.
+
+\subsubsection{Componentes pasivos y prácticas de montaje}
+
+Las resistencias adquiridas se identifican como nominalmente de $1/4$ W; su tolerancia deberá verificarse físicamente. La disipación se comprobará mediante $P_R=V_R^2/R$. Para redes que fijan ganancias y constantes de tiempo se medirán los valores reales y se considerará su tolerancia durante las simulaciones. Se utilizarán preferentemente capacitores de película no polarizados para integración y derivación, reservando los electrolíticos para filtrado de alimentación con polaridad correcta.
+
+Se propone colocar capacitores cerámicos de 100 nF próximos a los terminales de alimentación de cada TL084 (uno por riel respecto a la referencia común) y desacoplar el CD4066B conforme a su hoja de datos \cite{cd4066,tl084}. Las entradas de amplificadores no utilizados deberán mantenerse en una configuración estable. Antes de energizar se comprobarán continuidad, polaridad y ausencia de cortocircuitos. Se verificará la referencia de tierra de los instrumentos y se conectarán sus masas únicamente al nodo común previsto, nunca a un riel negativo por error. Se comprobará además la configuración de carga del generador (50 $\Omega$ o alta impedancia) y la amplitud real mediante osciloscopio.
+
+\subsubsection{Trazabilidad con los requerimientos}
+
+\begin{longtable}{@{}p{0.24\textwidth}p{0.36\textwidth}p{0.34\textwidth}@{}}
+\caption{Verificaciones derivadas de la revisión técnica.}\label{tab:trazabilidad_normas}\\
+\toprule
+\textbf{Requerimientos} & \textbf{Aspecto crítico} & \textbf{Verificación prevista} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requerimientos} & \textbf{Aspecto crítico} & \textbf{Verificación prevista} \\
+\midrule
+\endhead
+RE-01, RE-06, RE-10 & Alimentación, excursión y desacoplamiento. & Medición de rieles y prueba de saturación. \\
+RE-09, RE-14, RF-09 & Conmutación y aislamiento. & Medir pérdida de amplitud y verificar selección exclusiva. \\
+RE-07, RE-08, RD-08 & Rango ADC, protección y calibración. & Aplicar tensiones de referencia y medir error por canal. \\
+RE-13, RF-07, RF-08 & Dependencia térmica y dominio. & Caracterizar funciones no lineales y entradas inválidas. \\
+RD-03, RD-07, RD-13 & Muestreo, desfase y aliasing. & Registrar marcas temporales y evaluar banda útil. \\
+RF-15 & Reconstrucción digital opcional. & Medir escala, offset y tasa de actualización del DAC. \\
+\bottomrule
+\end{longtable}
+
+Con esta revisión se establecen las restricciones que deberán emplearse en la definición de especificaciones de trabajo. Los parámetros de operación y los criterios de aceptación definitivos se establecerán en la siguiente subsección; no se presentan mediciones experimentales en esta etapa.
+\subsection{Definición de especificaciones de trabajo}
+% TODO 1.4: Amplitudes, frecuencias, alimentación y rango del ADC.
+\label{sec:especificaciones_trabajo}
+
+A partir de los requerimientos y de la revisión de hojas de datos, se establecen las condiciones nominales de diseño. El enunciado permite seleccionar las amplitudes y frecuencias de trabajo \cite{enunciado_proyecto}. Los valores siguientes constituyen objetivos de ingeniería para las simulaciones y no resultados experimentales ni garantías de funcionamiento de los componentes adquiridos.
+
+\subsubsection{Alimentación y excursión de las señales}
+
+Se propone alimentar los TL084 mediante una fuente simétrica regulada de $\pm9$ V, equivalente a una diferencia de potencial de 18 V. Las dos baterías de 9 V disponibles podrán emplearse en pruebas preliminares, verificando sus tensiones bajo carga. La ESP32 se alimentará por USB, con una referencia común a la etapa analógica. No se aplicarán los rieles analógicos a sus pines.
+
+El TL084 no posee salida rail-to-rail \cite{tl084,tl084_producto}. Se define una excursión objetivo de $\pm5$ V en las salidas de procesamiento y de amplificación, dejando un margen nominal de 4 V respecto a cada riel. Se comprobará este objetivo con una carga de al menos $10$ k$\Omega$, considerando también el rango de modo común, la variante del integrado y la carga equivalente de las etapas conectadas. Si las simulaciones o pruebas indican una excursión menor, se reducirá el rango de trabajo.
+
+Para la alternativa de selección electrónica se propone una alimentación regulada de $\pm7.5$ V del CD4066B, con una diferencia de 15 V, inferior al límite recomendado de 18 V \cite{cd4066}. Esta alternativa requiere una fuente o regulación adicional, adaptación de niveles de control y verificación de todas las señales conectadas al interruptor, incluso las no seleccionadas. La alternativa mecánica no necesita esta alimentación. Se procurará una impedancia de entrada del sistema de al menos $100$ k$\Omega$ y una impedancia de salida inferior o igual a $100$ $\Omega$ en la banda útil.
+
+\subsubsection{Amplitudes, frecuencias y ancho de banda}
+
+Se propone una frecuencia fundamental de 5 a 100 Hz para señales periódicas y una amplitud pico inicial de hasta 1 V con offset nulo (2 Vpp). Las entradas DC y las combinaciones AC/DC serán válidas dentro de los límites de cada operación. Para suma, resta, integral, derivada y exponencial, se establece inicialmente $|a|,|b|\leq1$ V, según corresponda. El logaritmo utilizará un intervalo positivo particular. Para señales con offset, la amplitud pico más la magnitud del offset no deberá exceder el límite correspondiente.
+
+El slew rate requerido por una sinusoide de amplitud pico $V_p$ es $SR=2\pi fV_p$. Para $f=100$ Hz y $V_p=5$ V resulta $SR=0.00314$ V/$\mu$s, menor que el valor típico de 13 V/$\mu$s del TL084 \cite{tl084_producto}. Asimismo, con ganancia de ruido 5, un producto ganancia-ancho de banda típico de 3 MHz proporciona una estimación de ancho de banda de 600 kHz en una configuración de primer orden. Esta estimación no se aplica directamente a circuitos con realimentación dependiente de la frecuencia. Las señales no sinusoidales y las operaciones no lineales generan armónicos adicionales, por lo que se propone una banda de observación de hasta 1 kHz, pendiente de validar con el filtro antialiasing y la respuesta de los circuitos.
+
+\subsubsection{Convención de escalas y ganancia de salida}
+
+Las entradas físicas se denotan $a(t)$ y $b(t)$, en voltios. Para funciones no lineales se define $x=a/V_{ref}$ con $V_{ref}=1$ V. La salida de cada operación antes del control de amplitud se denota $v_m$ y la salida final será:
+\begin{equation}
+ v_o=Gv_m,\qquad 0.2\leq G\leq5.
+ \label{eq:ganancia_trabajo}
+\end{equation}
+Para evitar saturación en las pruebas válidas, se exige $|v_m|\leq5$ V y $G|v_m|\leq5$ V, de modo que, para una amplitud máxima $M=\max_t|v_m(t)|>0$,
+\begin{equation}
+ G_{max}=\min\left(5,\frac{5\,\mathrm{V}}{M}\right).
+\end{equation}
+El factor $G$ se medirá de forma independiente antes de cada prueba. No se empleará un ajuste posterior de la ganancia basado en los resultados de comparación para ocultar errores. Las salidas matemáticas se expresan en voltios mediante escalas conocidas; los signos inversores de las topologías deberán corregirse o incorporarse explícitamente a la interfaz de comparación.
+
+\subsubsection{Especificaciones particulares de las operaciones}
+
+\paragraph{Suma y resta.} Para $v_m=a+b$ o $v_m=a-b$, con entradas limitadas a $\pm1$ V, el peor caso produce $|v_m|=2$ V. En consecuencia, $G\leq2.5$ garantiza el límite nominal de salida para cualquier combinación de estas entradas. Para probar $G=5$, se seleccionarán combinaciones con $|a\pm b|\leq1$ V, por ejemplo dos entradas de amplitud pico de 0.5 V.
+
+\paragraph{Integral.} Se propone una constante de tiempo de escala $T_I=RC=0.1$ s, realizable con $R=100$ k$\Omega$ y $C=1\,\mu$F del inventario. El resultado objetivo (con signo corregido) es:
+\begin{equation}
+ v_m(t)=v_m(t_0)+\frac{1}{T_I}\int_{t_0}^{t}a(\tau)\,d\tau.
+\end{equation}
+Para una sinusoide de amplitud pico $A$ y frecuencia $f$, la amplitud de la componente periódica es $A/(2\pi fT_I)$. Para una señal cuadrada simétrica de amplitud $A$, la salida triangular centrada tiene amplitud pico $A/(4fT_I)$. Con $A=1$ V y $f=5$ Hz se obtienen respectivamente 0.318 V y 0.5 V, dentro de la excursión propuesta incluso con $G=5$. Estos valores suponen una componente continua de salida nula; una condición inicial distinta puede desplazar la forma de onda.
+
+Como alternativa práctica, una resistencia de $R_f=1$ M$\Omega$ en paralelo con el capacitor proporciona una constante de fuga $R_fC=1$ s y un polo en $f_L=1/(2\pi R_fC)=0.159$ Hz. A 5 Hz, la relación de amplitud respecto al integrador ideal es $1/\sqrt{1+(f_L/f)^2}=0.9995$, con desviación de fase aproximada de $1.82^\circ$ \cite{franco,ti_circuitos}. Esta configuración no reproduce indefinidamente la integral de una constante DC. Para probar DC se utilizará la opción con reinicio o una ventana corta, evaluando explícitamente el error de fuga si se emplea la opción práctica. Con condición inicial nula y entrada DC de 1 V, el resultado ideal crece a 10 V/s; a ganancia 5 el límite nominal se alcanza en 0.1 s. Se propone una ventana de 80 ms para esa prueba, que produce 4 V a la salida ideal. Para señales periódicas se registrará la condición inicial y se comparará un intervalo equivalente en ambos sistemas.
+
+\paragraph{Derivada.} Se propone una constante de escala $T_D=R_fC=0.001$ s, realizable con $R_f=10$ k$\Omega$ y $C=100$ nF. La salida objetivo con signo corregido será:
+\begin{equation}
+ v_m(t)=T_D\frac{da(t)}{dt}.
+\end{equation}
+Para una sinusoide, $M=2\pi fAT_D$; para una triangular simétrica, $M=4fAT_D$. Con $A=1$ V y $f=100$ Hz se obtienen 0.628 V y 0.4 V, respectivamente. Con $G=5$, los picos ideales son 3.142 V y 2 V. Para una entrada DC estable, la derivada ideal es cero.
+
+Se estudiarán las alternativas prácticas con resistencia de entrada en serie y capacitor de realimentación \cite{franco,ti_circuitos}. Sus polos y la ganancia de ruido se determinarán en la fase de diseño. La derivada ideal de una discontinuidad no es una tensión finita: para señales cuadradas o dientes de sierra se especificará el tiempo de subida del generador, se analizarán los transitorios y se comparará la respuesta limitada en banda. Se reportará cualquier saturación, sin presentarla como una derivada ideal correcta.
+
+\paragraph{Exponencial.} Se define $v_m=K_E e^x$, donde $x=a/(1\,\mathrm{V})$ y se propone $K_E=1$ V. Para $-1\leq x\leq1$, la salida nominal varía entre 0.3679 y 2.7183 V. Para cubrir todo este intervalo, $G\leq5/e\approx1.839$. La ganancia 5 puede ensayarse, por ejemplo, con $x=-0.5$ o $x=0$; en este último caso se alcanza exactamente el límite nominal de 5 V y se deberá verificar el margen real. Se evaluarán entradas DC conocidas y señales variables. La escala y polarización de la unión semiconductora no son iguales a la tensión de entrada física, por lo que deberán diseñarse y calibrarse \cite{razavi,franco,adi_log}.
+
+\paragraph{Logaritmo.} Se propone $v_m=K_L\ln(x)$, con $K_L=1$ V y $0.25\leq x\leq2$. Esto permite obtener resultados positivos, negativos y cero, y constituye una excepción al rango general de entrada. Las salidas extremas son $-1.3863$ V y $0.6931$ V. Para cubrir todo el dominio de trabajo propuesto se requiere $G\leq5/1.3863\approx3.607$. Para $G=5$ se podrán emplear entradas que satisfagan $e^{-1}\leq x\leq e$ dentro del intervalo definido, por ejemplo $x=0.5$ y $x=2$. Los valores $x\leq0$ no poseen logaritmo real; se identificarán como entradas inválidas y no se incluirán en una métrica de error numérico de logaritmos válidos. La interpretación de los cruces por cero y la base del logaritmo se confirmarán con el profesor \cite{enunciado_proyecto}.
+
+\begin{longtable}{@{}p{0.16\textwidth}p{0.28\textwidth}p{0.22\textwidth}p{0.24\textwidth}@{}}
+\caption{Rangos nominales de las operaciones antes y después del control de amplitud.}\label{tab:rangos_operaciones_14}\\
+\toprule
+\textbf{Operación} & \textbf{Entrada} & \textbf{Pico máximo de $v_m$} & \textbf{Ganancia máxima común}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Operación} & \textbf{Entrada} & \textbf{Pico máximo de $v_m$} & \textbf{Ganancia máxima común}\\
+\midrule
+\endhead
+Suma y resta & $|a|,|b|\leq1$ V & 2 V & 2.5\\
+Integral & Sinusoidal o cuadrada simétrica, $A\leq1$ V; 5--100 Hz & 0.5 V (centrada) & 5\\
+Derivada & Sinusoidal o triangular, $A\leq1$ V; 5--100 Hz & 0.628 V & 5\\
+Exponencial & $-1\leq x\leq1$ & 2.718 V & 1.839 (aprox.)\\
+Logaritmo & $0.25\leq x\leq2$ & 1.386 V & 3.607 (aprox.)\\
+\bottomrule
+\end{longtable}
+La tabla presenta máximos ideales para las formas de onda indicadas, no límites garantizados ni resultados de simulación. En las pruebas con otras formas de onda o condiciones iniciales se calculará el pico correspondiente. La ganancia disponible seguirá siendo de 0.2 a 5, pero no todas las entradas son compatibles con todos sus valores.
+
+\subsubsection{Acondicionamiento y adquisición digital}
+
+Se mantiene la ESP32 clásica como candidata, con 12 bits nominales y tres canales ADC1 para adquirir $a$, $b$ y $v_o$. Se propone GPIO34, GPIO35 y GPIO32, sujeto a la verificación de la placa. El intervalo objetivo de medición acondicionado será de 0.2 a 2.4 V, dentro del intervalo conservador identificado en la documentación de Espressif \cite{esp32_adc_v44,esp32_adc,esp32_calibration}.
+
+Se definen dos transformaciones afines nominales, con referencias de tensión estables:
+\begin{align}
+ v_{ADC,in}&=0.5v_i+1.3\,\mathrm{V},\qquad -2\,\mathrm{V}\leq v_i\leq2\,\mathrm{V},\\
+ v_{ADC,out}&=0.2v_o+1.3\,\mathrm{V},\qquad -5\,\mathrm{V}\leq v_o\leq5\,\mathrm{V}.
+\end{align}
+Ambas producen un intervalo de 0.3 a 2.3 V, dejando 0.1 V de margen respecto a cada extremo del intervalo acondicionado objetivo. La escala de entrada admite también el intervalo particular del logaritmo. Estas ecuaciones son especificaciones de interfaz; la implementación deberá incorporar filtrado, protección eléctrica para fallas y secuencias de alimentación, y un buffer compatible con el ADC si se requiere. No se utilizará el TL084 alimentado a 3.3 V como buffer de salida del ADC.
+
+Cada canal se calibrará con varios voltajes conocidos medidos con multímetro. Se utilizará la conversión calibrada a voltios y se determinarán los coeficientes reales $\alpha$ y $\beta$ de cada canal para recuperar $v=(v_{ADC}-\beta)/\alpha$. No se supondrá una respuesta ideal de 0 a 3.3 V. Como referencia exclusivamente ideal, para un ADC uniforme de 12 bits que abarcase 0.2--2.4 V, el paso sería $2.2/4096=0.537$ mV en el pin; equivaldría a 1.074 mV en las entradas y 2.686 mV en la salida original. Estos valores no representan la resolución efectiva ni el paso real garantizado por el ADC de la ESP32.
+
+Se establece $f_s=5$ kHz efectivos por canal y $T_s=200\,\mu$s, con una tasa agregada mínima de 15 kconversiones/s. A 100 Hz se obtienen 50 muestras por periodo. El ADC multiplexado no adquiere los tres canales simultáneamente; se registrarán marcas temporales y se alinearán las muestras. Una secuencia uniforme de tres conversiones en 200 $\mu$s tendría una separación nominal de 66.7 $\mu$s entre canales (2.4 grados a 100 Hz); el desfase real deberá medirse. La transmisión de datos y el DAC opcional no deberán bloquear la adquisición.
+
+La frecuencia de Nyquist será 2.5 kHz. Como objetivo inicial se estudiará un filtro antialiasing con frecuencia de corte próxima a 1 kHz y atenuación mínima de 30 dB a 2.5 kHz; un Butterworth ideal de cuarto orden con ese corte proporciona aproximadamente 31.8 dB. Se evaluarán alternativas de filtrado, recursos y efecto de fase; no se presupone que los amplificadores disponibles permitan implementar esa topología en todos los canales. El filtro real y la energía fuera de banda deberán verificarse mediante simulaciones y pruebas. La comparación de formas discontinuas se realizará con una referencia de banda equivalente, reportando los transitorios por separado cuando corresponda.
+
+\subsubsection{Criterios de adquisición, calibración y aceptación}
+
+Para señales periódicas se propone registrar como mínimo cinco periodos una vez alcanzada la condición de ensayo. A 5 Hz esto equivale a 1 s y 5000 muestras por canal; a 100 Hz, 50 ms y 250 muestras por canal. Para señales DC se utilizarán ventanas estables, salvo la integral, que tendrá una ventana limitada por su condición inicial y excursión. Se documentará el tiempo de registro, la ganancia medida, la forma de onda, frecuencia, amplitud, offset y condición inicial cuando corresponda.
+
+La comparación se efectuará en voltios equivalentes antes del control de ganancia, mediante $v_{a,eq}=v_o/G$ y el resultado matemático digital escalado $v_{d,eq}$. Se utilizará la misma referencia temporal y una banda comparable. El NRMSE se calculará con intervalos de referencia fijos por operación, establecidos antes de las mediciones: 4 V para suma y resta, 1 V para integral, 1.2566 V para derivada, 2.3504 V para exponencial y 2.0794 V para logaritmo. Estos intervalos corresponden a la excursión pico a pico nominal calculada en esta sección para las formas de onda de referencia, y no se ajustarán a cada registro. El límite de RMSE será el 5\% del intervalo correspondiente. En las pruebas con señales pequeñas se reportará también RMSE en voltios, error máximo absoluto y, para referencias no nulas, RMSE dividido por el valor eficaz de la referencia como indicador adicional. Para salidas esperadas iguales a cero se usará error absoluto. La meta de 5\% no es una exigencia del enunciado ni una garantía de desempeño. Se establecerán tolerancias específicas más estrictas si los resultados y la incertidumbre de medición lo permiten.
+
+\subsubsection{Resumen de las especificaciones de trabajo}
+
+\begin{longtable}{@{}p{0.43\textwidth}p{0.53\textwidth}@{}}
+\caption{Especificaciones nominales para iniciar el diseño.}\label{tab:especificaciones_trabajo_14}\\
+\toprule
+\textbf{Parámetro} & \textbf{Valor objetivo}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parámetro} & \textbf{Valor objetivo}\\
+\midrule
+\endhead
+Alimentación TL084 & $\pm9$ V regulados; baterías para pruebas preliminares.\\
+Alimentación CD4066B & $\pm7.5$ V regulados si se selecciona esta alternativa.\\
+Rango de salida & $\pm5$ V nominales; sujeto a validación.\\
+Frecuencia fundamental & 5--100 Hz; DC según operación.\\
+Entrada general & $\pm1$ V; logaritmo de 0.25 a 2 V.\\
+Ganancia de salida & 0.2--5, restringida según amplitud.\\
+Escalas integral y derivada & $T_I=0.1$ s; $T_D=0.001$ s.\\
+Escalas exponencial y logaritmo & $V_{ref}=K_E=K_L=1$ V.\\
+ADC & ESP32 clásica candidata; 12 bits nominales; 3 canales ADC1.\\
+Muestreo & 5 kHz por canal, $T_s=200\,\mu$s.\\
+Rango acondicionado & Objetivo 0.2--2.4 V; nominal 0.3--2.3 V.\\
+Banda de observación & Hasta 1 kHz, por validar.\\
+Error objetivo & NRMSE $\leq5\%$ de la escala fija por operación, con métricas complementarias.\\
+\bottomrule
+\end{longtable}
+
+Con estas especificaciones se cierra la definición inicial de requerimientos. Los valores de componentes, las topologías, las condiciones de estabilidad, el presupuesto de amplificadores y las prestaciones efectivas se evaluarán en las fases de diseño y simulación. No se afirma todavía el cumplimiento experimental de los requerimientos.
+\section{Fase 2: Diseño}
+\subsection{Diagrama de bloques del sistema}
+% TODO 2.1: Diagrama de bloques e interfaces entre etapas.
+La arquitectura funcional separa el procesamiento analógico de la verificación digital. Ambos caminos reciben las mismas señales del generador; el resultado analógico se adquiere adicionalmente mediante el ADC para compararlo con el resultado digital. La Figura~\ref{fig:bloques_sistema} presenta la arquitectura candidata, de acuerdo con los requerimientos RF-01 a RF-13 y las especificaciones de la Sección~\ref{sec:especificaciones_trabajo} \cite{enunciado_proyecto}.
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.65cm and 0.45cm,
+        bloque/.style={draw, rounded corners, align=center, minimum height=1cm,
+            minimum width=2.35cm, fill=gray!8},
+        flecha/.style={-{Latex[length=2mm]}, thick}
+    ]
+        \node[bloque] (entrada) {Generador\\$a(t), b(t)$};
+        \node[bloque, right=of entrada] (buffers) {Buffers\\de entrada};
+        \node[bloque, right=of buffers] (analogico) {Módulos\\analógicos};
+        \node[bloque, right=of analogico] (selector) {Selector\\de operación};
+        \node[bloque, right=of selector] (ganancia) {Ganancia\\$0.2$--$5$};
+        \node[bloque, below=1.15cm of analogico] (acond) {Acondicionamiento\\ADC};
+        \node[bloque, below=1.15cm of ganancia] (esp32) {ESP32\\verificador digital};
+        \node[bloque, right=of esp32] (visual) {PC\\visualización};
+        \draw[flecha] (entrada) -- (buffers);
+        \draw[flecha] (buffers) -- (analogico);
+        \draw[flecha] (analogico) -- (selector);
+        \draw[flecha] (selector) -- (ganancia);
+        \draw[flecha] (buffers.south) |- (acond.west);
+        \draw[flecha] (ganancia.south) |- (acond.east);
+        \draw[flecha] (acond.east) -| (esp32.west);
+        \draw[flecha] (esp32) -- (visual);
+    \end{tikzpicture}
+    \caption{Diagrama de bloques}
+    \label{fig:bloques_sistema}
+\end{figure}
+
+\subsubsection{Descripción de las etapas}
+
+\paragraph{Entrada y distribución.} Los dos canales del generador se conectarán a la etapa de entrada. Se evaluarán seguidores de tensión u otras configuraciones que permitan alcanzar la impedancia objetivo de 100 k$\Omega$ y distribuir cada señal sin cargar significativamente al generador. La amplitud real se verificará en los terminales de entrada, considerando la configuración de carga del generador. Las señales conservan su componente DC. La salida del buffer A alimenta los seis módulos matemáticos; la del buffer B alimenta suma y resta. Ambas señales se derivan además hacia sus canales de adquisición. \cite{razavi,franco,tl084}
+
+\paragraph{Procesamiento analógico.} Se plantea construir seis módulos con entradas y salidas independientes. Cada módulo implementará una función física mediante amplificadores operacionales y componentes pasivos o no lineales. Las salidas se referirán a las escalas matemáticas definidas en 1.4, corrigiendo las inversiones de signo mediante etapas locales o compartidas. Las funciones logarítmica y exponencial deberán incluir referencias y calibración; para el logaritmo se deberá prever el tratamiento de entradas fuera del dominio sin afectar la operación de los demás módulos. El integrador tendrá una condición inicial reproducible. \cite{franco,ti_circuitos,adi_log}
+
+\paragraph{Selección de operación.} El selector de ocho posiciones adquirido permite utilizar seis posiciones para las funciones y dejar dos sin asignar. Como segunda alternativa se evaluarán los dos CD4066B. Se evitará conectar simultáneamente dos salidas de amplificador: se empleará conmutación de apertura antes de cierre o control mutuamente excluyente, según la alternativa. El estado de las posiciones sin asignar deberá definirse y no dejar entradas de amplificadores flotantes. Para la opción electrónica se verificará la señal de todos los módulos, incluso los no seleccionados, respecto a los rieles del interruptor. \cite{cd4066}
+
+\paragraph{Control de amplitud.} Después del selector se incorporará una etapa común con ganancia positiva ajustable entre 0.2 y 5. La salida final es $v_o=Gv_m$, donde $v_m$ es el resultado seleccionado con su signo y escala correctos. Si se utiliza una etapa inversora compartida para recuperar el signo, todas las rutas que la empleen deberán tener una polaridad compatible. Se medirá la ganancia de manera independiente para cada ensayo; se utilizarán combinaciones que respeten la excursión de salida propuesta de $\pm5$ V.
+
+\paragraph{Acondicionamiento y adquisición.} Se adquirirán las entradas A y B después de sus buffers y la salida final $v_o$ después de la ganancia. Cada canal tendrá escalamiento, desplazamiento DC, filtrado antialiasing y protección. Se verificará primero el voltaje acondicionado con osciloscopio o multímetro antes de conectarlo a la ESP32. El ADC tendrá tres canales de adquisición y una frecuencia objetivo de 5 kHz por canal, con marcas temporales y calibración individual. \cite{esp32_adc,esp32_calibration}
+
+\paragraph{Verificador y visualización.} El usuario seleccionará la misma operación en la parte analógica y digital y registrará la ganancia medida. Inicialmente se propone introducir estos parámetros manualmente en el software para no requerir un sistema adicional de lectura del selector o del potenciómetro. El microcontrolador calculará la función correspondiente a partir de las entradas reconstruidas y transmitirá las muestras y sus tiempos a la computadora. El programa de visualización mostrará las señales, calculará los errores y exportará los registros. El DAC MCP4725 es una salida opcional para visualizar el resultado digital con osciloscopio; requeriría escalamiento y, para voltajes negativos, acondicionamiento de salida. No sustituye al ADC ni forma parte de la ruta crítica. \cite{mcp4725_ds}
+
+\subsubsection{Interfaces entre etapas}
+
+\begin{longtable}{@{}p{0.09\textwidth}p{0.31\textwidth}p{0.52\textwidth}@{}}
+\caption{Interfaces funcionales y eléctricas de la arquitectura candidata.}\label{tab:interfaces_21}\\
+\toprule
+\textbf{ID} & \textbf{Interfaz} & \textbf{Señal y condiciones nominales}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Interfaz} & \textbf{Señal y condiciones nominales}\\
+\midrule
+\endhead
+IF-01 & Generador a etapa de entrada & Dos señales DC o AC; $\pm1$ V general, 0.25--2 V para logaritmo; frecuencia fundamental 5--100 Hz en AC.\\
+IF-02 & Buffers a módulos matemáticos y adquisición & $a(t)$ y $b(t)$ con ganancia nominal unitaria y referencia común; verificar carga agregada.\\
+IF-03 & Módulos a selector & Seis señales separadas; escala y signo documentados; excursión objetivo $\pm5$ V en operación válida.\\
+IF-04 & Selector a control de amplitud & Una única señal $v_m$ seleccionada; evitar cortocircuitos y entradas flotantes durante la conmutación.\\
+IF-05 & Amplificación a osciloscopio y adquisición & $v_o=Gv_m$, $0.2\leq G\leq5$, con $|v_o|\leq5$ V en las pruebas válidas.\\
+IF-06 & Acondicionamiento de A y B a ADC & $v_{ADC,in}=0.5v_i+1.3\,\mathrm{V}$; intervalo nominal 0.3--2.3 V para $\pm2$ V.\\
+IF-07 & Acondicionamiento de salida a ADC & $v_{ADC,out}=0.2v_o+1.3\,\mathrm{V}$; intervalo nominal 0.3--2.3 V para $\pm5$ V.\\
+IF-08 & ADC a procesamiento & 12 bits nominales, 5 kHz efectivos por canal; calibración y marcas temporales.\\
+IF-09 & Usuario a selección y verificador & Operación, ganancia medida y condición inicial de integración; registro manual inicial.\\
+IF-10 & Microcontrolador a computadora & Comunicación serie mediante USB; datos de entrada, salida, referencia digital, tiempos y estado de validez.\\
+IF-11 & Alimentación & TL084: $\pm9$ V nominales; CD4066B: $\pm7.5$ V regulados si se utiliza; ESP32 por USB. GND común, sin unir rieles negativos a tierra.\\
+\bottomrule
+\end{longtable}
+
+Los intervalos son objetivos de funcionamiento y no límites absolutos de seguridad; las señales fuera de rango, los transitorios y las secuencias de encendido deberán considerarse en el diseño de protección. Para conectar instrumentos con tierra de protección, las pinzas de masa se conectarán únicamente a la referencia común verificada; no se conectarán al riel negativo ni a un nodo de señal. Se verificará la configuración de las fuentes antes de energizar.
+
+\subsubsection{Presupuesto preliminar de amplificadores operacionales}
+
+Se dispone de cuatro TL084, equivalentes a 16 amplificadores operacionales. La cantidad de amplificadores requeridos depende de las topologías y de si se comparten etapas de corrección de signo y referencia. La Tabla~\ref{tab:presupuesto_21} presenta una estimación para un diseño modular, no una asignación de pines definitiva.
+
+\begin{longtable}{@{}p{0.38\textwidth}p{0.18\textwidth}p{0.36\textwidth}@{}}
+\caption{Presupuesto orientativo de amplificadores por bloque.}\label{tab:presupuesto_21}\\
+\toprule
+\textbf{Bloque} & \textbf{Cantidad} & \textbf{Consideración}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Bloque} & \textbf{Cantidad} & \textbf{Consideración}\\
+\midrule
+\endhead
+Buffers A y B & 2 & Uno por entrada.\\
+Suma & 1--2 & Según topología y corrección de signo.\\
+Resta & 1--2 & Diferencial o configuración de dos etapas.\\
+Integral & 1--2 & Integración y posible inversión.\\
+Derivada & 1--2 & Derivación y posible inversión.\\
+Exponencial & 2--3 & Estimación de escala y referencia; podría requerir más.\\
+Logaritmo & 2--3 & Estimación de escala y referencia; podría requerir más.\\
+Control de amplitud & 1--2 & Depende de la polaridad de los módulos.\\
+Acondicionamiento ADC & 0--3 & Según red pasiva o etapa activa por canal.\\
+\midrule
+Total orientativo & 11--21 & Sin buffers adicionales, referencias dedicadas ni etapas activas adicionales de filtrado o DAC.\\
+\bottomrule
+\end{longtable}
+
+El extremo inferior supone soluciones simplificadas y no garantiza que se satisfagan simultáneamente las especificaciones. Para un filtro activo de cuarto orden en cada uno de los tres canales podrían requerirse dos etapas adicionales por canal, según la topología y el grado de integración con el acondicionamiento. Se evaluará la posibilidad de compartir etapas, utilizar redes pasivas compatibles con el ADC o adquirir amplificadores adicionales. No se asignarán definitivamente los cuatro integrados hasta completar los diseños de los puntos 2.2--2.9.
+
+\subsubsection{Flujo de verificación y estrategia de integración}
+
+Para cada ensayo, se seleccionará una operación $m$, se medirán las señales originales y la salida acondicionada, y se recuperarán los voltajes físicos mediante la calibración de cada canal. Se calculará el resultado digital equivalente $v_{d,eq}$ con las escalas de 1.4. El resultado analógico equivalente y el error serán:
+\begin{align}
+ v_{a,eq}[n]&=\frac{v_o[n]}{G_{\mathrm{medida}}},\\
+ e[n]&=v_{a,eq}[n]-v_{d,eq}[n].
+\end{align}
+Las muestras deberán corresponder a una referencia temporal y banda de comparación equivalentes. Se conservarán los datos sin corregir y los coeficientes de calibración para garantizar trazabilidad. Se indicarán entradas inválidas y saturaciones; no se ocultarán mediante el cálculo del error. El NRMSE se calculará con las escalas fijas definidas en 1.4.
+
+La integración del prototipo se realizará de forma incremental: primero alimentación y entrada, después módulos lineales y no lineales por separado, selector y ganancia, acondicionamiento del ADC, adquisición y procesamiento digital, y finalmente comparación del sistema integrado. Cada bloque deberá probarse antes de conectarlo a los demás. El diseño de detalle y la simulación de alternativas se realizarán en las subsecciones siguientes; esta arquitectura no constituye una selección definitiva de topologías ni un esquema eléctrico listo para montaje.
+
+\subsection{Opciones de la etapa de entrada y buffer}
+% TODO 2.2: Al menos dos opciones con diagrama.
+
+
+\begin{center}\small CE-1112 --- Taller de Señales Mixtas\par\Large\bfseries Diagramas de las propuestas de solución\end{center}
+\section*{2.1. Arquitectura A}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,
+ b/.style={draw,rounded corners=2pt,align=center,text width=5.3cm,minimum height=1cm,font=\small,inner sep=4pt},
+ an/.style={b,fill=blue!5,draw=blue!65!black},dg/.style={b,fill=teal!5,draw=teal!65!black},
+ ar/.style={->,thick},lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[b] (gen) at (6.5,0) {Generador de funciones: $a,b$};
+\node[an] (in) at (6.5,-1.6) {Distribución directa (sin buffers)};
+\draw[ar] (gen)--(in);
+\node[an,minimum height=1.5cm] (ops) at (3,-3.8) {Seis operaciones independientes\\Suma, resta, integral,\\derivada, exponencial y logaritmo};
+\node[dg,minimum height=1.5cm] (cond) at (10,-3.8) {Acondicionamiento de $a,b,v_o$\\Escala, offset, filtro y protección};
+\coordinate (split) at (6.5,-2.6);
+\draw[thick] (in.south)--(split); \fill (split) circle (1.6pt);
+\draw[ar] (split)-|(ops.north); \draw[ar] (split)-|(cond.north);
+\node[an,minimum height=1.35cm] (sel) at (3,-5.9) {Selector rotativo de 8 posiciones\\6 posiciones utilizadas};
+\node[an] (gain) at (3,-7.8) {Ganancia común $0.2\leq G\leq 5$};
+\node[dg] (adc) at (10,-5.9) {ADC ESP32: tres canales};
+\node[dg] (cpu) at (10,-7.8) {ESP32: cálculo matemático};
+\node[b] (scope) at (3,-9.6) {Salida analógica / osciloscopio};
+\node[b] (pc) at (10,-9.6) {PC: gráficas, errores y CSV};
+\draw[ar] (ops)--node[lab,right]{6 salidas separadas}(sel);
+\draw[ar] (sel)--node[lab,right]{$v_m$}(gain);
+\draw[ar] (gain)--node[lab,right,pos=.75]{$v_o$}(scope);
+\draw[ar] (cond)--(adc);\draw[ar] (adc)--(cpu);\draw[ar] (cpu)--node[lab,right]{USB}(pc);
+\coordinate (tap) at (3,-8.65);\fill (tap) circle (1.6pt);
+\draw[ar,dashed,blue!65!black] (tap)--(6.5,-8.65)--(6.5,-3.8)--node[lab,above]{$v_o$}(cond.west);
+\node[b,text width=12cm] at (6.5,-11.1) {GND común; TL084: $\pm9$ V. Selección y ganancia registradas en software.};
+\end{tikzpicture}
+\caption{Propuesta A: distribución directa y selección mecánica. Elaboración propia.}\label{fig:arquitectura_a}
+\end{figure}
+\clearpage\section*{2.1. Arquitectura B}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,
+ b/.style={draw,rounded corners=2pt,align=center,text width=5.3cm,minimum height=1cm,font=\small,inner sep=4pt},
+ an/.style={b,fill=blue!5,draw=blue!65!black},dg/.style={b,fill=teal!5,draw=teal!65!black},
+ ar/.style={->,thick},lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[b] (gen) at (6.5,0) {Generador de funciones: $a,b$};
+\node[an] (in) at (6.5,-1.6) {Dos seguidores de tensión TL084};
+\draw[ar] (gen)--(in);
+\node[an,minimum height=1.5cm] (ops) at (3,-3.8) {Seis operaciones independientes\\Suma, resta, integral,\\derivada, exponencial y logaritmo};
+\node[dg,minimum height=1.5cm] (cond) at (10,-3.8) {Acondicionamiento de $a,b,v_o$\\Escala, offset, filtro y protección};
+\coordinate (split) at (6.5,-2.6);
+\draw[thick] (in.south)--(split); \fill (split) circle (1.6pt);
+\draw[ar] (split)-|(ops.north); \draw[ar] (split)-|(cond.north);
+\node[an,minimum height=1.35cm] (sel) at (3,-5.9) {Dos CD4066B\\Control exclusivo y adaptación de nivel};
+\node[an] (gain) at (3,-7.8) {Ganancia común $0.2\leq G\leq 5$};
+\node[dg] (adc) at (10,-5.9) {ADC ESP32: tres canales};
+\node[dg] (cpu) at (10,-7.8) {ESP32: cálculo matemático};
+\node[b] (scope) at (3,-9.6) {Salida analógica / osciloscopio};
+\node[b] (pc) at (10,-9.6) {PC: gráficas, errores y CSV};
+\draw[ar] (ops)--node[lab,right]{6 salidas separadas}(sel);
+\draw[ar] (sel)--node[lab,right]{$v_m$}(gain);
+\draw[ar] (gain)--node[lab,right,pos=.75]{$v_o$}(scope);
+\draw[ar] (cond)--(adc);\draw[ar] (adc)--(cpu);\draw[ar] (cpu)--node[lab,right]{USB}(pc);
+\coordinate (tap) at (3,-8.65);\fill (tap) circle (1.6pt);
+\draw[ar,dashed,blue!65!black] (tap)--(6.5,-8.65)--(6.5,-3.8)--node[lab,above]{$v_o$}(cond.west);
+\node[b,text width=12cm] at (6.5,-11.1) {GND común; TL084: $\pm9$ V. CD4066B: $\pm7.5$ V regulados (propuestos). Conmutación con apertura antes de cierre.};
+\end{tikzpicture}
+\caption{Propuesta B: buffers y selección electrónica. Elaboración propia.}\label{fig:arquitectura_b}
+\end{figure}
+\clearpage\section*{2.2. Esquemático A: distribución directa}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick]
+\draw (0,0) node[ground]{} to[sV,l_={$V_s$}] (0,3) to[R,l={$R_s=50\,\Omega$}] (3.6,3) -- (6.6,3) node[ocirc]{} node[right]{A las operaciones};
+\draw (3.6,3) node[circ]{} node[above]{$V_{\mathrm{bus}}$} to[R,l_={$R_L$}] (3.6,0) node[ground]{};
+\draw (5.3,3) node[circ]{} to[C,l={$100\,\mathrm{pF}$}] (5.3,0) node[ground]{};
+\node[anchor=west,font=\small] at (0,-1.05) {Fuente: SINE(0 1 10); $R_L$: 2, 10, 100 k$\Omega$.};
+\end{circuitikz}
+\caption{Alternativa A, por canal. $R_s$ modela la impedancia supuesta del generador; $R_L$ y $C_L$ son cargas de prueba. Elaboración propia.}\label{fig:directa_esq}
+\end{figure}
+\clearpage\section*{2.2. Esquemático B: buffer}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.93,transform shape]
+\draw (4.5,2.5) node[op amp,noinv input up] (u) {};
+\draw (0,0) node[ground]{} to[sV,l_={$V_s$}] (0,3.3) to[R,l={$R_s=50\,\Omega$}] (2.4,3.3) -- (2.65,3.3) |- (u.+);
+\draw (u.out) -- (6.25,2.5) node[circ]{} -- (9.4,2.5) node[ocirc]{} node[right]{$V_{\mathrm{bus}}$};
+\draw (6.25,2.5) -- (6.25,1.15) -- (2.9,1.15) |- (u.-);
+\draw (u.up) -- ++(0,.65) node[above]{$+9\,\mathrm V$};
+\draw (u.down) -- ++(0,-.32) node[right]{$-9\,\mathrm V$};
+\node[font=\small] at (5.5,3.55) {U1A: TL084};
+\draw (7.5,2.5) node[circ]{} to[R,l_={$R_L$}] (7.5,0) node[ground]{};
+\draw (9,2.5) node[circ]{} to[C,l={$100\,\mathrm{pF}$}] (9,0) node[ground]{};
+\node[font=\scriptsize,above left] at (u.+) {3};\node[font=\scriptsize,below left] at (u.-) {2};\node[font=\scriptsize,above right] at (u.out) {1};
+\node[anchor=west,font=\small] at (0,-1.05) {Fuente: SINE(0 1 10); $R_L$: 2, 10, 100 k$\Omega$.};
+\end{circuitikz}
+\par\medskip
+\begin{circuitikz}[american,thick,scale=.85,transform shape]
+\draw (0,2.4) node[above]{$+9\,\mathrm V$ (pin 4)} -- (3,2.4) to[C,l={$100\,\mathrm{nF}$}] (3,0) node[ground]{};
+\draw (.8,2.4) node[circ]{} to[eC,l_={$10\,\mu\mathrm F$}] (.8,0) node[ground]{};
+\draw (5.6,2.4) node[ground,rotate=180]{} -- (8.6,2.4) to[C,l={$100\,\mathrm{nF}$}] (8.6,0) -- (5.6,0) node[below]{$-9\,\mathrm V$ (pin 11)};
+\draw (6.4,2.4) node[circ]{} to[eC,l_={$10\,\mu\mathrm F$}] (6.4,0) node[circ]{};
+\node[font=\scriptsize] at (1.14,1.75) {$+$};\node[font=\scriptsize] at (6.75,1.75) {$+$};
+\end{circuitikz}
+\caption{Alternativa B: seguidor por canal y desacoplamiento compartido. Para el canal B: pines 5 (+), 6 ($-$) y 7 (salida). $R_L$ y $C_L$ son cargas de prueba. Elaboración propia.}\label{fig:buffer_esq}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Opciones de selección de operación}
+% TODO 2.3: Al menos dos opciones con diagrama.
+
+\subsection{Opciones de selección de operación}
+\label{sec:selector23}
+La etapa de selección conecta una sola salida matemática al amplificador de ganancia variable. Se evalúan dos alternativas con los componentes adquiridos, manteniendo una interfaz de alta impedancia hacia la etapa siguiente. Los diagramas son diseños candidatos; sus resultados se verificarán en la fase de simulación.
+
+\subsubsection{Alternativa A: selector rotativo mecánico}
+Se utiliza el selector RS16211-18 de un polo y ocho posiciones \cite{rs16211}. Las posiciones 1 a 6 se asignan a suma, resta, integral, derivada, exponencial y logaritmo, respectivamente; las posiciones 7 y 8 se dejan abiertas. El terminal común se conecta al nodo $V_{sel}$. La numeración es funcional y debe verificarse físicamente mediante continuidad. Se debe confirmar que el contacto sea de apertura antes de cierre; si no se cumple, se deberá sustituir el selector o conmutar sin alimentación durante las pruebas iniciales.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.9,transform shape]
+\foreach \i/\lab in {1/Suma,2/Resta,3/Integral,4/Derivada,5/Exponencial,6/Logaritmo}{
+  \pgfmathsetmacro{\yy}{7-\i}
+  \draw (0,\yy) node[left]{\lab} to[R,l=$1\,\mathrm{k}\Omega$,o-o] (4,\yy);
+  \node[above left,font=\scriptsize] at (4,\yy){\i};
+}
+\draw (4,0) node[ocirc]{} node[left]{7: libre};
+\draw (4,-1) node[ocirc]{} node[left]{8: libre};
+\draw (6,3.5) node[ocirc]{} -- (4.15,5) node[above right,font=\scriptsize,pos=.35]{Contacto móvil};
+\draw (6,3.5) -- (9,3.5) node[right]{$V_{sel}$};
+\draw (7.5,3.5) node[circ]{} to[R,l=$100\,\mathrm{k}\Omega$] (7.5,1) node[ground]{};
+\node[above] at (6,3.5){COM};
+\node[align=center,font=\small] at (6,-.4){RS16211-18\\1 polo, 8 posiciones};
+\end{circuitikz}
+\caption{Alternativa A: selección mecánica con aislamiento resistivo y referencia de salida. Elaboración propia.}
+\label{fig:selector_mecanico23}
+\end{figure}
+
+Las resistencias serie de $1\,\mathrm{k}\Omega$ limitan la corriente durante un solapamiento accidental de dos contactos; no sustituyen la exclusión mutua. La resistencia $R_L=100\,\mathrm{k}\Omega$ evita que el nodo quede flotante cuando no hay selección. Para evitar una carga adicional significativa, se conecta un seguidor de tensión TL084 a la salida de ambas alternativas. Este seguidor podrá compartirse con la etapa de ganancia de 2.8 si su primera etapa presenta alta impedancia.
+
+\subsubsection{Alternativa B: interruptores bilaterales CD4066B}
+Cada CD4066B contiene cuatro interruptores independientes. Se emplean seis canales de los dos integrados adquiridos. La alimentación diferencial propuesta es de 15 V, con rieles regulados de $\pm7.5$ V y referencia común. La hoja de datos indica una resistencia de conducción típica de $125\,\Omega$ a 15 V, y máxima de $240\,\Omega$ a $25\,^{\circ}$C bajo sus condiciones de ensayo \cite{cd4066}. No constituye una resistencia constante para cualquier señal.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.89,transform shape]
+\foreach \i/\lab/\chip/\inp/\outp/\ctl in {1/Suma/U5A/1/2/13,2/Resta/U5B/4/3/5,3/Integral/U5C/8/9/6,4/Derivada/U5D/11/10/12,5/Exponencial/U6A/1/2/13,6/Logaritmo/U6B/4/3/5}{
+ \pgfmathsetmacro{\yy}{10-1.5*\i}
+ \draw (0,\yy) node[left]{\lab} to[R,l=$1\,\mathrm{k}\Omega$,o-] (2.5,\yy) -- (3.3,\yy);
+ \draw (3.3,\yy-.25) rectangle (5.15,\yy+.25);
+ \draw (3.3,\yy) -- (3.65,\yy) node[ocirc]{} -- (4.55,\yy+.14);
+ \draw (4.65,\yy) node[ocirc]{} -- (5.15,\yy) -- (6.7,\yy) node[circ]{};
+ \draw[dashed] (4.2,\yy-.25) -- ++(0,-.23) node[right,font=\scriptsize]{$C_{\i}$ (\ctl)};
+ \node[above,font=\scriptsize] at (4.2,\yy+.25){\chip};
+ \node[above,font=\scriptsize] at (3.05,\yy){\inp};
+ \node[above,font=\scriptsize] at (5.4,\yy){\outp};
+}
+\draw (6.7,1) -- (6.7,8.5) -- (9,8.5) node[right]{$V_{sel}$};
+\draw (8,8.5) node[circ]{} to[R,l=$100\,\mathrm{k}\Omega$] (8,6.5) node[ground]{};
+\node[align=left,font=\small] at (8.2,3.5){U5 y U6:\\CD4066B\\pin 14: $+7.5$ V\\pin 7: $-7.5$ V};
+\end{circuitikz}
+\caption{Alternativa B: seis interruptores bilaterales con salida común. Los números indican pines físicos del CD4066B. Elaboración propia.}
+\label{fig:selector_cmos23}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.88,transform shape]
+\foreach \i in {1,...,6}{
+ \pgfmathsetmacro{\xx}{1.65*(\i-1)}
+ \draw (\xx,4) node[circ]{} -- (\xx,3.6) to[spst,l=$S_{\i}$] (\xx,2.35) -- (\xx,1.95) node[circ]{};
+ \draw (\xx,1.95) -- ++(.55,0) node[right,font=\scriptsize]{$C_{\i}$};
+ \draw (\xx,1.95) to[R] (\xx,0) node[circ]{};
+}
+\draw (0,4) -- (8.25,4) node[right]{$+7.5$ V};
+\draw (0,0) -- (8.25,0) node[right]{$-7.5$ V};
+\node[align=center,font=\small] at (4.1,-.65){Cada resistencia: $100\,\mathrm{k}\Omega$.\\Abrir todos los contactos DIP antes de cerrar uno.};
+\end{circuitikz}
+\par\vspace{1em}
+\begin{circuitikz}[american,thick,scale=.85,transform shape]
+\foreach \x/\chip in {0/U5,4.8/U6}{
+ \draw (\x,0) rectangle ++(1.7,1.7);
+ \node[align=center] at (\x+.85,.85){\chip\\CD4066B};
+ \draw (\x+.85,1.7) -- ++(0,.65) coordinate (p\chip) node[above]{$+7.5$ V (14)};
+ \draw (\x+.85,0) -- ++(0,-.65) coordinate (n\chip) node[below]{$-7.5$ V (7)};
+ \draw (p\chip) -- ++(1.6,0) to[C,l=$100\,\mathrm{nF}$] (\x+2.45,-.65) -- (n\chip);
+}
+\end{circuitikz}
+\caption{Control manual de los seis canales y desacoplamiento de los dos integrados. Los rieles de control no se conectan a los GPIO. Elaboración propia.}
+\label{fig:selector_control23}
+\end{figure}
+
+Se propone emplear seis contactos de uno de los DIP switches adquiridos. Cada contacto conecta su entrada de control a $+7.5$ V; una resistencia de $100\,\mathrm{k}\Omega$ la lleva a $-7.5$ V cuando el contacto está abierto. Estos niveles equivalen a 15 V y 0 V respecto a $V_{SS}$. El control manual exige abrir todos los contactos antes de cerrar uno. Como mejora, puede reutilizarse el rotativo en el circuito de control (en lugar de la trayectoria analógica) si se confirma su apertura antes de cierre. La ESP32 no se conecta directamente a los controles; la automatización requeriría adaptación de nivel y exclusión mutua. Los canales U6C y U6D se mantienen desactivados conectando los pines 6 y 12 a $V_{SS}$; sus terminales de señal pueden conectarse a GND.
+
+\begin{table}[H]
+\centering
+\caption{Asignación de pines del selector electrónico.}
+\begin{tabular}{lllll}
+\toprule
+Operación & Canal & Entrada & Salida & Control\\
+\midrule
+Suma & U5A & 1 & 2 & 13\\
+Resta & U5B & 4 & 3 & 5\\
+Integral & U5C & 8 & 9 & 6\\
+Derivada & U5D & 11 & 10 & 12\\
+Exponencial & U6A & 1 & 2 & 13\\
+Logaritmo & U6B & 4 & 3 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Todas las entradas analógicas del CD4066B, incluso las no seleccionadas, deben permanecer entre sus rieles de alimentación. Para evitar que una operación saturada alimentada a $\pm9$ V exceda los rieles del selector, se propone alimentar también los bloques analógicos conectados al CD4066B con $\pm7.5$ V regulados en la propuesta B. Esto modifica la alimentación preliminar de 1.4 únicamente para esta alternativa; se deberá revalidar el rango lineal de $\pm5$ V del TL084 y reducirlo si es necesario. No se ha confirmado la disponibilidad de esta fuente. No conectar señales con los integrados apagados.
+
+\subsubsection{Cálculo de pérdidas y comparación}
+Para una carga equivalente de $100\,\mathrm{k}\Omega$ y una etapa posterior de alta impedancia, despreciando las fugas y la resistencia de salida de los bloques, se obtiene:
+\begin{equation}
+ H_A=\frac{R_L}{R_L+R_s},\qquad H_B=\frac{R_L}{R_L+R_s+R_{ON}}.
+\end{equation}
+Con $R_s=1\,\mathrm{k}\Omega$, la pérdida teórica es $0.990\%$ para A, $1.112\%$ para B con $R_{ON}=125\,\Omega$ y $1.225\%$ con $R_{ON}=240\,\Omega$. Estos valores no incluyen las fugas, tolerancias o errores del buffer. Para una diferencia de 10 V entre dos salidas conectadas accidentalmente, la corriente entre ambas queda limitada aproximadamente a $10/(2\times1000)=5$ mA, sin considerar las demás impedancias; el solapamiento sigue siendo una condición no válida.
+
+\begin{table}[H]
+\centering
+\caption{Comparación preliminar de alternativas de selección.}
+\begin{tabular}{@{}p{.29\textwidth}p{.31\textwidth}p{.31\textwidth}@{}}
+\toprule
+Criterio & Mecánica & Electrónica\\
+\midrule
+Control & Rotativo & DIP o lógica adaptada\\
+Alimentación del selector & No requiere & $\pm7.5$ V regulados\\
+Pérdida nominal & $0.990\%$ & $1.112\%$\\
+Complejidad & Baja & Mayor\\
+Automatización & Limitada & Posible\\
+Riesgo de solapamiento & Según contacto & Según lógica de control\\
+\bottomrule
+\end{tabular}
+\end{table}
+Se prefiere preliminarmente la alternativa mecánica debido a su simplicidad, disponibilidad y ausencia de alimentación adicional. La selección final depende de las simulaciones y pruebas de continuidad y conmutación.
+
+\subsubsection{Plan de simulación}
+En LTspice se representarán los contactos mediante interruptores controlados por tensión. Se aplicarán seis entradas independientes de prueba: $1$, $-1$, $0.25$, $-0.4$, $2.718$ y $-0.693$ V. Son señales de prueba del selector, no resultados de los bloques matemáticos. Los controles activarán los canales sucesivamente, con intervalos de apertura, y se medirán ambos nodos de salida. Se propone barrer $R_{ON}$ de la alternativa electrónica entre 125, 240 y 320 $\Omega$ (valor de sensibilidad tomado de las condiciones de ensayo de la hoja de datos). Luego se repetirán las pruebas con señales AC de 5 a 100 Hz. Se verificará la atenuación, selección exclusiva, salida sin selección y transitorios. El modelo resistivo no reproduce inyección de carga ni fugas reales; la simulación con modelo de fabricante y la validación física se reservan para la fase 3.
+
+
+
+
+
+
+
+\subsection{Opciones para la suma y resta}
+% TODO 2.4: Al menos dos opciones con diagrama.
+
+
+% Punto 2.4. Requiere circuitikz, float, amsmath, booktabs.
+\subsection{Opciones para la suma y resta}
+\label{sec:suma_resta24}
+Se estudian dos alternativas para cada operación, utilizando amplificadores TL084 y resistencias nominales de $10\,\mathrm{k}\Omega$. Se supone que $a(t)$ y $b(t)$ provienen de los buffers de entrada o de fuentes de baja impedancia. La alimentación nominal es $\pm9$ V para la propuesta mecánica y $\pm7.5$ V regulados para la electrónica, si se confirma la excursión lineal. Las ecuaciones se derivan del modelo ideal con realimentación negativa \cite{razavi,franco,ti_circuitos,tl084}. Los diseños son candidatos y aún no constituyen resultados de simulación.
+
+\subsubsection{Sumador A: inversor con corrección de signo}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.88,transform shape]
+\draw (4.1,2.2) node[op amp] (u) {} (10.1,2.2) node[op amp] (v) {};
+\draw (0,3.25) node[left]{$a$} to[R,l=$R_1$,o-] (2.5,3.25) -- (2.5,1.0);
+\draw (0,1.0) node[left]{$b$} to[R,l_=$R_2$,o-] (2.5,1.0);
+\draw (2.5,3.25) node[circ]{} -- (2.5,4.65) to[R,l=$R_f$] (6,4.65) -- (6,2.2) node[circ]{};
+\draw (u.-) -- (2.5,2.2 |- u.-) node[circ]{};
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1.1) node[ground]{};
+\draw (u.out) -- (6,2.2) to[R,l_=$R_3$] (8.1,2.2) |- (v.-);
+\draw (8.1,2.2 |- v.-) node[circ]{} -- (8.1,4.65) to[R,l=$R_4$] (12,4.65) -- (12,2.2) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1.1) node[ground]{};
+\draw (v.out) -- (12,2.2) -- (12.6,2.2) node[ocirc]{} node[right]{$V_{S,A}$};
+\node[above right,font=\scriptsize] at (5.25,2.2) {$V_x$};
+\node[font=\small] at (4.1,.25) {TL084 (1)};
+\node[font=\small] at (10.1,.25) {TL084 (2)};
+\node[font=\small] at (6,-.45) {Todas las resistencias: $10\,\mathrm{k}\Omega$.};
+\end{circuitikz}
+\caption{Sumador A: dos etapas inversoras. Elaboración propia.}
+\label{fig:sumaA24}
+\end{figure}
+Por análisis nodal en la entrada inversora,
+\begin{equation}
+ V_x=-R_f\left(\frac{a}{R_1}+\frac{b}{R_2}\right),\qquad V_{S,A}=-\frac{R_4}{R_3}V_x.
+\end{equation}
+Al elegir $R_1=R_2=R_f=R_3=R_4=10\,\mathrm{k}\Omega$, se obtiene $V_x=-(a+b)$ y $V_{S,A}=a+b$. Cada fuente ve nominalmente $10\,\mathrm{k}\Omega$ hacia tierra virtual. La segunda etapa recupera el signo, pero incrementa el consumo, los errores acumulados y la cantidad de amplificadores.
+
+\subsubsection{Sumador B: no inversor}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick]
+\draw (5.2,2.2) node[op amp] (u) {};
+\draw (0,1.65) node[left]{$a$} to[R,l=$R_1$,o-] (2.7,1.65) -- (2.7,.1);
+\draw (0,.1) node[left]{$b$} to[R,l_=$R_2$,o-] (2.7,.1);
+\draw (2.7,1.65) node[circ]{} |- (u.+);
+\draw (u.-) -- (3.45,2.2 |- u.-) -- (3.45,4.45) node[circ]{};
+\draw (3.45,4.45) to[R,l=$R_f$] (7.6,4.45) -- (7.6,2.2) node[circ]{};
+\draw (3.45,4.45) to[R,l_=$R_g$] (.45,4.45) -- (.45,3.5) node[ground]{};
+\draw (u.out) -- (7.6,2.2) -- (8.65,2.2) node[ocirc]{} node[right]{$V_{S,B}$};
+\node[font=\small] at (5.2,.25) {TL084};
+\node[font=\small] at (4.4,-.7) {Todas las resistencias: $10\,\mathrm{k}\Omega$.};
+\end{circuitikz}
+\caption{Sumador B: promedio resistivo y amplificación no inversora de ganancia 2. Elaboración propia.}
+\label{fig:sumaB24}
+\end{figure}
+Para fuentes de baja impedancia y corriente de entrada despreciable,
+\begin{equation}
+ V^+=\frac{a/R_1+b/R_2}{1/R_1+1/R_2},\qquad V_{S,B}=\left(1+\frac{R_f}{R_g}\right)V^+.
+\end{equation}
+Con las cuatro resistencias iguales a $10\,\mathrm{k}\Omega$, se obtiene $V^+=(a+b)/2$, $V_{S,B}=2V^+=a+b$. Esta alternativa utiliza un único amplificador, pero establece una ruta resistiva de $20\,\mathrm{k}\Omega$ entre las fuentes. Los buffers limitan la interacción y el error por impedancia de fuente.
+
+\subsubsection{Restador A: amplificador diferencial}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick]
+\draw (5.2,2.2) node[op amp] (u) {};
+\draw (0,2.2 |- u.-) node[left]{$b$} to[R,l=$R_1$,o-] (3,2.2 |- u.-) node[circ]{} -- (u.-);
+\draw (3,2.2 |- u.-) -- (3,4.45) to[R,l=$R_2$] (7.6,4.45) -- (7.6,2.2) node[circ]{};
+\draw (0,2.2 |- u.+) node[left]{$a$} to[R,l_=$R_3$,o-] (3,2.2 |- u.+) node[circ]{} -- (u.+);
+\draw (3,2.2 |- u.+) to[R,l_=$R_4$] (3,-.3) node[ground]{};
+\draw (u.out) -- (7.6,2.2) -- (8.65,2.2) node[ocirc]{} node[right]{$V_{R,A}$};
+\node[font=\small] at (5.2,.25) {TL084};
+\node[font=\small] at (4.4,-1.25) {Todas las resistencias: $10\,\mathrm{k}\Omega$.};
+\end{circuitikz}
+\caption{Restador A: $a$ en la rama no inversora y $b$ en la inversora. Elaboración propia.}
+\label{fig:restaA24}
+\end{figure}
+La tensión no inversora es $V^+=aR_4/(R_3+R_4)$. Por análisis nodal,
+\begin{equation}
+ V_{R,A}=\left(1+\frac{R_2}{R_1}\right)\frac{R_4}{R_3+R_4}a-\frac{R_2}{R_1}b.
+\end{equation}
+Si $R_2/R_1=R_4/R_3=1$, entonces $V_{R,A}=a-b$. El ajuste de ambas relaciones es importante para el rechazo del modo común. Se deben medir las resistencias y verificar el error cuando $a=b$.
+
+\subsubsection{Restador B: inversión de $a$ y suma inversora}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.88,transform shape]
+\draw (4.1,2.2) node[op amp] (u) {} (10.1,2.2) node[op amp] (v) {};
+\draw (0,2.2 |- u.-) node[left]{$a$} to[R,l=$R_1$,o-] (2.5,2.2 |- u.-) node[circ]{} -- (u.-);
+\draw (2.5,2.2 |- u.-) -- (2.5,4.65) to[R,l=$R_2$] (6,4.65) -- (6,2.2) node[circ]{};
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1.1) node[ground]{};
+\draw (u.out) -- (6,2.2) to[R,l_=$R_3$] (8.1,2.2) |- (v.-);
+\draw (6.65,3.35) node[left]{$b$} to[R,l=$R_4$,o-] (8.1,3.35) -- (8.1,2.2 |- v.-) node[circ]{};
+\draw (8.1,3.35) node[circ]{} -- (8.1,4.65) to[R,l=$R_f$] (12,4.65) -- (12,2.2) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1.1) node[ground]{};
+\draw (v.out) -- (12,2.2) -- (12.6,2.2) node[ocirc]{} node[right]{$V_{R,B}$};
+\node[above right,font=\scriptsize] at (5.25,2.2) {$V_x$};
+\node[font=\small] at (4.1,.25) {TL084 (1)};
+\node[font=\small] at (10.1,.25) {TL084 (2)};
+\node[font=\small] at (6,-.45) {Todas las resistencias: $10\,\mathrm{k}\Omega$.};
+\end{circuitikz}
+\caption{Restador B: inversión de $a$ y suma inversora con $b$. Elaboración propia.}
+\label{fig:restaB24}
+\end{figure}
+\begin{equation}
+ V_x=-\frac{R_2}{R_1}a,\qquad V_{R,B}=-R_f\left(\frac{V_x}{R_3}+\frac{b}{R_4}\right).
+\end{equation}
+Con todas las resistencias iguales a $10\,\mathrm{k}\Omega$, $V_x=-a$ y $V_{R,B}=-(-a+b)=a-b$. Esta alternativa facilita el uso de etapas inversoras comunes, aunque aumenta la cantidad de operacionales y los errores acumulados.
+
+\subsubsection{Alimentación común y conexiones}
+Las figuras anteriores representan las conexiones de señal; la alimentación de todos los amplificadores se muestra por separado en la Figura~\ref{fig:alim24}. Cada encapsulado TL084 DIP-14 contiene cuatro amplificadores con rieles compartidos, por lo que los capacitores se instalan por integrado y cerca de sus pines de alimentación. No hay pin de GND en el TL084. El generador, los circuitos y el osciloscopio comparten la referencia de 0 V. Los amplificadores sin utilizar se configuran como seguidores con entrada no inversora a tierra, no se dejan flotantes.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick]
+\draw (0,3.5) node[left]{$+9$ V} -- (2,3.5) node[circ]{} -- (4,3.5) node[right]{pin 4 ($V_{CC+}$)};
+\draw (2,3.5) to[C,l=$100\,\mathrm{nF}$] (2,1.9) node[ground]{};
+\draw (0,1) node[left]{$-9$ V} -- (2,1) node[circ]{} -- (4,1) node[right]{pin 11 ($V_{CC-}$)};
+\draw (2,1) to[C,l=$100\,\mathrm{nF}$] (2,-.6) node[ground]{};
+\end{circuitikz}
+\caption{Desacoplamiento de los rieles por encapsulado TL084. Para la propuesta electrónica sustituir por rieles regulados de $\pm7.5$ V.}
+\label{fig:alim24}
+\end{figure}
+
+\subsubsection{Comparación y selección preliminar}
+\begin{table}[H]
+\centering
+\begin{tabular}{lccp{.42\textwidth}}
+\toprule
+Alternativa & Op-amps & Resistencias & Consideración principal\\
+\midrule
+Sumador A & 2 & 5 & Entradas desacopladas por tierra virtual; dos etapas.\\
+Sumador B & 1 & 4 & Ahorro de recursos; requiere fuentes de baja impedancia.\\
+Restador A & 1 & 4 & Requiere ajuste de las relaciones resistivas.\\
+Restador B & 2 & 5 & Dos etapas y acumulación de offset.\\
+\bottomrule
+\end{tabular}
+\caption{Comparación teórica de las alternativas de suma y resta.}
+\end{table}
+Se propone preliminarmente el sumador B y el restador A, porque necesitan en conjunto dos amplificadores y ocho resistencias de $10\,\mathrm{k}\Omega$, frente a cuatro amplificadores y diez resistencias si se usan las alternativas de dos etapas. En la arquitectura sin buffers debe evaluarse específicamente la impedancia de fuente y el acoplamiento entre entradas. Con los buffers U1A y U1B, se pueden asignar provisionalmente U1C al sumador B y U1D al restador A. Los pines de U1C son 10 (+), 9 (-), 8 (salida); los de U1D son 12 (+), 13 (-), 14 (salida). La selección definitiva depende de las simulaciones y la medición de tolerancias, offset y carga.
+
+\subsubsection{Plan de simulación}
+Se propone aplicar señales DC de $(a,b)=(1,1),(1,-1),(-1,1),(0,0)$ V y señales sinusoidales, cuadradas y triangulares entre 5 y 100 Hz, incluyendo combinaciones AC/DC. Para una prueba AC inicial se utilizan $a=0.5\sin(2\pi10t)$ V y $b=0.5\cos(2\pi10t)$ V. Las salidas ideales tienen amplitud pico de $0.7071$ V, con fases de $+45^{\circ}$ para la suma y $-45^{\circ}$ para la resta respecto a $a$. Se recomienda una carga de $100\,\mathrm{k}\Omega$ y un análisis de sensibilidad para $10\,\mathrm{k}\Omega$ y $2\,\mathrm{k}\Omega$. Con entradas de hasta $\pm1$ V, las salidas sin amplificar quedan nominalmente entre $-2$ y $+2$ V; debe limitarse la ganancia posterior para respetar el rango lineal objetivo de $\pm5$ V. Se medirán error absoluto, RMSE, error cuando $a=b$ y respuesta a variaciones resistivas. Los resultados reales se incorporarán en la fase 3, utilizando modelos SPICE del fabricante.
+
+
+
+
+
+
+\subsection{Opciones para el integrador}
+% TODO 2.5: Al menos dos opciones con diagrama.
+
+% Punto 2.5. Requiere circuitikz, float, amsmath, booktabs.
+\subsection{Opciones para el integrador}
+\label{sec:integrador25}
+Se comparan un integrador con reinicio y un integrador práctico con realimentación resistiva, según las topologías de \cite{franco,ti_integrador,ti_handbook_integrador}. Ambos emplean dos etapas TL084, una para integrar y otra para recuperar el signo. Se conservan $R=100\,\mathrm{k}\Omega$ y $C=1\,\mu\mathrm{F}$ de la sección de especificaciones, con alimentación nominal $\pm9$ V (o $\pm7.5$ V regulados para la arquitectura electrónica, previa validación). El capacitor es de poliéster no polarizado. Las respuestas calculadas son teóricas.
+
+\subsubsection{Alternativa A: integrador con reinicio}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.86,transform shape]
+\draw (4,1.9) node[op amp] (u) {} (10.6,1.9) node[op amp] (v) {};
+\draw (0,1.9 |- u.-) node[left]{$a(t)$} to[R,l=$100\,\mathrm{k}\Omega$,o-] (2.4,1.9 |- u.-) node[circ]{} -- (u.-);
+\draw (2.4,1.9 |- u.-) -- (2.4,3.8) node[circ]{} to[C,l=$1\,\mu\mathrm{F}$] (6,3.8) node[circ]{} -- (6,1.9) node[circ]{};
+\draw (2.4,3.8) -- (2.4,5.2) to[R,l=$1\,\mathrm{k}\Omega$] (4.2,5.2) to[spst,l=$S_{\mathrm{RESET}}$] (6,5.2) -- (6,3.8);
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1.0) node[ground]{};
+\draw (u.out) -- (6,1.9) to[R,l_=$10\,\mathrm{k}\Omega$] (8.5,1.9) |- (v.-);
+\draw (8.5,1.9 |- v.-) node[circ]{} -- (8.5,3.8) to[R,l=$10\,\mathrm{k}\Omega$] (12.5,3.8) -- (12.5,1.9) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1.0) node[ground]{};
+\draw (v.out) -- (12.5,1.9) -- (13.0,1.9) node[ocirc]{} node[right]{$V_{I,A}$};
+\node[above right,font=\scriptsize] at (5.3,1.9) {$V_x$};
+\node[font=\small] at (4,.05) {TL084 (1)}; \node[font=\small] at (10.6,.05) {TL084 (2)};
+\end{circuitikz}
+\caption{Integrador con reinicio y corrección de signo. Alimentación y desacoplamiento comunes al TL084 según el punto 2.4. Elaboración propia.}
+\label{fig:intA25}
+\end{figure}
+Con el interruptor abierto, el análisis nodal ideal da
+\begin{equation}
+ V_x(t)=V_x(t_0)-\frac{1}{RC}\int_{t_0}^t a(\tau)\,d\tau,\qquad V_{I,A}(t)=-V_x(t).
+\end{equation}
+Como $RC=0.1$ s, el factor de escala es $10\,\mathrm{s}^{-1}$. Al cerrar $S_{\mathrm{RESET}}$ con la entrada en cero, el capacitor se descarga con una constante nominal de $1\,\mathrm{ms}$, por lo que se propone mantener cerrado el contacto al menos 10 ms antes de iniciar la prueba. La resistencia serie de $1\,\mathrm{k}\Omega$ limita la corriente de descarga; se puede utilizar un contacto DIP disponible. El offset residual se deberá medir. Con una entrada DC de 1 V y condición inicial nula, la salida ideal aumenta a 10 V/s. Para una ventana de 80 ms, $V_{I,A}=0.8$ V y con ganancia posterior de 5 se esperan 4 V. No debe mantenerse una entrada DC indefinidamente, pues los errores y la integral se acumulan hasta saturar el circuito.
+
+\subsubsection{Alternativa B: integrador práctico}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.86,transform shape]
+\draw (4,1.9) node[op amp] (u) {} (10.6,1.9) node[op amp] (v) {};
+\draw (0,1.9 |- u.-) node[left]{$a(t)$} to[R,l=$100\,\mathrm{k}\Omega$,o-] (2.4,1.9 |- u.-) node[circ]{} -- (u.-);
+\draw (2.4,1.9 |- u.-) -- (2.4,3.8) node[circ]{} to[C,l=$1\,\mu\mathrm{F}$] (6,3.8) node[circ]{} -- (6,1.9) node[circ]{};
+\draw (2.4,3.8) -- (2.4,5.2) to[R,l=$1\,\mathrm{M}\Omega$] (6,5.2) -- (6,3.8);
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1.0) node[ground]{};
+\draw (u.out) -- (6,1.9) to[R,l_=$10\,\mathrm{k}\Omega$] (8.5,1.9) |- (v.-);
+\draw (8.5,1.9 |- v.-) node[circ]{} -- (8.5,3.8) to[R,l=$10\,\mathrm{k}\Omega$] (12.5,3.8) -- (12.5,1.9) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1.0) node[ground]{};
+\draw (v.out) -- (12.5,1.9) -- (13.0,1.9) node[ocirc]{} node[right]{$V_{I,B}$};
+\node[above right,font=\scriptsize] at (5.3,1.9) {$V_x$};
+\node[font=\small] at (4,.05) {TL084 (1)}; \node[font=\small] at (10.6,.05) {TL084 (2)};
+\end{circuitikz}
+\caption{Integrador práctico con resistencia de realimentación en paralelo al capacitor y corrección de signo. Elaboración propia.}
+\label{fig:intB25}
+\end{figure}
+La impedancia de realimentación es $Z_f=R_f/(1+sR_fC)$. Después de corregir el signo mediante la segunda etapa,
+\begin{equation}
+ H_B(s)=\frac{V_{I,B}(s)}{A(s)}=\frac{R_f/R}{1+sR_fC}=\frac{10}{1+s(1\,\mathrm{s})}.
+\end{equation}
+La frecuencia del polo es $f_L=1/(2\pi R_fC)=0.159$ Hz. Para $f\gg f_L$, se aproxima a $H_A(s)=1/(sRC)$. A 5 Hz, la relación de magnitud respecto al integrador ideal es $1/\sqrt{1+(f_L/f)^2}\approx0.99949$, con una diferencia de fase de aproximadamente $1.82^\circ$. La realimentación resistiva limita la ganancia DC a 10, pero no garantiza evitar saturación: una entrada constante de 1 V produciría idealmente 10 V en régimen permanente. Con condición inicial nula, la salida de escalón es $10(1-e^{-t/(1\,\mathrm{s})})$ V; a 80 ms es aproximadamente 0.769 V frente a 0.800 V del integrador ideal. Para ensayos DC breves se requiere establecer una condición inicial mediante reposo a entrada cero (aproximadamente cinco constantes de tiempo) o un reinicio adicional. Se conservará como referencia digital la integral matemática y se cuantificará la desviación de esta aproximación.
+
+\subsubsection{Resultados esperados y comparación}
+Para una señal cuadrada simétrica de amplitud pico $A=1$ V, con media cero y una salida triangular ideal centrada, se cumple
+\begin{equation}
+ V_{I,p}=\frac{A}{4fRC},\qquad V_{I,pp}=\frac{A}{2fRC}.
+\end{equation}
+El integrador práctico produce una aproximación de segmentos exponenciales. En régimen periódico simétrico su amplitud pico ideal es $(R_f/R)A\tanh[1/(4fR_fC)]$. La condición inicial de cero no garantiza una salida centrada en la alternativa A; se debe registrar o ajustar la constante de integración, o comparar la excursión pico a pico. 
+\begin{table}[H]
+\centering
+\caption{Amplitudes ideales de salida para una entrada cuadrada de 2 Vpp.}
+\begin{tabular}{rrrr}
+\toprule
+$f$ (Hz) & $V_{I,p}$ A (V) & $V_{I,p}$ B (V) & $V_{I,pp}$ A (V)\\
+\midrule
+5 & 0.500 & 0.49958 & 1.000\\
+10 & 0.250 & 0.24995 & 0.500\\
+25 & 0.100 & 0.10000 & 0.200\\
+50 & 0.050 & 0.05000 & 0.100\\
+100 & 0.025 & 0.02500 & 0.050\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Comparación preliminar de las alternativas de integración.}
+\begin{tabular}{@{}p{.32\linewidth}p{.29\linewidth}p{.29\linewidth}@{}}
+\toprule
+Criterio & A: reinicio & B: práctico\\
+\midrule
+Etapas TL084 & 2 & 2\\
+Resistencias & 4 & 4\\
+Capacitores & 1 & 1\\
+Interruptor & 1 & No requiere\\
+Integración DC & Ventana limitada & Aproximación transitoria\\
+Deriva por offset & Acumulativa & Ganancia DC finita\\
+Señales periódicas & Depende de condición inicial & Régimen periódico estable si no satura\\
+\bottomrule
+\end{tabular}
+\end{table}
+La alternativa B es candidata para señales periódicas sin componente DC; la A es favorable para integración DC durante intervalos breves y para controlar la condición inicial. La selección definitiva dependerá de la simulación, el error medido y las pruebas exigidas. Se propone reservar U2A y U2B del segundo TL084 para el integrador seleccionado; quedan diez amplificadores sin asignar, suponiendo la selección preliminar de los puntos anteriores. La conexión del U2A utiliza pines 1 (salida), 2 (inversora), 3 (no inversora); U2B utiliza pines 7 (salida), 6 (inversora), 5 (no inversora); pin 4 a $+9$ V y pin 11 a $-9$ V con desacoplamiento de 100 nF de cada riel a GND. Los canales no usados se configuran temporalmente como seguidores con entrada a GND.
+
+Para la fase 3 se propone aplicar señales cuadradas, sinusoidales y triangulares de 5, 10, 25, 50 y 100 Hz, además de DC en ventanas breves. Se registrarán amplitud, pendiente, offset, condición inicial y error con respecto a la integral digital escalada. Se debe esperar el régimen periódico de B o comparar transitorios con condiciones iniciales equivalentes; no eliminar arbitrariamente errores de offset mediante centrado de las gráficas. Se comprobarán tolerancias, saturación y deriva con el modelo real del TL084. El netlist de apoyo utiliza un modelo genérico y no constituye evidencia de una simulación ejecutada.
+
+
+
+
+
+\subsection{Opciones para el derivador}
+% TODO 2.6: Al menos dos opciones con diagrama.
+
+El objetivo del bloque es obtener una tensión proporcional a la derivada de la señal $a(t)$, con la constante de escala $T_D=1$ ms establecida en el punto 1.4. Se requiere comprobar la transformación de una señal triangular en cuadrada y otras formas de onda. El derivador ideal incrementa su ganancia con la frecuencia; por ello se evalúan dos configuraciones prácticas que limitan dicha ganancia \cite{franco,ti_derivador,ti_handbook_integrador}.
+
+\subsubsection{Alternativa A: derivador con resistencia serie}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.80,transform shape]
+\draw (5.4,1.9) node[op amp] (u) {} (11.6,1.9) node[op amp] (v) {};
+\draw (0,1.9 |- u.-) node[left]{$a(t)$} to[C,l=$100\,\mathrm{nF}$,o-] (1.9,1.9 |- u.-) to[R,l=$1\,\mathrm{k}\Omega$] (3.9,1.9 |- u.-) node[circ]{} -- (u.-);
+\draw (3.9,1.9 |- u.-) -- (3.9,3.8) node[circ]{} to[R,l=$10\,\mathrm{k}\Omega$] (7.2,3.8) node[circ]{} -- (7.2,1.9) node[circ]{};
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1) node[ground]{};
+\draw (u.out) -- (7.2,1.9) to[R,l_=$10\,\mathrm{k}\Omega$] (9.9,1.9) |- (v.-);
+\draw (9.9,1.9 |- v.-) node[circ]{} -- (9.9,3.8) to[R,l=$10\,\mathrm{k}\Omega$] (13.4,3.8) -- (13.4,1.9) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1) node[ground]{};
+\draw (v.out) -- (13.4,1.9) -- (13.9,1.9) node[ocirc]{} node[right]{$V_{D,A}$};
+\node[above,font=\scriptsize] at (7.2,1.9) {$V_x$};
+\node[font=\small] at (5.4,.05) {TL084 (U2C)}; \node[font=\small] at (11.6,.05) {TL084 (U2D)};
+\end{circuitikz}
+\caption{Derivador con resistencia serie y corrección de signo. Alimentación nominal $\pm9$ V y desacoplamiento según el punto 2.4. Elaboración propia.}
+\label{fig:derA26}
+\end{figure}
+
+La impedancia de entrada es $Z_i=R_s+1/(sC_i)$ y la de realimentación es $R_f$. La primera etapa es inversora; una segunda etapa de ganancia $-1$ corrige el signo. Por tanto,
+\begin{equation}
+ H_A(s)=\frac{sR_f C_i}{1+sR_s C_i}=\frac{0.001s}{1+0.0001s}.
+\end{equation}
+Se utilizan $C_i=100$ nF (película), $R_s=1$ k$\Omega$, $R_f=10$ k$\Omega$ y dos resistencias de 10 k$\Omega$ en el inversor. La constante de escala es $R_f C_i=1$ ms y el polo se ubica en $f_p=1/(2\pi R_s C_i)=1591.55$ Hz. Para frecuencias pequeñas respecto de $f_p$, $V_o\approx T_D\,da/dt$. La ganancia asintótica de alta frecuencia es $R_f/R_s=10$; esta limitación no elimina por sí sola el ruido ni garantiza la estabilidad real.
+
+\subsubsection{Alternativa B: derivador con doble compensación}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.80,transform shape]
+\draw (5.4,1.9) node[op amp] (u) {} (11.6,1.9) node[op amp] (v) {};
+\draw (0,1.9 |- u.-) node[left]{$a(t)$} to[C,l=$100\,\mathrm{nF}$,o-] (1.9,1.9 |- u.-) to[R,l=$1\,\mathrm{k}\Omega$] (3.9,1.9 |- u.-) node[circ]{} -- (u.-);
+\draw (3.9,1.9 |- u.-) -- (3.9,3.8) node[circ]{} to[R,l=$10\,\mathrm{k}\Omega$] (7.2,3.8) node[circ]{} -- (7.2,1.9) node[circ]{};
+\draw (3.9,3.8) -- (3.9,5.1) to[C,l=$10\,\mathrm{nF}$] (7.2,5.1) -- (7.2,3.8);
+\draw (u.+) -- ++(-.25,0) -- ++(0,-1) node[ground]{};
+\draw (u.out) -- (7.2,1.9) to[R,l_=$10\,\mathrm{k}\Omega$] (9.9,1.9) |- (v.-);
+\draw (9.9,1.9 |- v.-) node[circ]{} -- (9.9,3.8) to[R,l=$10\,\mathrm{k}\Omega$] (13.4,3.8) -- (13.4,1.9) node[circ]{};
+\draw (v.+) -- ++(-.25,0) -- ++(0,-1) node[ground]{};
+\draw (v.out) -- (13.4,1.9) -- (13.9,1.9) node[ocirc]{} node[right]{$V_{D,B}$};
+\node[above,font=\scriptsize] at (7.2,1.9) {$V_x$};
+\node[font=\small] at (5.4,.05) {TL084 (U2C)}; \node[font=\small] at (11.6,.05) {TL084 (U2D)};
+\end{circuitikz}
+\caption{Derivador con resistencia serie y capacitor de realimentación y corrección de signo. Alimentación nominal $\pm9$ V y desacoplamiento según el punto 2.4. Elaboración propia.}
+\label{fig:derB26}
+\end{figure}
+
+Se agrega un capacitor de película $C_f=10$ nF en paralelo con $R_f$. La función de transferencia, incluyendo la corrección de signo, queda dada por
+\begin{equation}
+ H_B(s)=\frac{sR_f C_i}{(1+sR_s C_i)(1+sR_f C_f)}
+ =\frac{0.001s}{(1+0.0001s)^2}.
+\end{equation}
+Los dos polos coinciden nominalmente en 1591.55 Hz. Se mantiene la constante de escala de 1 ms, pero la magnitud decrece a razón de 20 dB/década a frecuencias suficientemente superiores a los polos. El segundo polo introduce un desfase adicional y suaviza los flancos de la señal derivada. El valor de $C_f$ es candidato y puede reducirse, por ejemplo a 1 nF disponible, si la simulación demuestra que el error temporal es excesivo.
+
+\subsubsection{Comparación teórica y pruebas}
+Para una señal triangular simétrica de amplitud pico $A$ y frecuencia $f$, la pendiente ideal tiene magnitud $4Af$, por lo que la salida ideal tiene niveles $\pm 4AfT_D$. Para una sinusoidal de amplitud pico $A$, la amplitud ideal es $2\pi fAT_D$. La Tabla~\ref{tab:der26} presenta los resultados ideales de referencia para $A=1$ V.
+\begin{table}[H]
+\centering
+\caption{Amplitudes pico ideales del derivador, antes del selector y la ganancia variable.}
+\label{tab:der26}
+\begin{tabular}{rrr}
+\toprule
+$f$ (Hz) & Triangular (V) & Sinusoidal (V)\\
+\midrule
+5 & 0.020 & 0.0314\\
+10 & 0.040 & 0.0628\\
+25 & 0.100 & 0.1571\\
+50 & 0.200 & 0.3142\\
+100 & 0.400 & 0.6283\\
+\bottomrule
+\end{tabular}
+\end{table}
+A 100 Hz, las magnitudes calculadas de $H_A$ y $H_B$ son 0.62708 y 0.62585, con fases de $86.40^\circ$ y $82.81^\circ$, respectivamente, frente a $90^\circ$ de la derivada ideal. A 10 kHz las magnitudes son 9.876 y 1.552, respectivamente. B reduce la amplificación de altas frecuencias frente a A, a cambio de mayor retardo de fase.
+
+Se realizó adicionalmente una simulación numérica de las funciones de transferencia ideales mediante \texttt{scipy.signal.lsim}, con entrada triangular de 1 V pico, seis períodos, 10000 intervalos por período y evaluación en los últimos cuatro períodos (sin alinear ni centrar artificialmente las señales). Se comparó con la derivada ideal escalada. Los resultados aproximados son:
+\begin{table}[H]
+\centering
+\caption{RMSE teórico por filtrado, no por simulación del TL084.}
+\begin{tabular}{rrr}
+\toprule
+$f$ (Hz) & A (mV) & B (mV)\\
+\midrule
+5 & 0.88 & 1.40\\
+10 & 2.50 & 3.98\\
+25 & 10.15 & 15.91\\
+50 & 28.50 & 44.86\\
+100 & 80.30 & 126.68\\
+\bottomrule
+\end{tabular}
+\end{table}
+A 100 Hz, ambas alternativas exceden el objetivo preliminar de RMSE de 62.83 mV del punto 1.4 para esta entrada triangular ideal. Esto no constituye una medición del prototipo: muestra la necesidad de ajustar la compensación o definir una banda de trabajo válida por forma de onda. El error se concentra principalmente en las transiciones. Se recomienda ensayar inicialmente de 5 a 50 Hz con señales triangulares y caracterizar los 100 Hz como caso límite; cualquier cambio de especificación debe documentarse después de simular con el TL084 real. Para cuadradas y dientes de sierra se deben considerar los tiempos de transición finitos, la saturación y los límites de adquisición; no existe una salida impulsiva ideal realizable físicamente.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de alternativas del derivador.}
+\begin{tabular}{p{.35\textwidth}p{.27\textwidth}p{.27\textwidth}}
+\toprule
+Criterio & A & B\\
+\midrule
+Amplificadores & 2 & 2\\
+Resistencias & 4 & 4\\
+Capacitores & 1 & 2\\
+Ganancia a alta frecuencia & Tiende a 10 & Tiende a 0\\
+Fidelidad de los flancos & Mayor & Menor\\
+Rechazo de ruido de alta frecuencia & Menor & Mayor\\
+\bottomrule
+\end{tabular}
+\end{table}
+Se mantiene B como candidata por su limitación de alta frecuencia y A como referencia de fidelidad temporal. La decisión dependerá de la estabilidad, el error y la simulación con un modelo oficial del TL084. El archivo SPICE de apoyo incluye ambas alternativas y un modelo genérico lineal de un polo, sin saturación, sin ruido ni terminales de alimentación; no se ha ejecutado en LTspice.
+
+\subsubsection{Asignación preliminar del TL084 y validación}
+Se reservan U2C y U2D, completando ocho de los dieciséis amplificadores disponibles. U2C: pin 8 salida $V_x$, pin 9 entrada inversora (unión de $R_s$, $R_f$ y $C_f$ si corresponde), pin 10 a GND. U2D: pin 14 salida final, pin 13 unión de las resistencias del inversor y pin 12 a GND. El integrado U2 comparte los pines 4 y 11 de alimentación y los capacitores de desacoplamiento con el integrador. Para cada alternativa se verificará la respuesta transitoria con señales triangulares, sinusoidales y DC, el error respecto de la derivada digital, la respuesta AC, la saturación ante flancos y la estabilidad con las cargas reales. No se deben conectar directamente las salidas bipolares al ADC.
+\subsection{Opciones para la exponencial y el logaritmo}
+% TODO 2.7: Al menos dos opciones con diagrama.
+
+\subsection{Opciones para la exponencial y el logaritmo}
+Las funciones no lineales se implementan mediante una unión semiconductora y una referencia de corriente. El diseño se fundamenta en la ecuación de Shockley y en el principio de amplificadores logarítmicos ratiométricos \cite{razavi,franco,adi_log}. Las dos familias son A, diodos 1N4148 disponibles, y B, BJT NPN emparejados (adquisición por confirmar). Se define $V_0=1$ V, $x=a/V_0$, $V_E=V_0e^x$ para $a\in[-1,1]$ V y $V_L=V_0\ln x$ para $a\in[0.25,2]$ V. El logaritmo natural se mantiene como interpretación provisional del enunciado.
+
+\subsubsection{Referencia común y escalamiento}
+En directa, si $I\gg I_S$, $I\approx I_S e^{V_j/\eta}$, con $\eta=nV_T$ para el diodo y $\eta\approx V_T$ para el BJT, donde $V_T=k_BT/q=25.69$ mV a 25~$^\circ$C. Con un dispositivo de referencia de características semejantes, $I/I_r\approx e^{(V_j-V_{jr})/\eta}$. La referencia usa un operacional con entrada no inversora a tierra y una unión en realimentación; $V_r=-V_{jr}$. En B el colector se conecta al nodo inversor, la base a tierra y el emisor a la salida. Cada familia requiere una referencia independiente; dentro de la familia, se comparte entre exponencial y logaritmo. Con $R_{ref}=90$ k$\Omega$ y alimentación regulada de $+9$ V se obtiene $I_r=100\,\mu$A. Se puede construir $R_{ref}$ con $47+22+10$ k$\Omega$ y un trimmer de 20 k$\Omega$ ajustado a 11 k$\Omega$. Si se trabaja a $+7.5$ V, ajustar a 75 k$\Omega$ para conservar la corriente. El uso de la alimentación como referencia exige estabilidad o recalibración.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.89,transform shape]
+\draw (6,1.2) node[op amp] (u) {};
+\draw (0,1.2 |- u.-) node[left]{$+9\,\mathrm{V}$} to[R,l={$R_{ref}=90\,\mathrm{k}\Omega$},o-] (3.8,1.2 |- u.-) node[circ]{} -- (u.-);
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.2) node[circ]{} -- (9.4,1.2) node[ocirc]{} node[right]{$V_r$};
+\draw (3.8,1.2 |- u.-) -- (3.8,3.15) to[D,l=$D_r$] (8.5,3.15) -- (8.5,1.2);
+\node[font=\small] at (7.2,-.15) {TL084 --- referencia};
+\end{circuitikz}
+\caption{Referencia compartida de la familia A (1N4148). Ajustar $R_{ref}$ a $90\,\mathrm{k}\Omega$ con alimentación regulada de $+9$ V. Elaboración propia.}
+\label{fig:ref27A}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.89,transform shape]
+\draw (6,1.2) node[op amp] (u) {};
+\draw (0,1.2 |- u.-) node[left]{$+9\,\mathrm{V}$} to[R,l={$R_{ref}=90\,\mathrm{k}\Omega$},o-] (3.8,1.2 |- u.-) node[circ]{} -- (u.-);
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.2) node[circ]{} -- (9.4,1.2) node[ocirc]{} node[right]{$V_r$};
+\draw (6,3.35) node[npn] (q) {};
+\draw (3.8,1.2 |- u.-) -- (3.8,4.45) -| (q.C);
+\draw (q.E) -- ++(0,-.25) -| (8.5,1.2);
+\draw (q.B) -- ++(-.75,0) -- ++(0,-.35) node[ground]{};
+\node[right] at (6.8,3.35) {$Q_r$};
+\node[font=\small] at (7.2,-.15) {TL084 --- referencia};
+\end{circuitikz}
+\caption{Referencia compartida de la familia B (BJT NPN). Ajustar $R_{ref}$ a $90\,\mathrm{k}\Omega$ con alimentación regulada de $+9$ V. Elaboración propia.}
+\label{fig:ref27B}
+\end{figure}
+
+El coeficiente adimensional de escala es $k_e=\eta/V_0$. Se propone $R_k=4.70$ k$\Omega$ para A ($n\approx1.83$ como hipótesis inicial, no especificación del fabricante) y $R_k=2.57$ k$\Omega$ para B, con $R_b=100$ k$\Omega$, de modo que $k_e=R_k/R_b$. Los dos resistores $R_k$ de cada etapa deben mantener la misma razón con $R_b$; ajustar mediante trimmers y medir sus valores. Para B se puede implementar $R_k$ con 1 k$\Omega$ y un trimmer de 10 k$\Omega$ ajustado a 1.57 k$\Omega$. Para A, 4.7 k$\Omega$ es el valor inicial. Los dispositivos deben estar térmicamente próximos y se requiere calibración por dispersión de parámetros \cite{adi_log,diode4148}.
+
+\subsubsection{Exponencial A: diodos 1N4148}
+La etapa de escalamiento emplea un inversor con referencia en la entrada no inversora: $V_+=V_r/(1+k_e)$. Por tanto $V_d=(1+k_e)V_+-k_e a=V_r-k_e a$. En la segunda etapa el cátodo se conecta a $V_d$ y el ánodo al nodo de suma virtual. La corriente extraída de dicho nodo produce una salida positiva mediante $R_t=10$ k$\Omega$:
+\begin{equation} V_E=R_t I_e\approx R_t I_r e^{(V_r-V_d)/\eta}=V_0 e^{a/V_0}.\end{equation}
+Se desprecia el término $-1$ de Shockley bajo la condición indicada. La igualdad final supone dispositivos emparejados, temperatura común y ajuste de ganancia.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.86,transform shape]
+\draw (6,1.6) node[op amp] (u) {};
+\draw (0,1.6 |- u.-) node[left]{$a$} to[R,l=$100\,\mathrm{k}\Omega$,o-] (3.8,1.6 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.6 |- u.-) -- (3.8,3.45) to[R,l=$R_k$] (8.4,3.45) -- (8.4,1.6) node[circ]{};
+\draw (0,1.6 |- u.+) node[left]{$V_r$} to[R,l_=$R_k$,o-] (3.0,1.6 |- u.+) node[circ]{} -- (u.+);
+\draw (3.0,1.6 |- u.+) to[R,l_=$100\,\mathrm{k}\Omega$] (3.0,-.9) node[ground]{};
+\draw (u.out) -- (8.4,1.6) -- (9.4,1.6) node[ocirc]{} node[right]{$V_d$};
+\node[font=\small] at (7.2,-.1) {TL084 --- escalamiento};
+\end{circuitikz}
+\par\smallskip
+\begin{circuitikz}[american,thick,scale=.88,transform shape]
+\draw (6,1.35) node[op amp] (u) {};
+\draw (3.8,1.35 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.35 |- u.-) -- (3.8,3.25) to[R,l=$10\,\mathrm{k}\Omega$] (8.5,3.25) -- (8.5,1.35) node[circ]{};
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.35) -- (9.4,1.35) node[ocirc]{} node[right]{$V_E$};
+\draw (3.8,1.35 |- u.-) to[D,l_=$D_e$,-o] (0,1.35 |- u.-) node[left]{$V_d$};
+\node[font=\small] at (7.2,-.15) {TL084 --- transimpedancia};
+\end{circuitikz}
+\caption{Exponencial A: diodos 1N4148. $R_k=4.70\,\mathrm{k}\Omega$ nominal. Los nodos con el mismo nombre se conectan entre sí; $V_r$ proviene de la referencia de la Figura~\ref{fig:ref27A}. Alimentación de cada TL084: $\pm9$ V. Elaboración propia.}
+\label{fig:exp27A}
+\end{figure}
+
+\subsubsection{Exponencial B: BJT NPN}
+La etapa de escalamiento es la misma, con $R_k=2.57$ k$\Omega$. El transistor tiene base a GND, emisor conectado a $V_d$ y colector al nodo inversor de la etapa de transimpedancia. Con $V_{CB}\approx0$, $I_C\approx I_S e^{(0-V_d)/V_T}$. Se obtiene $V_E\approx V_0e^{a/V_0}$ con la referencia B. Se deberán verificar corriente de base, dispersión, estabilidad y región de operación; el modelo ideal omite efectos secundarios.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.86,transform shape]
+\draw (6,1.6) node[op amp] (u) {};
+\draw (0,1.6 |- u.-) node[left]{$a$} to[R,l=$100\,\mathrm{k}\Omega$,o-] (3.8,1.6 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.6 |- u.-) -- (3.8,3.45) to[R,l=$R_k$] (8.4,3.45) -- (8.4,1.6) node[circ]{};
+\draw (0,1.6 |- u.+) node[left]{$V_r$} to[R,l_=$R_k$,o-] (3.0,1.6 |- u.+) node[circ]{} -- (u.+);
+\draw (3.0,1.6 |- u.+) to[R,l_=$100\,\mathrm{k}\Omega$] (3.0,-.9) node[ground]{};
+\draw (u.out) -- (8.4,1.6) -- (9.4,1.6) node[ocirc]{} node[right]{$V_d$};
+\node[font=\small] at (7.2,-.1) {TL084 --- escalamiento};
+\end{circuitikz}
+\par\smallskip
+\begin{circuitikz}[american,thick,scale=.88,transform shape]
+\draw (6,1.35) node[op amp] (u) {};
+\draw (3.8,1.35 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.35 |- u.-) -- (3.8,3.25) to[R,l=$10\,\mathrm{k}\Omega$] (8.5,3.25) -- (8.5,1.35) node[circ]{};
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.35) -- (9.4,1.35) node[ocirc]{} node[right]{$V_E$};
+\draw (1.8,1.1) node[npn] (q) {};
+\draw (q.C) |- (3.8,1.35 |- u.-);
+\draw (q.E) -- ++(0,-.5) |- (0,-.55) node[ocirc]{} node[left]{$V_d$};
+\draw (q.B) -- ++(-.4,0) -- ++(0,-.6) node[ground]{};
+\node[above] at (1.8,2.3) {$Q_e$};
+\node[font=\small] at (7.2,-.15) {TL084 --- transimpedancia};
+\end{circuitikz}
+\caption{Exponencial B: BJT NPN. $R_k=2.57\,\mathrm{k}\Omega$ nominal. Los nodos con el mismo nombre se conectan entre sí; $V_r$ proviene de la referencia de la Figura~\ref{fig:ref27B}. Alimentación de cada TL084: $\pm9$ V. Elaboración propia.}
+\label{fig:exp27B}
+\end{figure}
+
+\subsubsection{Logaritmo A: diodos 1N4148}
+La corriente de entrada es $I_l=a/R_l$ con $R_l=10$ k$\Omega$ (25 a 200 $\mu$A). El diodo tiene ánodo en el nodo inversor y cátodo en la salida $V_x$. Así $V_x\approx-\eta\ln(I_l/I_S)$. El amplificador diferencial posterior emplea resistencias de entrada iguales $R_k$ y resistencias de realimentación y a tierra iguales $R_b$. Se obtiene:
+\begin{equation} V_L=\frac{R_b}{R_k}(V_r-V_x)\approx \frac{V_0}{\eta}\eta\ln\left(\frac{I_l}{I_r}\right)=V_0\ln(a/V_0).\end{equation}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.89,transform shape]
+\draw (6,1.2) node[op amp] (u) {};
+\draw (0,1.2 |- u.-) node[left]{$a$} to[R,l={$10\,\mathrm{k}\Omega$},o-] (3.8,1.2 |- u.-) node[circ]{} -- (u.-);
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.2) node[circ]{} -- (9.4,1.2) node[ocirc]{} node[right]{$V_x$};
+\draw (3.8,1.2 |- u.-) -- (3.8,3.15) to[D,l=$D_l$] (8.5,3.15) -- (8.5,1.2);
+\node[font=\small] at (7.2,-.15) {TL084 --- logarítmico};
+\end{circuitikz}
+\par\smallskip
+\begin{circuitikz}[american,thick,scale=.87,transform shape]
+\draw (6,1.6) node[op amp] (u) {};
+\draw (0,1.6 |- u.-) node[left]{$V_x$} to[R,l=$R_k$,o-] (3.8,1.6 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.6 |- u.-) -- (3.8,3.45) to[R,l=$100\,\mathrm{k}\Omega$] (8.4,3.45) -- (8.4,1.6) node[circ]{};
+\draw (0,1.6 |- u.+) node[left]{$V_r$} to[R,l_=$R_k$,o-] (3.0,1.6 |- u.+) node[circ]{} -- (u.+);
+\draw (3.0,1.6 |- u.+) to[R,l_=$100\,\mathrm{k}\Omega$] (3.0,-.9) node[ground]{};
+\draw (u.out) -- (8.4,1.6) -- (9.4,1.6) node[ocirc]{} node[right]{$V_L$};
+\node[font=\small] at (7.2,-.1) {TL084 --- diferencial};
+\end{circuitikz}
+\caption{Logaritmo A: diodos 1N4148. $R_k=4.70\,\mathrm{k}\Omega$ nominal. Los nodos con el mismo nombre se conectan entre sí; $V_r$ proviene de la referencia de la Figura~\ref{fig:ref27A}. Alimentación de cada TL084: $\pm9$ V. Elaboración propia.}
+\label{fig:log27A}
+\end{figure}
+
+\subsubsection{Logaritmo B: BJT NPN}
+Se reemplaza el diodo de realimentación por un transistor, base a tierra, colector en la entrada inversora y emisor a la salida. La ganancia diferencial es $100/2.57\approx38.91$. La salida mantiene el signo correcto: negativa para $0<a<1$ V, cero para $a=1$ V y positiva para $a>1$ V. Para $a\leq0$ el logaritmo real no está definido y la primera etapa puede saturarse; el verificador marcará el dominio inválido. Deben medirse el tiempo de recuperación y la tensión máxima de salida, y estudiar protección de la unión frente a polarización inversa antes de aplicar entradas negativas; no se interpreta la saturación como resultado. Se deberá acordar con el profesor el tratamiento de dichos casos.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.89,transform shape]
+\draw (6,1.2) node[op amp] (u) {};
+\draw (0,1.2 |- u.-) node[left]{$a$} to[R,l={$10\,\mathrm{k}\Omega$},o-] (3.8,1.2 |- u.-) node[circ]{} -- (u.-);
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.7) node[ground]{};
+\draw (u.out) -- (8.5,1.2) node[circ]{} -- (9.4,1.2) node[ocirc]{} node[right]{$V_x$};
+\draw (6,3.35) node[npn] (q) {};
+\draw (3.8,1.2 |- u.-) -- (3.8,4.45) -| (q.C);
+\draw (q.E) -- ++(0,-.25) -| (8.5,1.2);
+\draw (q.B) -- ++(-.75,0) -- ++(0,-.35) node[ground]{};
+\node[right] at (6.8,3.35) {$Q_l$};
+\node[font=\small] at (7.2,-.15) {TL084 --- logarítmico};
+\end{circuitikz}
+\par\smallskip
+\begin{circuitikz}[american,thick,scale=.87,transform shape]
+\draw (6,1.6) node[op amp] (u) {};
+\draw (0,1.6 |- u.-) node[left]{$V_x$} to[R,l=$R_k$,o-] (3.8,1.6 |- u.-) node[circ]{} -- (u.-);
+\draw (3.8,1.6 |- u.-) -- (3.8,3.45) to[R,l=$100\,\mathrm{k}\Omega$] (8.4,3.45) -- (8.4,1.6) node[circ]{};
+\draw (0,1.6 |- u.+) node[left]{$V_r$} to[R,l_=$R_k$,o-] (3.0,1.6 |- u.+) node[circ]{} -- (u.+);
+\draw (3.0,1.6 |- u.+) to[R,l_=$100\,\mathrm{k}\Omega$] (3.0,-.9) node[ground]{};
+\draw (u.out) -- (8.4,1.6) -- (9.4,1.6) node[ocirc]{} node[right]{$V_L$};
+\node[font=\small] at (7.2,-.1) {TL084 --- diferencial};
+\end{circuitikz}
+\caption{Logaritmo B: BJT NPN. $R_k=2.57\,\mathrm{k}\Omega$ nominal. Los nodos con el mismo nombre se conectan entre sí; $V_r$ proviene de la referencia de la Figura~\ref{fig:ref27B}. Alimentación de cada TL084: $\pm9$ V. Elaboración propia.}
+\label{fig:log27B}
+\end{figure}
+
+\subsubsection{Calibración, comparación y pruebas}
+Con la referencia compartida se requieren cinco operacionales para ambas operaciones (uno de referencia, dos para exponencial y dos para logaritmo). Por tanto se reservarían 13 de 16 contando los ocho ya asignados, y quedarían tres para amplificación y ADC; no se incluyen filtros, compensaciones adicionales ni referencias auxiliares. La disponibilidad de amplificadores deberá reevaluarse al integrar. El TL084 no es de precisión: un error de unión de 3 mV produciría un factor $e^{0.003/\eta}$ de aproximadamente 1.066 en A o 1.124 en B; se trata de un ejemplo de sensibilidad, no de una predicción del error total. También se amplifica el offset del diferencial. No se garantiza NRMSE menor o igual a 5\% sin calibración y mediciones. La referencia cancela parte de la dependencia de $I_S$ pero no elimina la variación de $V_T$ ni el desajuste de dispositivos. Evaluar compensación térmica, estabilidad del lazo (capacitor pequeño en paralelo a la realimentación si se justifica por simulación) y recuperación de saturación.
+
+\begin{table}[H]\centering
+\caption{Valores ideales para verificar ambas familias.}\begin{tabular}{rrrr}\toprule
+$a_E$ (V)&$V_E$ (V)&$a_L$ (V)&$V_L$ (V)\\\midrule
+-1&0.367879&0.25&-1.386294\\
+-0.5&0.606531&0.5&-0.693147\\
+0&1.000000&1&0.000000\\
+0.5&1.648721&1.5&0.405465\\
+1&2.718282&2&0.693147\\\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\caption{Comparación preliminar de familias no lineales.}\begin{tabular}{p{.32\linewidth}p{.28\linewidth}p{.28\linewidth}}\toprule
+Criterio&A: 1N4148&B: BJT NPN\\\midrule
+Disponibilidad&Confirmada&Por confirmar\\
+Uniones por familia&3 diodos&3 transistores\\
+Op-amps compartiendo referencia&5&5\\
+Ganancia diferencial nominal&21.28&38.91\\
+Ajuste de escala&Depende de $n$ y $T$&Depende de $T$\\
+Precisión&Por medir&Por medir\\\bottomrule\end{tabular}\end{table}
+Se propone iniciar por A por disponibilidad, no por superioridad demostrada. Calibrar la exponencial en $a=0$ V para obtener 1 V y en $a=1$ V para obtener 2.718 V, repetir en $a=-1$ V. Calibrar el logaritmo en $a=1$ V para obtener 0 V y ajustar la pendiente en $a=2$ V para obtener 0.693 V; comprobar $a=0.25$ V. Los ajustes de referencia y escala pueden interactuar; si la dispersión impide calibrar ambas operaciones con referencia común, considerar ajustes independientes o un operacional de precisión. Realizar barrido DC y señales sinusoidales dentro de dominio (por ejemplo $a_E=\sin(2\pi ft)$ y $a_L=1+0.75\sin(2\pi ft)$ V), con $f=5,10,50,100$ Hz. En la fase 3 evaluar modelos de fabricante y temperatura, ganancia, offsets y error en al menos diez casos aplicables. El archivo SPICE de apoyo utiliza modelos ilustrativos, sin saturación ni ancho de banda del TL084; no se ha ejecutado en LTspice.
+
+
+
+
+
+
+\subsection{Opciones para el control de amplitud}
+% TODO 2.8: Al menos dos opciones con diagrama; ganancia de 1/5 a 5.
+
+\subsection{Opciones para el control de amplitud}
+\label{sec:amplitud28}
+El control resistivo variable se sitúa después del selector y debe mantener la polaridad del resultado matemático, permitiendo una ganancia positiva $0.2\leq G\leq5$ \cite{enunciado_proyecto}. Se plantean dos topologías de dos amplificadores operacionales, basadas en las configuraciones inversora y no inversora \cite{razavi,franco,tl084}. En ambos casos se emplea un potenciómetro lineal de resistencia total medida $P$ (nominalmente $100\,\mathrm{k}\Omega$) y se define $p\in[0,1]$ como la fracción de recorrido desde la ganancia mínima. La tensión de entrada de esta etapa es $V_{sel}$, después de las pérdidas del selector.
+
+\subsubsection{Alternativa A: buffer, divisor ajustable y amplificador no inversor}
+Un seguidor de tensión aísla el selector del divisor resistivo. El potenciómetro se conecta entre la salida del seguidor y una resistencia inferior $R_b$ conectada a tierra. Su cursor alimenta la entrada no inversora de una etapa de ganancia fija cinco. En la Figura~\ref{fig:amp28A} las resistencias $P(1-p)$ y $Pp$ representan las dos secciones de un mismo potenciómetro de tres terminales.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.83,transform shape]
+\draw (2,2.2) node[op amp] (u) {};
+\draw (-.2,0 |- u.+) node[left]{$V_{sel}$} to[short,o-] (u.+);
+\draw (u.-) -- ++(-.35,0) |- (1,4.0) -- (3.6,4.0) -- (3.6,2.2) node[circ]{};
+\draw (u.out) -- (4.6,2.2) node[circ]{};
+\draw (4.6,2.2) to[R,l_=$P(1-p)$] (4.6,.35) node[circ]{} to[R,l_=$Pp$] (4.6,-1.5) to[R,l_=$R_b$] (4.6,-3.1) node[ground]{};
+\draw (8.3,.35) node[op amp,anchor=+] (v) {};
+\draw (4.6,.35) -- (v.+);
+\draw (v.-) -- ++(-.55,0) coordinate (n) node[circ]{} -- (n |- 0,3.35) to[R,l={$R_f=40\,\mathrm{k}\Omega$}] (11.4,3.35) -- (11.4,0 |- v.out) node[circ]{};
+\draw (n) -- ++(-.45,0) to[R,l_={$R_g=10\,\mathrm{k}\Omega$}] ++(0,1.65) node[ground,rotate=180]{};
+\draw (v.out) -- (12.0,0 |- v.out) node[ocirc]{} node[right]{$V_o$};
+\node[font=\small] at (1.8,.65) {TL084: seguidor};
+\node[font=\small] at (9.4,-.65) {TL084: ganancia 5};
+\node[font=\scriptsize,align=left] at (2.1,-1.0) {Un potenciómetro\\$P=100\,\mathrm{k}\Omega$};
+\end{circuitikz}
+\caption{Alternativa A. El cursor del potenciómetro alimenta la entrada no inversora. Alimentación de ambas etapas: $\pm9$ V. Elaboración propia.}
+\label{fig:amp28A}
+\end{figure}
+
+Despreciando la corriente de entrada del segundo amplificador, el divisor produce
+\begin{equation}
+V_w=V_{sel}\frac{R_b+pP}{R_b+P},\qquad V_o=\left(1+\frac{R_f}{R_g}\right)V_w.
+\end{equation}
+Para obtener $G_{\max}=5$ se escoge $R_g=10$ k$\Omega$ y $R_f=40$ k$\Omega$. Para obtener $G_{\min}=0.2$ se exige $5R_b/(R_b+P)=0.2$, de donde
+\begin{equation}
+R_b=\frac{P}{24}=4.1667\,\mathrm{k}\Omega\quad(P=100\,\mathrm{k}\Omega),\qquad \boxed{G_A(p)=0.2+4.8p}.
+\end{equation}
+Se propone realizar $R_b$ con 1 k$\Omega$ y un trimpot de 20 k$\Omega$ ajustado a 3.167 k$\Omega$; $R_f$ con 22 k$\Omega$ y un trimpot de 20 k$\Omega$ ajustado a 18 k$\Omega$. Los ajustes se recalculan usando las resistencias medidas. El seguidor y el potenciómetro no amplifican la entrada antes de aplicar la atenuación, evitando saturación intermedia para entradas dentro del intervalo lineal. Una desventaja es el ruido de una red resistiva de impedancia relativamente alta; se debe verificar la estabilidad con la capacitancia del montaje.
+
+\subsubsection{Alternativa B: inversor unitario e inversor de ganancia ajustable}
+La primera etapa invierte la señal con ganancia $-1$ y una impedancia de entrada nominal de 100 k$\Omega$. La segunda invierte nuevamente la señal y ajusta su magnitud con un potenciómetro conectado como reóstato, con el cursor unido al terminal extremo que queda sin usar para evitar una realimentación abierta si falla el contacto del cursor.
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,thick,scale=.81,transform shape]
+\draw (3,1.3) node[op amp] (u) {};
+\draw (0,0 |- u.-) node[left]{$V_{sel}$} to[R,l=$100\,\mathrm{k}\Omega$,o-] (1.5,0 |- u.-) node[circ]{} -- (u.-);
+\draw (1.5,0 |- u.-) -- (1.5,3.5) to[R,l=$100\,\mathrm{k}\Omega$] (4.8,3.5) -- (4.8,1.3) node[circ]{};
+\draw (u.+) -- ++(-.3,0) -- ++(0,-.9) node[ground]{};
+\draw (u.out) -- (5.1,1.3) node[below]{$V_x$};
+\draw (9.0,1.3) node[op amp] (v) {};
+\draw (5.1,1.3) -- (5.1,0 |- v.-) to[R,l=$R_i$] (7.5,0 |- v.-) node[circ]{} -- (v.-);
+\draw (7.5,0 |- v.-) -- (7.5,3.5) to[R,l=$R_0$] (9.4,3.5) to[vR,l=$pP$] (11.4,3.5) -- (11.4,1.3) node[circ]{};
+\draw (v.+) -- ++(-.3,0) -- ++(0,-.9) node[ground]{};
+\draw (v.out) -- (12.1,1.3) node[ocirc]{} node[right]{$V_o$};
+\node[font=\small] at (3.5,-.82) {TL084: $-1$};
+\node[font=\small] at (9.65,-.82) {TL084: $-(R_0+pP)/R_i$};
+\end{circuitikz}
+\caption{Alternativa B. $R_i=20.833$ k$\Omega$, $R_0=4.167$ k$\Omega$, $P=100$ k$\Omega$ nominal. Alimentación $\pm9$ V. Elaboración propia.}
+\label{fig:amp28B}
+\end{figure}
+
+Las dos inversiones se cancelan:
+\begin{equation}
+V_x=-V_{sel},\qquad V_o=-\frac{R_0+pP}{R_i}V_x,\qquad G_B(p)=\frac{R_0+pP}{R_i}.
+\end{equation}
+Para utilizar todo el recorrido del potenciómetro se resuelve $R_0/R_i=0.2$ y $(R_0+P)/R_i=5$:
+\begin{equation}
+\boxed{R_i=\frac{P}{4.8},\quad R_0=\frac{P}{24}},\qquad \boxed{G_B(p)=0.2+4.8p}.
+\end{equation}
+Para $P=100$ k$\Omega$, $R_i=20.833$ k$\Omega$ (10 k$\Omega$ más un trimpot de 20 k$\Omega$ ajustado a 10.833 k$\Omega$) y $R_0=4.167$ k$\Omega$ (1 k$\Omega$ más un trimpot ajustado a 3.167 k$\Omega$). La resistencia fija evita que la realimentación sea nula en el extremo mínimo. La primera etapa carga el selector: con la resistencia de referencia de 100 k$\Omega$ ya prevista, la carga efectiva es 50 k$\Omega$. Con resistencia serie de 1 k$\Omega$ la relación $V_{sel}/V_m$ es $50/51\approx0.9804$, en vez de 0.9901 con entrada de alta impedancia. Esta pérdida adicional se debe considerar en el presupuesto de error.
+
+\subsubsection{Calibración, límites de operación y verificación}
+\begin{table}[H]
+\centering
+\caption{Ganancias nominales y posición del cursor de ambos diseños.}
+\label{tab:amp28gain}
+\begin{tabular}{rrrr}
+\toprule
+$G$ & $p$ (\%) & $V_o$ para $V_{sel}=0.5$ V & $|V_{sel}|_{\max}$ (V)\\
+\midrule
+0.2 & 0 & 0.10 & 5.00\\
+0.5 & 6.25 & 0.25 & 5.00\\
+1 & 16.67 & 0.50 & 5.00\\
+2 & 37.50 & 1.00 & 2.50\\
+5 & 100 & 2.50 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+La última columna combina el límite de diseño de $\pm5$ V en la entrada de la etapa y en su salida: $|V_{sel}|\leq\min(5\,\mathrm{V},5\,\mathrm{V}/G)$. El límite no constituye una garantía de excursión del TL084; se debe comprobar con la carga real y con los rieles de $\pm7.5$ V si se usa la variante electrónica del selector. En la exponencial, por ejemplo, $a=1$ V produce idealmente 2.718 V antes del selector, de modo que una ganancia de cinco excedería el rango de salida.
+
+Con la alimentación desconectada se mide la resistencia total del potenciómetro y se ajustan las resistencias según las ecuaciones anteriores. Después se aplica una entrada DC de 0.5 V, se mide $V_{sel}$ y $V_o$ y se calibran los extremos a 0.1 V y 2.5 V, respectivamente (iterar si es necesario). Se marcan las posiciones intermedias usando $G=V_o/V_{sel}$; para AC se puede usar la razón de amplitudes pico a pico. Se repetirá con polaridad negativa, señales sinusoidales de 5, 10, 50 y 100 Hz, y casos de saturación, registrando la ganancia, offset y error de amplitud. Las simulaciones reales corresponden a la fase 3; los resultados de la Tabla~\ref{tab:amp28gain} son ideales.
+
+\subsubsection{Comparación preliminar y asignación de recursos}
+\begin{table}[H]
+\centering
+\caption{Comparación de las topologías de ganancia ajustable.}
+\begin{tabular}{p{.30\textwidth}p{.27\textwidth}p{.29\textwidth}}
+\toprule
+Criterio & Alternativa A & Alternativa B\\\midrule
+Operacionales & 2 & 2\\
+Potenciómetro & 3 terminales & Reóstato\\
+Impedancia vista por selector & Alta (seguidor) & 100 k$\Omega$ nominal\\
+Ganancia ideal & $0.2+4.8p$ & $0.2+4.8p$\\
+Ajustes resistivos & $R_b$, $R_f$ & $R_i$, $R_0$\\
+Limitaciones & Impedancia del cursor, offset & Carga del selector, offset\\
+\bottomrule
+\end{tabular}
+\end{table}
+Se propone inicialmente la alternativa A, porque mantiene una carga elevada para el selector y utiliza el mismo número de operacionales. Se reservarían U4B (seguidor: pines 5, 6, 7) y U4C (ganancia fija: pines 8, 9, 10), conservando U4A para el logaritmo y U4D libre. En la alternativa B esos mismos dos operacionales implementan los inversores. Se emplean los pines 4 y 11 para los rieles positivo y negativo del TL084, con desacoplamiento de 100 nF por riel. Esta asignación deja 15 de 16 operacionales comprometidos; el acondicionamiento de tres canales del ADC puede requerir circuitos pasivos o amplificadores adicionales, pendiente del punto 2.9. No se garantiza aún la suficiencia del inventario.
+
+
+
+
+
+\subsection{Opciones de acondicionamiento hacia el ADC}
+% TODO 2.9: Al menos dos opciones con diagrama.
+
+\subsection{Opciones de acondicionamiento hacia el ADC}
+\label{sec:adc29}
+
+El ADC debe adquirir las entradas $a(t)$ y $b(t)$, así como la salida amplificada $V_o$. Se conserva el intervalo de medición de 0.2 a 2.4 V definido en la fase 1. Para la ESP32 clásica, Espressif reporta un intervalo efectivo de 0.15 a 2.45 V con la atenuación máxima y recomienda un capacitor de 100 nF en la entrada del ADC \cite{esp32_hw_adc}. El intervalo efectivo no equivale a los límites eléctricos absolutos del dispositivo.
+
+\begin{equation}
+ V_{ADC,A/B}=0.5 V_i+1.3\,\mathrm{V},\qquad
+ V_{ADC,o}=0.2 V_o+1.3\,\mathrm{V}.
+\end{equation}
+Los intervalos de diseño $V_i\in[-2,2]$ V y $V_o\in[-5,5]$ V se transforman nominalmente en 0.3 a 2.3 V. Las entradas A y B provienen de sus respectivos buffers y la salida se toma después de la ganancia variable.
+
+\subsubsection{Alternativa A: acondicionamiento resistivo pasivo}
+Una red de tres resistencias conectadas a una señal $V_i$, una referencia regulada de 3.3 V y tierra produce una combinación ponderada. Se incluye una resistencia limitadora $R_p$ y un capacitor $C$ en el nodo de adquisición. Los diodos Schottky externos son candidatos para limitar sobretensiones, siguiendo el principio descrito en \cite{ti_adc_prot,adi_adc_prot}. La conexión física al ADC queda condicionada a verificar la protección.
+
+% FIGURA A
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,scale=.92,transform shape]
+\draw (0,2.5) node[left]{$V_i$} to[R,l=$R_i$,o-] (3,2.5) node[circ]{} to[R,l={$R_p=1\,\mathrm{k}\Omega$}] (6.1,2.5) node[circ]{} -- (9,2.5) node[ocirc]{} node[right]{$V_{ADC}$};
+\draw (3,2.5) to[R,l=$R_b$] (3,5) node[ocirc]{} node[above]{$3.3\,\mathrm{V}$};
+\draw (3,2.5) to[R,l_=$R_g$] (3,0) node[ground]{};
+\draw (6.1,2.5) to[C,l_={$100\,\mathrm{nF}$}] (6.1,0) node[ground]{};
+\draw (7.6,0) node[ground]{} to[Schottky diode,l_=$D_L$] (7.6,2.5) node[circ]{} to[Schottky diode,l_=$D_H$] (7.6,5) node[ocirc]{} node[above]{$3.3\,\mathrm{V}$};
+\node[font=\scriptsize,align=center] at (7.8,-1.25) {Límites candidatos; verificar $V_F$,\\ corriente y riel de protección.};
+\end{circuitikz}
+\caption{Alternativa A: red pasiva, filtro RC y diodos limitadores externos. Repetir por canal. Elaboración propia.}
+\label{fig:adc29a}
+\end{figure}
+
+Aplicando la ley de corrientes de Kirchhoff, con los diodos en corte y despreciando la corriente DC del ADC:
+\begin{equation}
+ V_n=\frac{V_i/R_i+3.3\,\mathrm{V}/R_b}{1/R_i+1/R_b+1/R_g}=\alpha V_i+1.3\,\mathrm{V}.
+\end{equation}
+Sea $\beta=1.3/3.3=13/33$. Se requiere que las conductancias normalizadas sean $\alpha$, $\beta$ y $1-\alpha-\beta$. Por ello,
+\begin{equation}
+ R_b=R_i\frac{\alpha}{\beta},\qquad R_g=R_i\frac{\alpha}{1-\alpha-\beta},\qquad R_{th}=\alpha R_i.
+\end{equation}
+\begin{table}[H]
+\centering\small
+\caption{Valores nominales de la red de acondicionamiento (por canal).}
+\begin{tabular}{lrrr}\toprule
+Parámetro & A & B & Salida \\\midrule
+$\alpha$ & 0.5 & 0.5 & 0.2 \\
+$R_i$ (k$\Omega$) & 2 & 2 & 4.7 \\
+$R_b$ (k$\Omega$) & 2.53846 & 2.53846 & 2.38615 \\
+$R_g$ (k$\Omega$) & 9.42857 & 9.42857 & 2.31493 \\
+$R_{th}$ (k$\Omega$) & 1 & 1 & 0.94 \\
+\bottomrule\end{tabular}
+\end{table}
+Para A y B se implementa $R_i$ con dos resistencias de 1 k$\Omega$ en serie. Para la salida se emplea 4.7 k$\Omega$. Los valores de $R_b$ y $R_g$ pueden obtenerse con una resistencia de 1 k$\Omega$ y un trimpot de 10 o 20 k$\Omega$ ajustado a la diferencia. Se recomienda medir cada resistencia y calibrar la relación real. La red carga los buffers; por ejemplo, a $V_i=-2$ V la corriente de entrada es aproximadamente $(-2-0.3)/2000=-1.15$ mA.
+
+En el modelo lineal, $f_c=1/[2\pi(R_{th}+R_p)C]$. Con $C=100$ nF se obtiene 795.8 Hz para A/B y 820.4 Hz para la salida. A 100 Hz, las magnitudes relativas son aproximadamente 0.992 y 0.993, respectivamente. No obstante, hay desfase y el ADC presenta una carga dinámica durante el muestreo; debe verificarse el asentamiento y la interacción con los otros bloques.
+
+\subsubsection{Alternativa B: acondicionamiento con buffer unipolar}
+Se conserva la red de resistencias de la alternativa A y se incorpora un seguidor de tensión por canal, alimentado con 0 y 3.3 V. Se propone un MCP6004, que integra cuatro operacionales con entrada y salida rail-to-rail y permite operar a 3.3 V \cite{mcp6004}. No se encuentra en el inventario actual. El TL084 restante no puede sustituirlo directamente con esa alimentación. La protección de entrada del buffer y la secuencia de alimentación también deben verificarse.
+
+% FIGURA B
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american,scale=.75,transform shape]
+\draw (7,2.5) node[op amp,anchor=+] (u) {};
+\draw (0,2.5) node[left]{$V_i$} to[R,l=$R_i$,o-] (2.4,2.5) node[circ]{} to[R,l={$10\,\mathrm{k}\Omega$}] (5,2.5) node[circ]{} -- (u.+);
+\draw (2.4,2.5) to[R,l=$R_b$] (2.4,5.3) node[ocirc]{} node[above]{$3.3\,\mathrm{V}$};
+\draw (2.4,2.5) to[R,l_=$R_g$] (2.4,-.2) node[ground]{};
+\draw (5,-.2) node[ground]{} to[Schottky diode,l_=$D_L$] (5,2.5) to[Schottky diode,l_=$D_H$] (5,5.3) node[ocirc]{} node[above]{$3.3\,\mathrm{V}$};
+\draw (u.-) -- ++(-.35,0) |- (6.6,6.2) -- (9.8,6.2) -- (9.8,0 |- u.out) node[circ]{};
+\draw (u.out) -- (9.8,0 |- u.out) to[R,l={$1\,\mathrm{k}\Omega$}] (12.5,0 |- u.out) node[circ]{} -- (14,0 |- u.out) node[ocirc]{} node[right]{$V_{ADC}$};
+\draw (12.5,0 |- u.out) to[C,l_={$100\,\mathrm{nF}$}] (12.5,-.2) node[ground]{};
+\node[font=\small,align=center] at (8.3,0) {MCP6004\\$V_{DD}=3.3$ V, $V_{SS}=0$ V};
+\end{circuitikz}
+\caption{Alternativa B: red pasiva, limitación de entrada, seguidor unipolar y filtro de salida. Repetir por canal. Elaboración propia.}
+\label{fig:adc29b}
+\end{figure}
+
+La resistencia de 10 k$\Omega$ limita la corriente hacia las protecciones de entrada y no modifica idealmente el nivel DC, debido a la alta impedancia del operacional. La salida del seguidor alimenta el filtro RC de 1 k$\Omega$ y 100 nF, con frecuencia de corte nominal de 1591.5 Hz. Esta etapa reduce la impedancia de la fuente que alimenta el ADC respecto a la alternativa A. El desacoplamiento del MCP6004 incluye 100 nF entre sus rieles y 10 $\mu$F próximos al integrado. Se debe comprobar la estabilidad con la carga capacitiva y la resistencia serie.
+
+\subsubsection{Protección y límites de las alternativas}
+Si una entrada A/B alcanza $\pm9$ V, la red sin limitación produciría $-3.2$ V o $5.8$ V. La red de salida produciría $-0.5$ V o $3.1$ V. Por ello no basta con diseñar el intervalo nominal. Los diodos $D_L$ y $D_H$ se orientan con ánodo a GND y cátodo al nodo, y ánodo al nodo y cátodo a 3.3 V, respectivamente. Se propone evaluar diodos Schottky de baja caída; el 1N4148 y el Zener de 5.1 V no constituyen una protección suficiente por sí solos. En la alternativa A, si se supone un nivel de limitación de $-0.3$ V o $3.6$ V únicamente para estimar corrientes, se obtienen aproximadamente 1.45 mA y 1.10 mA para la entrada A/B bajo una falla de $\pm9$ V. Estos niveles no son una garantía de seguridad ni valores de funcionamiento admisibles. Debe seleccionarse un dispositivo que cumpla los límites reales de los pines y verificar su caída directa, fugas, tolerancias y comportamiento térmico. La referencia superior necesita capacidad de absorber la corriente de falla sin elevar el riel; no se presupone que el regulador de la placa pueda hacerlo. El prototipo debe permanecer desconectado del ADC hasta validar la protección con una carga de prueba y osciloscopio. No energizar el circuito bipolar si la etapa de 3.3 V está apagada; para un diseño definitivo considerar aislamiento o desconexión ante pérdida de alimentación \cite{ti_adc_prot,adi_adc_prot}.
+
+El filtro RC es solamente un primer polo: a 2.5 kHz atenúa aproximadamente 10.4 dB (A/B pasivo), 10.1 dB (salida pasiva) y 5.4 dB (buffer unipolar). Ninguna opción cumple por sí sola los 30 dB a Nyquist propuestos en 1.4. Se mantiene pendiente estudiar un filtro de orden superior o adquisición a una frecuencia mayor, filtrado digital y decimación, sin omitir la protección antialias analógica antes del muestreo real.
+
+\subsubsection{Calibración y comparación de alternativas}
+\begin{equation}
+ \widehat V_i=2(V_{ADC,A/B}-1.3\,\mathrm{V}),\qquad
+ \widehat V_o=5(V_{ADC,o}-1.3\,\mathrm{V}).
+\end{equation}
+Estas ecuaciones son nominales. Con dos niveles DC conocidos se estiman $\alpha$ y $b$ reales de cada canal mediante $\alpha=(y_2-y_1)/(x_2-x_1)$ y $b=y_1-\alpha x_1$. Se comprueba con un tercer nivel y posteriormente con señales AC. La calibración del ADC se realiza además de la calibración de la red. El error residual reportado por Espressif para la atenuación máxima puede llegar a $\pm60$ mV bajo sus condiciones de caracterización, lo cual equivaldría a $\pm120$ mV y $\pm300$ mV en las señales reconstruidas. Por tanto, no se garantiza el NRMSE objetivo de 5\% \cite{esp32_hw_adc}.
+
+\begin{table}[H]
+\centering\small
+\caption{Comparación preliminar de las opciones de acondicionamiento.}
+\begin{tabular}{p{.31\linewidth}p{.29\linewidth}p{.29\linewidth}}\toprule
+Criterio & A: pasiva & B: buffer unipolar \\\midrule
+Operacionales adicionales & 0 & 3 (un MCP6004) \\
+Impedancia de fuente al ADC & 1.94--2 k$\Omega$ & Aprox. 1 k$\Omega$ \\
+Protección & Limitadores externos; por validar & Rieles del buffer y limitadores de entrada; por validar \\
+Filtro & Un polo & Un polo \\
+Componentes disponibles & Resistencias y capacitores; faltan limitadores & Requiere además MCP6004 \\
+\bottomrule\end{tabular}
+\end{table}
+Se plantea la alternativa B como candidata preferente por su capacidad de aislar el ADC y compartir la alimentación unipolar, y A como alternativa de menor costo. La selección es provisional. Se conservan los 15 TL084 asignados y uno libre. El MCP6004 se añade únicamente si se selecciona B. Se propone GPIO34 (ADC1 CH6), GPIO35 (ADC1 CH7) y GPIO32 (ADC1 CH4) para una ESP32 clásica. La frecuencia real de adquisición y el filtro definitivo se evaluarán en 2.10 y fase 3.
+
+\paragraph{Plan de simulación.} Comparar las dos redes con entradas DC y AC (5, 10, 50 y 100 Hz), barridos de amplitud, tolerancias, carga equivalente del ADC y condiciones de falla. El archivo SPICE preliminar emplea un buffer comportamental limitado a 0--3.3 V y diodos genéricos; no representa la protección real ni el muestreo SAR. Registrar las ganancias, offset, fase y respuesta transitoria. Validar la etapa sin conectar la ESP32 y después calibrar los tres canales.
+
+
+
+
+
+
+
+
+
+
+\subsection{Selección del microcontrolador y estrategia de muestreo}
+% TODO 2.10: Microcontrolador, frecuencia de muestreo y resolución justificados.
+
+\section{Fase 3: Simulación}
+\subsection{Preparación del entorno y modelos SPICE}
+% TODO 3.1: Modelos reales de op-amps y fuentes configurados.
+
+\subsection{Simulación de opciones por bloque}
+% TODO 3.2: Análisis transitorio/AC de cada opción, según corresponda.
+
+\subsection{Simulación de casos límite}
+% TODO 3.3: Saturación, extremos de frecuencia, offset y tolerancias.
+
+\subsection{Simulación del sistema integrado}
+% TODO 3.4: Respuesta extremo a extremo por operación.
+
+\subsection{Modelo de referencia del procesamiento digital}
+% TODO 3.5: Script de referencia con error esperado por cuantización y muestreo.
+
+% Apartados adicionales exigidos por el enunciado.
+\section{Comparación de opciones de solución}
+% TODO: Comparación explícita según requerimientos y resultados de simulación.
+
+\section{Selección de la propuesta final}
+% TODO: Justificación objetiva de la solución seleccionada.
+
+% ==================== BIBLIOGRAFÍA INTEGRADA ====================
+% Agregar nuevos \bibitem aquí; citar con \cite{clave} en el texto.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Referencias}
+\begin{thebibliography}{99}
+
+\bibitem{enunciado_proyecto}
+L. Chavarría Zamora, ``Proyecto 1: Calculadora Analógica y Verificador'', Instituto Tecnológico de Costa Rica, Escuela de Ingeniería en Computadores, CE-1112 Taller de Señales Mixtas, 2026.
+
+\bibitem{razavi}
+B. Razavi, \textit{Fundamentals of Microelectronics}, 3.ª ed. Wiley, 2021.
+
+\bibitem{franco}
+S. Franco, \textit{Design with Operational Amplifiers and Analog Integrated Circuits}, 4.ª ed. McGraw-Hill Education, 2015.
+
+\bibitem{tl084}
+Texas Instruments, ``TL08xx FET-Input Operational Amplifiers'', hoja de datos. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/tl084.pdf}
+
+\bibitem{cd4066}
+Texas Instruments, ``CD4066B CMOS Quad Bilateral Switch'', hoja de datos. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/cd4066b.pdf}
+
+\bibitem{mcp4725}
+Microchip Technology, ``MCP4725: 12-Bit Digital-to-Analog Converter with EEPROM Memory''. [En línea]. Disponible en: \url{https://www.microchip.com/en-us/product/MCP4725}
+
+\bibitem{esp32_adc}
+Espressif Systems, ``Arduino ESP32: Analog to Digital Converter''. [En línea]. Disponible en: \url{https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html}
+
+\bibitem{esp32_calibration}
+Espressif Systems, ``ESP-IDF Programming Guide: ADC Calibration Driver''. [En línea]. Disponible en: \url{https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_calibration.html}
+
+\bibitem{ti_circuitos}
+Texas Instruments, ``Op Amp Applications and Circuit Design'', documentación técnica. [En línea].
+
+\bibitem{adi_log}
+Analog Devices, ``Log and Antilog Amplifiers'', nota de aplicación. [En línea].
+
+\bibitem{iec61010}
+International Electrotechnical Commission, ``IEC 61010-1: Safety requirements for electrical equipment for measurement, control, and laboratory use''.
+
+\bibitem{ieee1241}
+IEEE, ``IEEE Std 1241: Standard for Terminology and Test Methods for Analog-to-Digital Converters''.
+
+\bibitem{ieee1057}
+IEEE, ``IEEE Std 1057: Standard for Digitizing Waveform Recorders''.
+
+\bibitem{rs16211}
+C\&K, ``RS16211 series rotary switch'', hoja de datos.
+
+\bibitem{ti_integrador}
+Texas Instruments, ``Operational Amplifier Integrator Circuits'', nota de aplicación.
+
+\bibitem{ti_handbook_integrador}
+Texas Instruments, ``Op Amps for Everyone'', capítulo de integradores y diferenciadores.
+
+\bibitem{ti_derivador}
+Texas Instruments, ``Practical Differentiator Circuits'', nota de aplicación.
+
+\bibitem{ti_adc_prot}
+Texas Instruments, ``Protecting ADC Inputs'', nota de aplicación.
+
+\bibitem{adi_adc_prot}
+Analog Devices, ``Input Protection and Overvoltage Considerations for ADCs'', nota técnica.
+
+\bibitem{tl084_producto}
+Texas Instruments, ``TL084 FET-Input Operational Amplifier'', página del producto.
+
+\bibitem{diode4148}
+Nexperia, ``1N4148 small signal switching diode'', hoja de datos.
+
+\bibitem{esp32_adc_v44}
+Espressif Systems, ``ESP32 Series Datasheet'', sección de convertidor analógico-digital.
+
+\bibitem{esp32_hw_adc}
+Espressif Systems, ``ESP32 Hardware Design Guidelines'', sección de entradas ADC y recomendaciones de filtrado.
+
+\bibitem{mcp4725_ds}
+Microchip Technology, ``MCP4725 12-Bit DAC with EEPROM Memory'', DS20002039. [En línea]. Disponible en: \url{https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf}
+
+\bibitem{mcp6004}
+Microchip Technology, ``MCP6001/2/4 Low-Power Op Amp'', hoja de datos.
+
+\bibitem{nxp_i2c}
+NXP Semiconductors, ``I2C-bus specification and user manual'', UM10204.
+
+\end{thebibliography}
+\end{document}
