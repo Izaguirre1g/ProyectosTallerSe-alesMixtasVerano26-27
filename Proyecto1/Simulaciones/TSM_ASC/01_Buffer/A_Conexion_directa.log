@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\01_Buffer\A_Conexion_directa.net
-Start Time: Fri Dec 18 14:54:23 2026
+Start Time: Thu Dec 24 17:50:17 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -16,7 +16,7 @@ method = trap
 .step rl=2000 f=100
 .step rl=10000 f=100
 .step rl=100000 f=100
-Total elapsed time: 2.735 seconds.
+Total elapsed time: 2.297 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\01_Buffer\A_Conexion_directa.net

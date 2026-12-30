@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\A_Integrador_reset.net
-Start Time: Fri Dec 18 19:09:10 2026
+Start Time: Thu Dec 24 18:17:33 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -39,7 +39,7 @@ Source stepping succeeded in finding the operating point.
 .step f=25
 .step f=50
 .step f=100
-Total elapsed time: 36.472 seconds.
+Total elapsed time: 43.241 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\05_Integrador\A_Integrador_reset.net

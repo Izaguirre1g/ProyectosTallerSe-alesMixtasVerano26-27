@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\02_Selector\B_CD4066B.net
-Start Time: Fri Dec 18 15:48:29 2026
+Start Time: Thu Dec 24 18:02:36 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -10,7 +10,7 @@ Direct Newton iteration for .op point succeeded.
 .step ron=125
 .step ron=250
 .step ron=500
-Total elapsed time: 4.008 seconds.
+Total elapsed time: 4.001 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\02_Selector\B_CD4066B.net

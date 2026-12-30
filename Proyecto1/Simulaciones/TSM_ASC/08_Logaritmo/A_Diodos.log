@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\08_Logaritmo\A_Diodos.net
-Start Time: Sat Dec 19 10:32:36 2026
+Start Time: Thu Dec 24 18:33:17 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -28,7 +28,7 @@ Gmin = 0
 Gmin stepping succeeded in finding the operating point.
 
 .step 
-Total elapsed time: 0.209 seconds.
+Total elapsed time: 0.173 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\08_Logaritmo\A_Diodos.net

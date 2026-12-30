@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\06_Derivador\A_Resistencia_serie.net
-Start Time: Fri Dec 18 20:12:39 2026
+Start Time: Thu Dec 24 18:25:52 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -12,7 +12,7 @@ Direct Newton iteration for .op point succeeded.
 .step f=25
 .step f=50
 .step f=100
-Total elapsed time: 42.609 seconds.
+Total elapsed time: 38.371 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\06_Derivador\A_Resistencia_serie.net
@@ -57,7 +57,7 @@ Measurement: out_rms
      2	0.0399619075467	0.2	0.6
      3	0.0997635427238	0.08	0.24
      4	0.199060227309	0.04	0.12
-     5	0.396235951517	0.02	0.06
+     5	0.396227757584	0.02	0.06
 
 Measurement: error_pct
   step	100*abs(1-outpp/refpp)
@@ -73,7 +73,7 @@ Measurement: rmse
      2	0.00172025421569	0.2	0.6
      3	0.00676727243517	0.08	0.24
      4	0.0191933547103	0.04	0.12
-     5	0.0544919226066	0.02	0.06
+     5	0.0544506414989	0.02	0.06
 
 Measurement: nrmse
   step	100*rmse/ref_rms
@@ -81,7 +81,7 @@ Measurement: nrmse
      2	4.30063553922
      3	6.76727243517
      4	9.59667735515
-     5	13.6229806517
+     5	13.6126603747
 
 Measurement: offset
   step	AVG(V(OUT,REF))	FROM	TO
@@ -89,7 +89,7 @@ Measurement: offset
      2	1.07818837407e-05	0.2	0.6
      3	1.37485616732e-05	0.08	0.24
      4	1.24165263588e-05	0.04	0.12
-     5	8.2057458498e-07	0.02	0.06
+     5	1.09039475653e-05	0.02	0.06
 
 Measurement: error_max
   step	MAX(abs(V(OUT,REF)))	FROM	TO
@@ -97,7 +97,7 @@ Measurement: error_max
      2	0.0792954452336	0.2	0.6
      3	0.195854052901	0.08	0.24
      4	0.397638842463	0.04	0.12
-     5	0.795482724905	0.02	0.06
+     5	0.79532033205	0.02	0.06
 
 Measurement: vmax
   step	MAX(V(OUT))	FROM	TO

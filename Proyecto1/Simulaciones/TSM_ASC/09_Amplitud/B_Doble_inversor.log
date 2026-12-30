@@ -1,6 +1,6 @@
 LTspice 24.1.10 for Windows
 Circuit: C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\09_Amplitud\B_Doble_inversor.net
-Start Time: Sat Dec 19 10:46:58 2026
+Start Time: Thu Dec 24 18:39:05 2026
 solver = Normal
 Maximum thread count: 12
 tnom = 27
@@ -39,7 +39,7 @@ Source stepping succeeded in finding the operating point.
 .step pos=0.166666667
 .step pos=0.375
 .step pos=1
-Total elapsed time: 5.339 seconds.
+Total elapsed time: 5.951 seconds.
 
 Files loaded:
 C:\Users\Jose\Desktop\ProyectosTallerSe-alesMixtasVerano26-27\Proyecto1\Simulaciones\TSM_ASC\09_Amplitud\B_Doble_inversor.net
