@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.raw
+*.net
+*.op.raw
+/Circuito/*.db

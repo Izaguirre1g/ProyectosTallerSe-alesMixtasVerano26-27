@@ -1,0 +1,63 @@
+Proyecto 3 CE1112 - acondicionamiento del ESP32, S1 cerrado, dos alternativas
+* En LTspice, abrir y simular. Trazas: V(ch1), V(ch2), V(suma), V(canal), V(pin).
+* Las fuentes representan los instrumentos y la placa. Modelo aproximado por polo
+* dominante, sin offset ni dispersion de R/C. No es un macromodelo del fabricante.
+.param A=1 F=225 K=0.06309668383
+Vpos vcc 0 9
+Vneg vee 0 -9
+Vesp esp 0 3.3
+B1 ch1 0 V=3+K*(sin(2*pi*150*time)+sin(2*pi*300*time)+sin(2*pi*450*time)+sin(2*pi*600*time)+sin(2*pi*750*time))
+B2 ch2 0 V=A*sin(2*pi*F*time)
+* Trimpot de 20k ajustado a 1 V.
+Rp1 esp centro {20k*2.3/3.3}
+Rp2 centro 0 {20k/3.3}
+X1A centro ref vcc vee ref TLmodelo
+R1 ch1 mas 10k
+R2 ch2 mas 10k
+R3 ref menos 10k
+R4 menos medio 10k
+R5 medio suma 10k
+X1B mas menos vcc vee suma TLmodelo
+* Comparacion: las dos ramas se simulan juntas, solo se construye B.
+RA suma rc 1k
+CA rc 0 100n
+XA rc canalA vcc vee canalA TLmodelo
+R6 suma x 4.7k
+R7 x y 10k
+C1a x canal 10n
+C1b x canal 10n
+C2 y 0 10n
+X1C y canal vcc vee canal TLmodelo
+* Adaptador hacia GPIO34 (alta impedancia).
+R8 canal j 4.7k
+R9 j pin 1k
+R10 pin 0 4.7k
+R11 pin m 22k
+R12 m esp 10k
+C3 pin 0 10n
+C5 vcc 0 100n
+C6 vee 0 100n
+C7 vcc 0 10u
+C8 0 vee 10u
+* U1D: excitacion de prueba independiente de 1 V pico. No simula el programa.
+Vtest dac 0 SINE(1.65 1 225)
+X1D dac copia vcc vee copia TLmodelo
+R13 copia salida 1k
+C4 salida 0 100n
+.subckt TLmodelo p n vp vn out
+Blim out 0 V=limit(V(int),V(vn)+2,V(vp)-2)
+G1 0 int p n 1
+Rint int 0 100k
+Cint int 0 {1/(2*pi*3Meg)}
+.ends TLmodelo
+.options plotwinsize=0
+.tran 0 60m 20m 2u
+.meas tran suma_min MIN V(suma)
+.meas tran suma_max MAX V(suma)
+.meas tran canalA_pp PP V(canalA)
+.meas tran canal_min MIN V(canal)
+.meas tran canal_max MAX V(canal)
+.meas tran pin_min MIN V(pin)
+.meas tran pin_max MAX V(pin)
+.meas tran prueba_pp PP V(salida)
+.end

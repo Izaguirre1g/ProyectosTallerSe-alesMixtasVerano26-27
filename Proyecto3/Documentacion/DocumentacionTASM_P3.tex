@@ -1,0 +1,614 @@
+% !TeX program = pdflatex
+% Compilar dos veces desde Proyecto3/Documentacion. Los datos ya están incluidos.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,tabularx,graphicx}
+\usepackage{fancyhdr,enumitem,caption,microtype}
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,babel}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proyecto 3. Osciloscopio y filtrado digital},pdfauthor={José García Izaguirre, Mariana González Sanabria, Emerson Monge Hernández, Emmanuel Rojas Fernández}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{CE1112 -- Taller de Señales Mixtas}
+\rhead{Proyecto 3}
+\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.46em}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=.18em,topsep=.2em,parsep=.1em}
+\renewcommand{\arraystretch}{1.19}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{azul}{HTML}{154969}
+\definecolor{verde}{HTML}{007565}
+\definecolor{ocre}{HTML}{A84D0A}
+\definecolor{gris}{HTML}{556776}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=black},skip=5pt}
+\addto\captionsspanish{\renewcommand{\refname}{Referencias}}
+\newcommand{\kOhm}{\,\mathrm{k\Omega}}
+\newcommand{\vp}{\,\mathrm{V_p}}
+\newcommand{\vpp}{\,\mathrm{V_{pp}}}
+\newcommand{\hz}{\,\mathrm{Hz}}
+\newcommand{\volt}{\,\mathrm V}
+\newcommand{\nota}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{azul!6}{\parbox{\dimexpr\linewidth-16pt\relax}{\small\textcolor{black}{\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\etapa}[1]{\par\smallskip{\color{black}\bfseries #1}\par\nobreak}
+\tikzset{et/.style={draw=azul,rounded corners=2pt,fill=azul!4,align=center,
+   inner sep=4pt,font=\sffamily\small,minimum height=12mm},
+   flecha/.style={-Latex,semithick,azul}}
+\pgfplotsset{p3/.style={axis line style={gris},tick label style={font=\footnotesize},
+ label style={font=\small},grid=major,grid style={black!12},tick align=outside,
+ every axis plot/.append style={line width=1pt,no markers},scaled ticks=false}}
+\input{datos/resultados.tex}
+
+% Diagramas y gráficas de ambas alternativas.
+\newcommand{\cadena}[4]{%
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[et] (s) {Suma\\$v_s$};
+\node[et,right=of s] (a) {#1\\#2};
+\node[et,right=of a] (d) {Adaptador\\y ADC};
+\node[et,right=of d] (b) {PA + PB\\orden $2+2$};
+\node[et,right=of b,draw=verde,fill=verde!5] (p) {#3\\#4};
+\node[et,right=of p] (r) {DAC\\y serie};
+\foreach \u/\v in {s/a,a/d,d/b,b/p,p/r}{\draw[flecha] (\u)--(\v);}
+\draw[flecha] (d.north) -- ++(0,.42) -| (r.north)
+ node[pos=.23,above,font=\footnotesize,align=center,text=black]{Modo 0 sin filtrado digital};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\trazas}[1]{%
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\yy/\limite/\paso/\nombre/\tono in
+{0/6.2/1.8/1.5/Suma/azul,1/3.1/1.8/1.5/Tono/ocre,2/0/.48/.4/Multitono/verde}{
+\begin{axis}[p3,at={(0,\yy cm)},anchor=south west,width=12.65cm,height=2.22cm,scale only axis,
+ xmin=0,xmax=20,ymin=-\limite,ymax=\limite,ytick={-\paso,0,\paso},xtick distance=2,
+ ylabel={\nombre\ (V)},ylabel style={font=\footnotesize,at={(-.095,.5)}},
+ xlabel={\ifnum\i=2 Tiempo (ms)\fi},xlabel style={at={(.5,-.29)}}]
+\addplot[\tono] table[x index=0,y index=1] {datos/#1\i.dat};
+\end{axis}}
+\end{tikzpicture}
+\captionof{figure}{Alternativa #1. Ventana simulada de 20 ms. Los voltajes se refieren al canal y se muestran sin el nivel de 2.5 V. La tercera escala amplía el multitono.}
+\end{center}}
+
+\begin{document}
+\shorthandoff{<>}
+\hypersetup{pageanchor=false}
+% Portada según Taller 3, con los datos de esta actividad.
+\begin{titlepage}
+    \centering
+    {\Large\bfseries Instituto Tecnológico de Costa Rica\par}
+    \vspace{0.15cm}
+    {\large\bfseries Escuela de Ingeniería en Computadores\par}
+
+    \vspace{0.9cm}
+    {\large\bfseries Curso:\par}
+    \vspace{0.1cm}
+    {\large CE1112 -- Taller de Señales Mixtas\par}
+
+    \vspace{0.7cm}
+    {\large\bfseries Actividad:\par}
+    \vspace{0.1cm}
+    {\large Proyecto 3\par}
+    {\large Osciloscopio y filtrado digital\par}
+
+    \vspace{0.7cm}
+    {\large\bfseries Estudiantes:\par}
+    \vspace{0.15cm}
+    {\large José García Izaguirre\par}
+    {\large Mariana González Sanabria\par}
+    {\large Emerson Monge Hernández\par}
+    {\large Emmanuel Rojas Fernández\par}
+
+    \vspace{0.7cm}
+    {\large\bfseries Profesor:\par}
+    \vspace{0.1cm}
+    {\large Luis Alberto Chavarría Zamora\par}
+
+    \vspace{0.6cm}
+    {\large\bfseries Fecha de entrega:\par}
+    \vspace{0.1cm}
+    {\large 28/01/2027\par}
+
+    \vspace{0.6cm}
+    {\large\bfseries Grupo:\par}
+    \vspace{0.1cm}
+    {\large 01\par}
+    \vfill
+    {\large Verano 2026--2027\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+\section{Requerimientos del sistema}
+El instrumento debe sumar dos señales del generador, adquirir la mezcla por un solo canal y separar sus componentes en tiempo real. El usuario selecciona la suma, la senoide aislada o el multitono. Cada selección debe observarse tanto en el osciloscopio del laboratorio como en la computadora.
+
+\subsection{Partes involucradas y criterios de aceptación}
+El estudiante arma, calibra y explica el circuito. El docente verifica la separación con el generador y compara las dos salidas. El laboratorio aporta los instrumentos y requiere que las conexiones respeten las escalas y las tierras comunes.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l P{3.25cm} L@{}}
+\toprule
+ID & Función & Criterio de aceptación \\
+\midrule
+R1 & Entradas & CH1 entrega $500$ mV pico a pico en total, con 3 V de continua y cinco líneas de 150 a 750 Hz. CH2 entrega una senoide de 1 V y media cero.\\
+R2 & Acondicionamiento & Sumar con operacionales. Conservar la forma de onda dentro de 0 a 5 V, sin recorte.\\
+R3 & Muestreo & Digitalizar un canal a por lo menos 10 kHz. Justificar el sobremuestreo respecto al quinto armónico.\\
+R4 & Procesamiento & Modelar en Octave. Implementar un peine, una salida que conserve los armónicos y secciones paso alto y paso bajo de orden superior a uno.\\
+R5 & Aritmética & Si se usa punto fijo, representar los datos en Q15.16 y controlar los desbordamientos.\\
+R6 & Visualización & Seleccionar los tres resultados en el puerto serie y en una salida analógica real. Verificar el punto previo al filtro de reconstrucción.\\
+R7 & Construcción & Usar protoboard sin cables prefabricados de puente. El montaje se hace con alambre sólido cortado a medida.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Requisitos verificables del sistema.}
+\end{center}
+
+\etapa{Metas de diseño para decidir entre alternativas}
+Se propone perder menos de 1 dB a 750 Hz, atenuar al menos 20 dB a la frecuencia de Nyquist antes del ADC y obtener 40 dB de separación digital aun con el desajuste de la sección~\ref{sec:comparar}. El ensayo en banco debe comprobar la tasa real y la continuidad durante 60 s. Estas metas adicionales permiten comparar los diseños con el mismo criterio.
+
+\etapa{Referencias técnicas aplicables}
+El diseño respeta los límites eléctricos del TL084 y del ESP32 \cite{tl,esp}. La comunicación serie utiliza el formato UART 8N1. Para evaluar la alternativa de conversión externa se usa la especificación de bus I\textsuperscript{2}C UM10204 \cite{iic}.
+
+\clearpage
+\subsection{Señales de prueba y frecuencias de ensayo}
+Con $p=2\pi(150)t$ y $S(p)=\sum_{k=1}^{5}\sin(kp)$, el máximo numérico de $|S|$ en un período es $M=3.96217336$. Las entradas, en voltios, son
+\[
+ v_1(t)=3+\frac{0.25}{M}S(p),\qquad v_2(t)=A\sin(2\pi f_b t).
+\]
+La normalización asigna $63.097$ mV pico a cada línea. Así se obtienen $0.5\vpp$ en la señal completa. El ensayo principal toma $A=1\vp$ y $f_b=225\hz$. El segundo ensayo utiliza $1\vpp$, equivalente a $A=0.5\vp$. Se comprueba la amplitud en los bornes del circuito con carga de alta impedancia.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[p3,width=15.4cm,height=4.7cm,xmin=95,xmax=810,ymin=0,ymax=1.15,
+ xtick={150,225,300,450,600,750},ytick={0,.25,.5,.75,1},
+ ylabel={Pico (V)},xlabel={Frecuencia (Hz)},legend style={draw=none,font=\small},
+ legend pos=north east]
+\addplot+[ycomb,azul,mark=*,mark options={fill=azul},line width=1.6pt] coordinates
+ {(150,.0631)(300,.0631)(450,.0631)(600,.0631)(750,.0631)};
+\addplot+[ycomb,ocre,mark=*,mark options={fill=ocre},line width=1.6pt] coordinates {(225,1)};
+\legend{CH1 sin continua,CH2}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Espectro de las dos entradas antes de acondicionarlas. Separar 225 Hz exige conservar tanto 150 como 300 Hz en la rama del multitono.}
+\end{center}
+
+\etapa{Dos familias de frecuencias}
+La primera familia utiliza $f_b=75(2m+1)$ Hz. Hasta 750 Hz se ensayan 75, 225, 375, 525 y 675 Hz. La segunda familia utiliza múltiplos impares de 50 Hz y se prueba con 250 Hz. Las dos familias no tienen intersección, pues un impar por 75 nunca es divisible entre 50. En el segundo caso se excluyen 150, 450 y 750 Hz. Si las dos fuentes coinciden en una línea, una sola medición de su suma no identifica los dos fasores por separado.
+
+\etapa{Por qué conviene muestrear a veinte veces la frecuencia máxima}
+Para las señales especificadas, el límite teórico de Nyquist exige $f_s>1500\hz$ \cite{nyquist}. A 10 kHz quedarían 13.33 muestras por período de 750 Hz. A 15 kHz hay 20 y el avance de fase es de $18^\circ$. La peor subestimación del pico por tomar la muestra más cercana baja a $1-\cos(\pi/20)=1.23$\%. Además, aumenta el margen para que el filtro analógico atenúe las frecuencias que se plegarían sobre la banda útil. Si se elige un tono por encima de 750 Hz, se debe revisar la tasa y rediseñar los filtros.
+
+\clearpage
+\section{Evaluación de opciones de solución}
+\subsection{Arquitectura y procesamiento comunes}
+Un filtro paso bajo por sí solo eliminaría también los armónicos por encima de 225 Hz. Un peine permite separar líneas intercaladas aprovechando su periodicidad. En las dos opciones, un filtro analógico limita la banda antes de muestrear, dos secciones digitales de segundo orden acondicionan la mezcla y dos ramas FIR separan las líneas. Se comparan una red RC y un Sallen--Key \cite{sk}, así como dos órdenes del peine.
+
+\etapa{Interfaz y temporización}
+El ESP32 clásico disponible aporta un ADC de 12 bits, un temporizador, un DAC de 8 bits y la interfaz serie \cite{esp,timer,dac}. El canal externo trabaja de 0 a 5 V con una red de adaptación para GPIO34. El temporizador genera una alarma cada 1333 cuentas de un reloj de 20 MHz. Por tanto,
+\[
+ T_s=66.65\,\mu\mathrm{s},\quad f_s=15003.75094\hz,\quad
+ D=\operatorname{redondear}(f_s/150)=100.
+\]
+El peine queda centrado en $f_s/D=150.03751\hz$. El pequeño desajuste se incluye en las simulaciones. La medición real depende además del tiempo que tarde la tarea de adquisición en atender la alarma.
+
+\etapa{Secciones recursivas de segundo orden}
+Se resta el centro de 2500 mV al canal calibrado y se aplica un paso alto Butterworth de 25 Hz seguido por un paso bajo Butterworth de 1500 Hz. El primero elimina la continua residual y el segundo reduce ruido por encima de la banda de interés. Cada sección se implementa en forma directa I mediante la ecuación
+\[
+ y[n]=b_0x[n]+b_1x[n-1]+b_2x[n-2]-a_1 y[n-1]-a_2 y[n-2].
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Sección & $B_0$ & $B_1$ & $B_2$ & $A_1$ & $A_2$ & $\max |p|$\\
+\midrule
+Paso alto & 65053 & $-130106$ & 65053 & $-130102$ & 64573 & 0.9926\\
+Paso bajo & 4419 & 8837 & 4419 & $-74920$ & 27059 & 0.6426\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Coeficientes enteros. Cada valor se divide por $2^{16}$ para recuperar el coeficiente real. Los polos permanecen dentro del círculo unitario.}
+\end{center}
+
+Octave calcula los coeficientes con \texttt{butter} y corte normalizado $2f_c/f_s$. Tras redondear se impone $B_1=-2B_0$ en el paso alto y $\sum B_i=65536+A_1+A_2$ en el paso bajo. Así se conserva el cero doble en continua y la ganancia unitaria en continua, respectivamente. La salida de la cascada se denota $u[n]$.
+
+\clearpage
+\subsection{Opción A. Red RC y peine de dos muestras}
+\cadena{RC}{+ seguidor}{2 términos}{$D=100$}
+Una resistencia de $1\kOhm$ y un capacitor de 100 nF forman el paso bajo. Un seguidor aísla la red del adaptador del ADC. La frecuencia de corte es 1591.55 Hz. Se utiliza una copia de $u$ con un retardo de 100 muestras.
+\[
+ H_A(s)=\frac{1}{1+sRC},\qquad
+ t_A[n]=\frac{u[n]-u[n-D]}{2},\qquad
+ h_A[n]=\frac{u[n]+u[n-D]}{2}.
+\]
+Los armónicos de 150 Hz casi se repiten tras $D$ muestras. En cambio, la senoide de 225 Hz cambia de signo porque transcurren aproximadamente 1.5 períodos. La resta recupera el tono y la suma conserva el multitono. Se cumple $t_A+h_A=u$ antes de redondear la salida a milivoltios.
+
+\trazas{A}
+
+La solución requiere 100 palabras de memoria para el retardo. Cerca de una frecuencia de cancelación, la amplitud que se filtra a la otra rama crece aproximadamente como $\pi D|\Delta f|/f_s$. Este comportamiento la hace sensible a cambios pequeños de frecuencia.
+
+\clearpage
+\subsection{Opción B. Sallen--Key y peine de tres muestras}
+\cadena{Sallen--Key}{orden 2}{3 términos}{$2D=200$}
+El Sallen--Key de ganancia unitaria introduce dos polos con $R_6=4.7\kOhm$, $R_7=10\kOhm$, $C_1=20$ nF y $C_2=10$ nF. Se arma $C_1$ con dos unidades de 10 nF en paralelo. El valor de $Q$ es 0.660 y la frecuencia natural es 1641.6 Hz \cite{sk}.
+\[
+ H_B(s)=\frac{1}{1+s(R_6+R_7)C_2+s^2R_6R_7C_1C_2}.
+\]
+La combinación simétrica introduce ceros dobles. El multitono se obtiene de un promedio ponderado y la senoide se recupera por diferencia con la muestra central.
+\[
+ h_B[n]=\frac{u[n]+2u[n-D]+u[n-2D]}{4},\qquad
+ t_B[n]=u[n-D]-h_B[n].
+\]
+\trazas{B}
+
+Con $\theta=\pi fD/f_s$, las magnitudes digitales son $\cos^2\theta$ para $h_B$ y $\sin^2\theta$ para $t_B$. El retardo común de las ramas es de 6.665 ms además de las secciones recursivas. La fuga alrededor de un cero ahora crece con el cuadrado del desajuste.
+
+\clearpage
+\section{Comparación de las opciones}\label{sec:comparar}
+\subsection{Método de simulación}
+En cada alternativa se evalúa la respuesta compleja de la red analógica en las seis líneas de entrada. Se suman las ondas con su ganancia y fase, se incluye el adaptador a GPIO34 y se redondea a milivoltios para modelar la lectura calibrada. Se ejecuta el filtrado en Q15.16 durante 0.45 s y se descartan los primeros 0.20 s. Los resultados son predicciones con valores nominales, sin ruido ni dispersión de componentes.
+
+Un ajuste por mínimos cuadrados con constante, senos y cosenos estima las amplitudes de cada frecuencia sin exigir períodos enteros en la ventana. Para cada línea se calcula $20\log_{10}(A_{\rm suma}/A_{\rm indeseada})$ y se reporta el menor rechazo. La rama indeseada es la del tono para las cinco líneas del multitono y viceversa. El segundo ensayo cambia la fundamental a 150.2 Hz y la senoide a 226 Hz.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& Canal & Atenuación & Pérdida & \multicolumn{2}{c}{Rechazo mínimo (dB)} \\
+\cmidrule(l){5-6}
+Opción & (V) & en $f_s/2$ (dB) & a 750 Hz (dB) & Nominal & Desajuste \\
+\midrule
+A & \filaA \\
+B & \filaB \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Resultados de Octave. La atenuación en Nyquist corresponde al filtro de entrada. La pérdida a 750 Hz se mide desde la suma ideal hasta la salida digital del multitono.}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[p3,width=15.6cm,height=6.1cm,xmin=0,xmax=8,ymin=-30,ymax=0,
+ ylabel={Magnitud (dB)},xlabel={Frecuencia (kHz)},
+ legend style={draw=none,fill=white,font=\small,at={(.04,.05)},anchor=south west}]
+\addplot[azul] table {datos/Aa.dat};
+\addplot[verde] table {datos/Ba.dat};
+\draw[dashed,gris] (axis cs:.75,-30)--(axis cs:.75,0) node[pos=.55,right,font=\footnotesize]{750 Hz};
+\draw[dashed,gris] (axis cs:7.502,-30)--(axis cs:7.502,0) node[pos=.19,left,font=\footnotesize]{$f_s/2$};
+\legend{A. RC,B. Sallen--Key}
+\end{axis}
+\end{tikzpicture}
+\caption{Respuesta de los filtros de entrada, con el mismo eje de frecuencia.}
+\end{figure}
+
+Ambas opciones mantienen la mezcla en la escala de R2. B reduce la pérdida del quinto armónico en 0.44 dB y aumenta el rechazo con desajuste en 34.17 dB. Su costo es pasar de 400 a 800 bytes de memoria de retardo y de dos a cinco elementos pasivos en el filtro de entrada. Ambas usan un solo TL084.
+
+\clearpage
+\section{Selección de la propuesta final}
+Se selecciona la \textbf{opción B}. Cumple las tres metas numéricas propuestas para la simulación. A supera la pérdida admisible a 750 Hz, deja pasar más energía cerca de Nyquist y queda por debajo de 40 dB de rechazo en la prueba de desajuste. Los 400 bytes adicionales de B caben con holgura en el ESP32. La viabilidad temporal de R3 y la visualización de R6 requieren la prueba física.
+
+\subsection{Contenido de las salidas seleccionadas}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Frecuencia (Hz) & Modo 0. Suma & Modo 1. Tono & Modo 2. Multitono\\
+\midrule
+\lineaF\\
+\midrule
+\lineaA\\
+\lineaB\\
+\lineaC\\
+\lineaD\\
+\lineaE\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Amplitudes simuladas en mV pico, referidas al canal de 0 a 5 V. Los valores pequeños corresponden al ajuste espectral previo al DAC.}
+\end{center}
+
+La línea de 225 Hz cae de 1494.40 a 0.01 mV en la rama del multitono. El DAC de 8 bits, el ruido y la no linealidad del ADC limitan el rechazo observable en el laboratorio. Una lectura de centésimas de milivoltio en la tabla no implica que el instrumento pueda resolverla.
+
+Con la familia principal se repitió el ensayo para los cinco tonos impares de 75 Hz hasta 675 Hz. El rechazo digital mínimo del conjunto fue 73.56 dB. Al interpretar el voltio de CH2 como pico a pico, el intervalo de la mezcla a 225 Hz cambió a \rangoPP\ V.
+
+\subsection{Caso adicional de múltiplos impares de 50 Hz}
+En la configuración de 50 Hz se conserva el retardo $D$ y se usa
+\[
+ h_{50}[n]=\frac{u[n]+u[n-D]+u[n-2D]}{3},\qquad
+ t_{50}[n]=u[n-D]-h_{50}[n].
+\]
+Si la frecuencia es 250 Hz, el retardo de un período de 150 Hz produce tres fasores espaciados en $120^\circ$ que se cancelan en el promedio ideal. Los múltiplos de 150 Hz mantienen la fase. Con el reloj programado, Octave obtiene un rechazo mínimo de \rechazoCincuenta\ dB. Esta configuración supone una única senoide adicional y tampoco resuelve líneas superpuestas.
+
+\nota{Decisión para la defensa.}{Iniciar con 225 Hz y la familia de 75 Hz. Para el segundo ensayo, cambiar la senoide a 250 Hz y seleccionar la familia de 50 Hz. El cambio de familia se hace por el puerto serie.}
+
+\clearpage
+\section{Circuito de la propuesta seleccionada}\label{sec:circuito}
+\subsection{Referencia, suma y filtro de entrada}
+U1 es un TL084 de 14 terminales alimentado con $\pm9\volt$ \cite{tl}. El seguidor U1A entrega la referencia ajustable $V_R$. La entrada positiva de U1B recibe el promedio de las dos fuentes a través de resistencias iguales. Su red de realimentación tiene $20\kOhm$ en serie y $10\kOhm$ hacia $V_R$.
+\begin{center}
+\resizebox{.98\linewidth}{!}{%
+\begin{circuitikz}[american voltages,font=\small]
+\node[op amp,noinv input up] (a) at (3,1.1) {U1A};
+\draw (0,-.4) node[ground]{} to[R,l=$P_1$] (0,2.6) node[above]{3V3};
+\draw[-Latex] (a.+) -- ++(-.60,0) |- (.21,1.1);
+\draw (a.-) -- ++(-.28,0) |- (3,-.5) -| (a.out);
+\draw (a.out) to[short,*-o] ++(.7,0) node[right]{$V_R$};
+\node at (1,-1.27) {$P_1=20\kOhm$};
+\node[op amp,noinv input up] (b) at (11.4,1) {U1B};
+\draw (6.6,3.02) node[left]{CH1} to[R,l=$R_1$] (9,3.02) |- (b.+);
+\draw (6.6,0 |- b.+) node[left]{CH2} to[R,l=$R_2$,-*] (9,0 |- b.+);
+\draw (b.-) -- ++(-.7,0) coordinate (menos) to[R,l=$R_3$,-o] (6.6,0.0 |- menos) node[left]{$V_R$};
+\draw (menos) to[short,*-] ++(0,-1.85) to[R,l_=$R_4$] ++(1.9,0)
+ to[R,l_=$R_5$] ++(1.9,0) |- (b.out);
+\draw (b.out) to[short,-o] ++(1.9,0) node[right]{$v_s$};
+\end{circuitikz}}
+\captionof{figure}{Referencia y sumador. $R_1$ a $R_5$ son de $10\kOhm$. Los puntos con el mismo nombre están unidos. La tabla de pines detalla las conexiones.}
+\end{center}
+
+Con $V_R=1.000\volt$ y fuentes de baja impedancia,
+\[
+ v_s=3\,\frac{v_1+v_2}{2}-2V_R=2.5+1.5[(v_1-3)+v_2].
+\]
+Aun si ambos picos de entrada coincidieran, $|v_s-2.5|\leq1.5(0.25+1)=1.875\volt$. La suma queda entre 0.625 y 4.375 V antes del filtro. No se requiere una fuente de 5 V.
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\node[op amp,noinv input up] (c) at (8,0) {U1C};
+\draw (0,0 |- c.+) node[left]{$v_s$} to[R,l=$R_6$] ++(2.6,0) coordinate (x) node[below]{X}
+ to[R,l=$R_7$] ++(3,0) coordinate (y) node[above]{Y} -- (c.+);
+\draw (y) to[C,l_=$C_2$,*-] ++(0,-1.9) node[ground]{};
+\draw (x) to[short,*-] ++(0,1.3) to[C,l=$C_{1a}\parallel C_{1b}$] ++(5.9,0) -| (c.out);
+\draw (c.-) -- ++(-.2,0) |- (8,-1.15) -| (c.out);
+\draw (c.out) to[short,*-o] ++(1.6,0) node[right]{TP1};
+\end{circuitikz}
+\captionof{figure}{Filtro Sallen--Key. $C_{1a}$ y $C_{1b}$ van del nodo X a la salida de U1C. Solo $C_2$ va de Y a tierra. Los tres capacitores son de 10 nF.}
+\end{center}
+TP1 es el canal externo de 0 a 5 V. En LTspice se obtuvieron 0.9574 a 4.0481 V con el modelo nominal. La simulación usa un polo dominante de 3 MHz de producto ganancia por ancho de banda y limita la salida a 2 V de cada riel. Es una aproximación para verificar el cableado y las ganancias.
+
+\clearpage
+\subsection{Adaptación para GPIO34 y salida analógica}
+El ADC del ESP32 clásico, con atenuación de 12 dB, tiene un intervalo efectivo de calibración de aproximadamente 0.15 a 2.45 V \cite{esp,cal}. La red siguiente traslada el intervalo completo de TP1 a ese margen. S1 permite aislar la etapa analógica durante el encendido o un cambio de conexiones.
+
+\begin{center}
+\resizebox{.97\linewidth}{!}{%
+\begin{circuitikz}[font=\small]
+\draw (0,0) node[left]{TP1} to[nos,l=$S_1$] (1.85,0)
+ to[R,l=$R_8$] (4,0) to[R,l=$R_9$] (6.15,0) coordinate (ad)
+ -- (9.6,0) to[short,-o] (11,0) node[right]{TP2 / GPIO34};
+\draw (ad) to[R,l_=$R_{10}$,*-] ++(0,-2) node[ground]{};
+\draw (8,0) to[C,l=$C_3$,*-] ++(0,-2) node[ground]{};
+\draw (ad) -- ++(0,1.55) to[R,l=$R_{11}$] ++(2.35,0) to[R,l=$R_{12}$] ++(2.35,0) node[right]{3V3};
+\end{circuitikz}}
+\captionof{figure}{Adaptador. $R_8+R_9=5.7\kOhm$, $R_{10}=4.7\kOhm$, $R_{11}+R_{12}=32\kOhm$ y $C_3=10$ nF. Con S1 abierto, TP2 se polariza a 0.423 V.}
+\end{center}
+Con S1 cerrado, $G=1/5700+1/4700+1/32000$ en siemens. Por ley de corrientes,
+\[
+ v_{\rm TP2}=\frac{v_{\rm TP1}/5700+3.3/32000}{G}
+ \simeq 0.41825\,v_{\rm TP1}+0.24585\volt \qquad \text{(en continua)}.
+\]
+Los extremos 0 y 5 V se convierten en 0.246 y 2.337 V. $C_3$ añade un polo en $G/(2\pi C_3)\simeq 6.68$ kHz. El ensayo principal arroja \pinB\ V en Octave y 0.6465 a 1.9387 V en LTspice. El redondeo a milivoltios explica parte de la diferencia.
+
+\nota{Protección del ADC.}{No conectar TP1 directamente al ESP32. El divisor adapta niveles en operación normal y carece de limitación activa ante fallas. Verificar TP2 con el osciloscopio antes de llevarlo a GPIO34. Mantener S1 abierto al retirar el offset de CH1 o cambiar la alimentación.}
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\node[op amp,noinv input up] (d) at (4,0) {U1D};
+\draw (0,0 |- d.+) node[left]{GPIO25} to[short,o-*] ++(1.1,0) node[above]{TP3} -- (d.+);
+\draw (d.-) -- ++(-.25,0) |- (4,-1.25) -| (d.out);
+\draw (d.out) to[R,l=$R_{13}$,*-] ++(3,0) coordinate (out) to[short,-o] ++(1.2,0) node[right]{TP4};
+\draw (out) to[C,l_=$C_4$,*-] ++(0,-1.55) node[ground]{};
+\end{circuitikz}
+\captionof{figure}{TP3 es la salida directa del DAC. U1D aísla el filtro de reconstrucción de $1\kOhm$ y 100 nF. TP4 permite comparar la señal suavizada con TP3.}
+\end{center}
+
+\clearpage
+\subsection{Materiales y conexiones por pin}\label{sec:materiales}
+El ESP32 clásico integra los convertidores ADC y DAC \cite{esp,dac}. La tabla detalla las piezas necesarias para montar las etapas analógicas y conectarlas a la placa.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.35cm}Lr@{}}
+\toprule
+Componente & Identificadores o uso & Cantidad\\
+\midrule
+TL084, DIP de 14 pines & U1, cuatro secciones & 1\\
+Resistencias de $10\kOhm$ & R1 a R5, R7 y R12 & 7\\
+Resistencias de $4.7\kOhm$ & R6, R8 y R10 & 3\\
+Resistencias de $1\kOhm$ & R9 y R13 & 2\\
+Resistencia de $22\kOhm$ & R11 & 1\\
+Trimpot de $20\kOhm$ & P1, referencia & 1\\
+Poliéster de 10 nF & C1a, C1b, C2 y C3 & 4\\
+Poliéster de 100 nF & C4, reconstrucción & 1\\
+Cerámicos de 100 nF & C5 y C6, desacoplo & 2\\
+Electrolíticos de 10 $\mu$F & C7 y C8, alimentación & 2\\
+Interruptor KCD11 & S1, contacto comprobado & 1\\
+Baterías de 9 V y clips NB-2 & Alimentación simétrica & 2 de cada uno\\
+MB-102 & Protoboard de 830 puntos & 1\\
+Cable sólido de 22 AWG & Conexiones a medida & Según montaje\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Materiales de la opción B. Verificar el encapsulado del TL084 antes de armar el circuito.}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Terminales de U1 & Conexiones con la muesca arriba, vistas desde el lado del componente\\
+\midrule
+4 y 11 & 4 a $+9\volt$ y 11 a $-9\volt$. Ninguno se lleva a tierra.\\
+3, 2, 1 & 3 al cursor de P1. Unir 2 con 1. De 1 sale $V_R$ hacia R3.\\
+5, 6, 7 & 5 a CH1 por R1 y a CH2 por R2. 6 a $V_R$ por R3 y a 7 por R4 y R5 en serie. 7 es $v_s$.\\
+10, 9, 8 & 7 a X por R6. X a 10 por R7. X a 8 por C1a y C1b en paralelo. 10 a GND por C2. Unir 9 y 8. 8 es TP1.\\
+12, 13, 14 & 12 a GPIO25. Unir 13 y 14. De 14 a TP4 por R13. C4 va de TP4 a GND.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Cableado del TL084 según la distribución del encapsulado de 14 pines \cite{tl}.}
+\end{center}
+
+\clearpage
+\subsection{Distribución sugerida en el MB-102}\label{sec:mapa}
+Mirar la placa con los números de fila creciendo hacia abajo. Los cinco contactos A--E de cada fila están unidos entre sí. F--J forman un segundo grupo independiente. Si las letras impresas difieren, conservar la orientación de la muesca y verificar los grupos con el multímetro.
+
+\begin{center}
+\begin{tikzpicture}[x=.56cm,y=-.56cm,font=\small\sffamily]
+\fill[azul!5,rounded corners=3pt] (-.6,-.54) rectangle (4.62,6.55);
+\fill[azul!5,rounded corners=3pt] (6.38,-.54) rectangle (11.6,6.55);
+\foreach \fila in {0,...,6}{
+ \pgfmathtruncatemacro{\n}{24+\fila}
+ \node[gris] at (-1.2,\fila) {\n};
+ \node[gris] at (12.2,\fila) {\n};
+ \foreach \x in {0,1,2,3,8,9,10,11}{
+   \draw[gris!60,fill=white] (\x,\fila) circle (.107);
+   }
+}
+\foreach \x/\letra in {0/A,1/B,2/C,3/D,4/E,7/F,8/G,9/H,10/I,11/J}
+ \node[azul] at (\x,-1.04) {\letra};
+\fill[azul,rounded corners=3pt] (3.6,-.45) rectangle (7.4,6.46);
+\fill[white] (5.5,-.45) circle (.39);
+\node[rotate=90,white,font=\bfseries\sffamily] at (5.5,3.2) {TL084};
+\foreach \fila/\izq/\der in {0/1/14,1/2/13,2/3/12,3/4/11,4/5/10,5/6/9,6/7/8}{
+ \node[white] at (4.14,\fila) {\izq};
+ \node[white] at (6.86,\fila) {\der};}
+\foreach \fila/\izq/\der in {0/Ref./R13,1/Ref./Seguidor,2/Cursor/TP3,3/$+9$ V/$-9$ V,4/Promedio/Y,5/Realimentación/Seguidor,6/Suma/TP1}{
+ \node[anchor=east,azul] at (-1.95,\fila) {\izq};
+ \node[anchor=west,azul] at (12.95,\fila) {\der};}
+\end{tikzpicture}
+\captionof{figure}{Vista superior de U1. La muesca apunta a la fila 24. Cada par de coordenadas de la tabla indica los extremos de una pieza o de un alambre sólido.}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.05cm}L@{}}
+\toprule
+Zona & Extremos propuestos\\
+\midrule
+Alimentación & A27 a $+9$ V y G27 a $-9$ V. C5 y C7 de B27 y C27 a GND. C6 y C8 de H27 e I27 a GND. Ver polaridades en la sección siguiente.\\
+Ajuste & Extremos de P1 a 3V3 y GND. Cursor a D26. Unir D24--D25.\\
+Entradas & CH1 a B22 y CH2 a B34. R1 entre A22--A28. R2 entre C28--C34. R3 entre B24--B29.\\
+Ganancia & R4 entre C29--C35. R5 entre D35--D30.\\
+Filtro & R6 entre B30--G35. R7 entre H35--H28. C1a entre I35--I30 y C1b entre J35--J30. C2 de J28 a GND. Unir G29--G30.\\
+Adaptación & S1 de H30 a I38. R8 entre J38--J44. R9 entre I44--I50. R10 entre H50--H56. Unir J56 a GND.\\
+Polarización & R11 entre G50--G55. R12 entre I55--I61. J61 a 3V3. C3 de J50 a GND. F50 es TP2 para GPIO34.\\
+Salida & GPIO25 a J26. Unir G24--G25. R13 entre I24--I18. C4 de J18 a GND. H18 es TP4.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Distribución de referencia. Adaptar la separación de las patas con alambre sólido cuando lo requiera el encapsulado. Mantener las mismas uniones eléctricas.}
+\end{center}
+
+\clearpage
+\subsection{Montaje y calibración en protoboard}\label{sec:armar}
+\begin{enumerate}
+\item \textbf{Preparar la placa sin energía.} Insertar U1 sobre la ranura central del MB-102, con la muesca arriba. El pin 1 queda arriba a la izquierda. Numerar hacia abajo hasta 7 y subir por la derecha desde 8 hasta 14. Revisar continuidad en los rieles partidos. Usar negro para GND, amarillo para $+9$ V, azul para $-9$ V, verde para 3V3 y blanco para señales. Cortar y doblar el cable a medida.
+
+\item \textbf{Formar la alimentación.} Unir el negativo de la batería superior al positivo de la inferior. Esa unión es GND. Los extremos libres proporcionan $+9$ y $-9$ V. Junto a U1 colocar C5 y C7 entre 4 y GND, con el positivo de C7 en 4. Colocar C6 y C8 entre 11 y GND, con el positivo de C8 en GND. Alimentar la placa ESP32 por USB. Mantener 3V3 separado de los rieles de las baterías.
+
+\item \textbf{Compartir la referencia.} Conectar GND del ESP32, retornos de ambos canales y tierras del osciloscopio al punto medio. Nunca conectar la pinza de tierra al riel negativo. Verificar con continuidad los dos contactos de S1 que abren y cierran. Aislar el tercero. Dejar S1 abierto y GPIO34 desconectado.
+
+\item \textbf{Calibrar el centro.} Cablear U1A, U1B y U1C según la tabla de pines. Conectar los extremos de P1 a 3V3 y GND. Energizar la placa y los rieles. Ajustar el cursor para leer 1.000 V en el pin 1. Con CH1 fijo en 3 V y CH2 fijo en 0 V, afinar P1 hasta que TP1 indique 2.500 V. Mantener las dos fuentes conectadas con baja impedancia de salida.
+
+\item \textbf{Verificar el adaptador.} Cablear TP1, S1, R8 y R9 en serie hasta TP2. De TP2 llevar R10 y C3 por separado a GND y la serie R11--R12 a 3V3. Conectar TP3 y TP4 según el esquema. Con las señales activas, cerrar S1 y comprobar TP1 y TP2 en acoplamiento DC, entrada de alta impedancia. Exigir $0<v_{\rm TP1}<5$ V y $0.15<v_{\rm TP2}<2.45$ V en todo el ciclo.
+
+\item \textbf{Conectar el ADC.} Abrir S1, retirar la energía, unir TP2 a GPIO34 y comprobar el cableado. Reiniciar con S1 abierto, restablecer las dos entradas y verificar TP1 antes de cerrar S1. Abrir S1 antes de desactivar el generador o retirar USB. El ESP32 debe permanecer alimentado mientras recibe señales.
+\end{enumerate}
+
+\nota{Configuración del generador.}{Seleccionar carga de alta impedancia. Para CH1 emplear la función multitono o una onda arbitraria de un período de $S(p)/M$ repetido a 150 Hz. Fijar 500 mVpp y 3 V de offset. Para CH2 iniciar en 225 Hz, 2 Vpp y 0 V de offset. Verificar ambos canales antes de sumarlos.}
+
+\clearpage
+\section{Implementación digital y verificación}
+\subsection{Calibración, punto fijo y salida analógica}
+El programa usa ADC1, canal 6, en GPIO34. La calibración lineal de Espressif convierte las lecturas a milivoltios \cite{cal}. Para medir la pendiente real, aplicar dos niveles de continua en CH1 con CH2 a cero. Ajustar CH1 cerca de 2 y 4 V hasta medir exactamente 1 y 4 V en TP1. Anotar las medias $p_1$ y $p_4$ de GPIO34 en el visor. Los valores nominales son 664 y 1919 mV. El dato centrado en mV es
+\[
+ x[n]=\operatorname{redondear}\left(\frac{3000\,(p[n]-p_1)}{p_4-p_1}\right)-1500.
+\]
+Actualizar \texttt{ADC\_1V} y \texttt{ADC\_4V} en \texttt{filtros.h} con esos dos enteros y recompilar. Si se realiza este ajuste, la prueba de escritorio con valores nominales debe usar los mismos puntos en Octave.
+
+\etapa{Control del desbordamiento}
+Un entero de 32 bits con signo codifica $X=65536x$ en Q15.16. El rango va de $-32768$ a $32768-2^{-16}$ mV. Se multiplican coeficientes y estados en 64 bits, se suman los cinco productos y se redondea la suma dividida por 65536. El mayor coeficiente entero vale 130106 en magnitud. Incluso con estados extremos, $5(130106)2^{31}<2^{51}$, de modo que el acumulador conserva margen. Antes de almacenar cada estado se satura a 32 bits y se activa una alarma si hubo recorte.
+
+\etapa{Escala de la salida}
+Para $y$ en mV, se envía al DAC de GPIO25 el código $c=\operatorname{sat}_{[0,255]}(128+\operatorname{redondear}(120y/E))$. Las escalas $E$ son 2000, 1750 y 500 mV para los modos 0, 1 y 2. El voltaje ideal en TP3 es $3.3c/255$ V \cite{dac}. El visor muestra $y$ antes de esta conversión.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[p3,width=15.45cm,height=5cm,xmin=0,xmax=4,ymin=0,ymax=3.35,
+ xlabel={Tiempo (ms)},ylabel={Salida (V)},
+ legend style={draw=none,font=\footnotesize,at={(.98,.06)},anchor=south east}]
+\addplot[azul] table[x index=0,y index=1] {datos/salida.dat};
+\addplot[ocre] table[x index=0,y index=2] {datos/salida.dat};
+\legend{TP3. DAC,TP4. RC}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Simulación de la salida de 225 Hz con retención de orden cero. El RC de 1591.55 Hz suaviza los escalones y añade un desfase. La salida directa permanece accesible en TP3.}
+\end{center}
+
+\clearpage
+\subsection{Operación del osciloscopio}
+\begin{enumerate}
+\item Abrir \texttt{Firmware/Firmware.ino} en Arduino IDE con el paquete de Espressif 3.x. Seleccionar \texttt{ESP32 Dev Module}, verificar el puerto de la placa clásica, cargar y cerrar el monitor serie. Se utilizó la versión 3.3.12 para la compilación.
+\item Desde \texttt{Proyecto3}, ejecutar \texttt{python Visor/osciloscopio.py COM5} y sustituir \texttt{COM5} por el puerto real. Se requiere Python 3 con Tk y \texttt{pyserial}. Con \texttt{-{}-demo} en lugar del puerto se reproducen las curvas de Octave.
+\item Usar 0 para la suma, 1 para la senoide y 2 para el multitono. El botón de 75 Hz o la tecla 7 activa el ensayo principal. El botón de 50 Hz o la tecla 5 selecciona el caso adicional. Usar una ventana de 20 ms para observar tres períodos del multitono. Pausar y exportar la traza a CSV para conservar una evidencia.
+\end{enumerate}
+
+\etapa{Presupuesto de tiempo y enlace}
+El temporizador despierta la tarea de adquisición. Esta lee el ADC, calcula las dos ramas en paralelo lógico y actualiza el DAC. Tras el arranque, los primeros 3001 resultados filtrados se mantienen en cero para llenar los retardos y estabilizar los filtros. El modo 0 está disponible de inmediato.
+
+Una segunda tarea transmite bloques de 128 muestras. Cada trama tiene 20 bytes de cabecera, 512 de datos y 2 de suma de control. Con UART 8N1 se necesitan $534(10)f_s/128\simeq626$ kbit/s. La tasa configurada es 921600 bit/s. Si la cola se llena se omite una trama del visor para mantener la adquisición. El contador de secuencia permite detectar el salto.
+
+El MCP4725 también entrega una tensión analógica. A 400 kHz, una escritura independiente de tres bytes, incluidos los reconocimientos, requiere al menos $27/400000=67.5\,\mu$s \cite{mcp,iic}. Superaría el período disponible. El envío continuo de pares de bytes es posible, pero exige controlar la cadencia del bus. Se eligió el DAC interno por su temporización sencilla y se acepta su resolución de 8 bits.
+
+\nota{Indicadores del visor.}{La frecuencia se estima a partir de los tiempos de inicio de bloque. Los bits de alarma se acumulan mientras el visor esté abierto. El valor 1 indica error o rango del ADC, 2 saturación Q15.16, 4 recorte o falla del DAC y 8 intervalo de muestreo fuera de 33 a 100 $\mu$s. Los indicadores se combinan por bits y se presentan en hexadecimal.}
+
+\clearpage
+\subsection{Plan de validación y defensa}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}L@{}}
+\toprule
+Prueba & Procedimiento y evidencia por obtener en laboratorio\\
+\midrule
+Centro y escala & Medir con acoplamiento DC. Registrar 2.5 V en TP1 y aproximadamente 1.292 V en TP2 con CH1 en 3 V y CH2 en 0 V. Revisar las baterías si aparece recorte.\\
+Modo 0 & Con ambas señales, medir mínimos y máximos en TP1 y TP2. Comparar la suma del visor con TP1 restando la continua. Comprobar los seis picos con la FFT.\\
+Modo 1 & Usar 225 Hz. Esperar un período de 4.44 ms en TP3. Verificar que se reduzcan las cinco líneas de CH1. Comparar TP3 y TP4 en canales distintos.\\
+Modo 2 & Verificar 150, 300, 450, 600 y 750 Hz y la supresión de 225 Hz. Corregir las escalas del DAC antes de calcular el rechazo en dB.\\
+Cambio de fuente & Repetir con 75 y 675 Hz. Probar además 250 Hz con la familia de 50 Hz. Si queda la mezcla, revisar la selección y el reloj de muestreo.\\
+Continuidad & Durante 60 s registrar $f_s$, tics perdidos, saltos, tramas inválidas y alarmas. Buscar $f_s\ge10$ kHz, cerca de 15 kHz, sin pérdidas ni alarmas nuevas.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Guion para la defensa presencial de aproximadamente 20 minutos. Guardar la configuración del generador, las capturas y la conexión de cada sonda.}
+\end{center}
+
+\etapa{Pruebas realizadas con software}
+El modelo de Octave se contrastó con el mismo archivo \texttt{filtros.h} que se compila para la placa. Las 6752 muestras de cada familia coincidieron en los tres modos, tanto en milivoltios como en códigos del DAC. En el visor se ensayaron tramas parciales y una trama con un byte alterado. LTspice verificó los niveles de entrada con un modelo lineal aproximado del operacional.
+
+\etapa{Alcance de los resultados}
+Queda pendiente medir el circuito real, la dispersión de resistencias y capacitores, la estabilidad del reloj de adquisición bajo carga y el rechazo que permite el ruido de la placa. La comparación numérica se refiere al programa y al circuito simulado. Para el banco conviene medir el piso de ruido con ambas entradas constantes y reportar una cota de rechazo cuando una línea desaparezca por debajo de ese piso.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Referencias}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{.58em}
+\bibitem{tl} Texas Instruments, \href{https://www.ti.com/lit/ds/symlink/tl084.pdf}{\textit{TL08xx FET-Input Operational Amplifiers}}, distribución de terminales del TL084 y características eléctricas.
+\bibitem{esp} Espressif Systems, \href{https://documentation.espressif.com/esp32_datasheet_en.pdf}{\textit{ESP32 Series Datasheet}}, secciones 4.9 y 4.10. Conversión, intervalos de calibración y asignación de terminales.
+\bibitem{iic} NXP Semiconductors, \href{https://www.nxp.com/docs/en/user-guide/UM10204.pdf}{\textit{I\textsuperscript{2}C-bus specification and user manual}}, UM10204, rev. 7.0. Temporización del modo rápido.
+\bibitem{nyquist} W. Kester, \href{https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf}{\textit{What the Nyquist Criterion Means to Your Sampled Data System Design}}, Analog Devices, MT-002.
+\bibitem{sk} Texas Instruments, \href{https://www.ti.com/lit/an/sloa024b/sloa024b.pdf}{\textit{Analysis of the Sallen-Key Architecture}}, SLOA024B, sección 3.
+\bibitem{timer} Espressif Systems, \href{https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32/api-reference/peripherals/gptimer.html}{\textit{General Purpose Timer (GPTimer)}}, ESP-IDF. Alarmas periódicas con recarga automática.
+\bibitem{dac} Espressif Systems, \href{https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html}{\textit{Digital to Analog Converter (DAC)}}, ESP-IDF para ESP32. Conversión directa en GPIO25.
+\bibitem{cal} Espressif Systems, \href{https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32/api-reference/peripherals/adc_calibration.html}{\textit{Analog to Digital Converter (ADC) Calibration Driver}}, ESP-IDF. Calibración mediante ajuste lineal.
+\bibitem{mcp} Microchip Technology, \href{https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf}{\textit{MCP4725 Data Sheet}}, DS20002039E, figura 6-1 y sección 6.1.1.
+\end{thebibliography}
+
+\etapa{Archivos para reproducir el diseño}
+\small
+El repositorio incluye \texttt{Simulacion/simular.m} para regenerar los datos, \texttt{Circuito/entrada.cir} para verificar el acondicionador en LTspice, el programa de la placa en \texttt{Firmware}, el osciloscopio en \texttt{Visor} y las pruebas de escritorio en \texttt{Pruebas}. El archivo \texttt{README.md} reúne los comandos y el orden de puesta en marcha.
+\end{document}

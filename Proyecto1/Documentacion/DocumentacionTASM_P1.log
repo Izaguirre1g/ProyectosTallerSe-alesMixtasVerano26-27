@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.18)  18 DEC 2026 14:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.18)  30 DEC 2026 19:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -893,14 +893,21 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-Package rerunfilecheck Info: File `DocumentacionTASM_P1.out' has not changed.
-(rerunfilecheck)             Checksum: BB71703F43BE4092C9107D32C3240BDF;7692.
+
+
+Package rerunfilecheck Warning: File `DocumentacionTASM_P1.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `DocumentacionTASM_P1.out':
+(rerunfilecheck)             Before: AEEE8358F252596A317364482C74B2CB;7723
+(rerunfilecheck)             After:  BB71703F43BE4092C9107D32C3240BDF;7692.
  ) 
 Here is how much of TeX's memory you used:
- 53445 strings out of 467871
- 1314821 string characters out of 5418859
- 1976314 words of memory out of 5000000
- 81212 multiletter control sequences out of 15000+600000
+ 53417 strings out of 467871
+ 1313870 string characters out of 5418859
+ 1975667 words of memory out of 5000000
+ 81184 multiletter control sequences out of 15000+600000
  723733 words of font info for 232 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,13n,118p,1519b,1246s stack positions out of 10000i,1000n,20000p,200000b,200000s
